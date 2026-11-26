@@ -1,5 +1,3 @@
-using System.Runtime.Intrinsics.X86;
-
 namespace System.Numerics;
 
 #pragma warning disable IDE0055, IDE0007
@@ -325,17 +323,13 @@ public static partial class Mat44
     }
 
     [MethodImpl(AggressiveInlining)]
-    public static bool TryInvert<T>(Mat44<T> m, out Mat44<T> inv)
+    public static bool TryInvert<T>(Mat44<T> m, T eps, out Mat44<T> inv)
         where T : unmanaged, IFloatingPoint<T>
     {
-        T eps = typeof(T) == typeof(float)
-            ? T.CreateChecked(MathF.BitIncrement(1f / float.MaxValue)) // bit increment should be generalized
-            : T.CreateTruncating(Math.BitIncrement(1d / double.MaxValue));
-
-        if ((SizeOf<T>() == 4 && Vector128<T>.IsSupported && Sse.IsSupported) // uses SSE specific shuffle
-         || (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)) // slower than scalar way currently
+        if ((SizeOf<T>() == 4 && Vector128<T>.IsSupported)
+         || (SizeOf<T>() == 8 && Vector256<T>.IsSupported))
         {
-            return Invert(m, eps, out inv);
+            return TryInvert(m.X, m.Y, m.Z, m.W, eps, out inv);
         }
         SkipInit(out inv);
 
@@ -359,8 +353,8 @@ public static partial class Mat44
 
         T det = (xx * inv.X.X) + (xy * inv.Y.X) + (xz * inv.Z.X) + (xw * inv.W.X);
 
-        if (T.Abs(det) <= eps) // do we really need a NaN insertions as as is done in Matrix4x4?
-            return false;
+        if (T.Abs(det) <= eps)
+            return false; // do we really need a NaN insertions as is done in Matrix4x4?
 
         inv.X.Y = -((xy * c0) - (xz * c1) + (xw * c2));
         inv.Y.Y =   (xx * c0) - (xz * c3) + (xw * c4);
@@ -521,5 +515,12 @@ public static partial class Mat44
             return Mat44<T>.Convert64<T2>(m);
 
         return Mat44<T>.ByRows<T2>(m);
+    }
+
+    extension<T>(Mat44<T> m)
+        where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>
+    {
+        [MethodImpl(AggressiveInlining)]
+        public bool TryInvert(out Mat44<T> inv) => TryInvert(m, T.BitIncrement(T.One / T.MaxValue), out inv);
     }
 }

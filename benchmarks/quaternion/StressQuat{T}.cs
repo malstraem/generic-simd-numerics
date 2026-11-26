@@ -5,7 +5,7 @@ namespace System.Numerics.Bench;
 [GenericTypeArguments(typeof(float))]
 [GenericTypeArguments(typeof(double))]
 public class StressQuat<T> : BaseBench<T>
-    where T : unmanaged, IFloatingPoint<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
+    where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>
 {
     private readonly Quat<T>[] quats = new Quat<T>[Count],
                                @out = new Quat<T>[Count];
@@ -25,26 +25,26 @@ public class StressQuat<T> : BaseBench<T>
         }
     }
 
-    [Benchmark]
-    public void Multiply()
-    {
-        for (int i = 0; i < Count - 1; i++)
-            @out[i] = quats[i] * quats[i + 1];
-    }
+    //[Benchmark]
+    //public void Multiply()
+    //{
+    //    for (int i = 0; i < Count - 1; i++)
+    //        @out[i] = quats[i] * quats[i + 1];
+    //}
 
-    [Benchmark]
-    public void Divide()
-    {
-        for (int i = 0; i < Count - 1; i++)
-            @out[i] = quats[i] / quats[i + 1];
-    }
+    //[Benchmark]
+    //public void Divide()
+    //{
+    //    for (int i = 0; i < Count - 1; i++)
+    //        @out[i] = quats[i] / quats[i + 1];
+    //}
 
-    [Benchmark]
-    public void Conjugate()
-    {
-        for (int i = 0; i < Count; i++)
-            @out[i] = quats[i].Conjugate();
-    }
+    //[Benchmark]
+    //public void Conjugate()
+    //{
+    //    for (int i = 0; i < Count; i++)
+    //        @out[i] = quats[i].Conjugate();
+    //}
 
     [Benchmark]
     public void Inverse()
@@ -53,12 +53,12 @@ public class StressQuat<T> : BaseBench<T>
             @out[i] = quats[i].Inverse();
     }
 
-    [Benchmark]
-    public void Lerp()
-    {
-        for (int i = 0; i < Count - 1; i++)
-            @out[i] = quats[i].Lerp(quats[i + 1], T.One);
-    }
+    //[Benchmark]
+    //public void Lerp()
+    //{
+    //    for (int i = 0; i < Count - 1; i++)
+    //        @out[i] = quats[i].Lerp(quats[i + 1], T.One);
+    //}
 
     [Benchmark]
     public void Slerp()

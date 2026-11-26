@@ -97,6 +97,15 @@ public partial struct Vec4<T>
     internal Vec4<T> XYXY() => Permute(0, 1, 0, 1);
 
     [MethodImpl(AggressiveInlining)]
+    internal Vec4<T> XYXY(Vec4<T> v)
+    {
+        if (SizeOf<T>() == 4)
+            return Vector128.ConcatLowerLower(this.As128(), v.As128()).Vec4();
+
+        return Vector256.ConcatLowerLower(this.As256(), v.As256()).Vec4();
+    }
+
+    [MethodImpl(AggressiveInlining)]
     internal Vec4<T> XWZX() => Permute(0, 3, 2, 0);
     #endregion
 
@@ -122,12 +131,12 @@ public partial struct Vec4<T>
         if (SizeOf<T>() == 4)
         {
             if (Avx.IsSupported)
-                return Avx.Permute(this.As128().As<T, float>(), 0xB1).As<float, T>().Vec4();
+                return Avx.Permute(this.As128().AsSingle(), 0xB1).As<float, T>().Vec4();
         }
         if (SizeOf<T>() == 8)
         {
             if (Avx.IsSupported)
-                return Avx.Permute(this.As256().As<T, double>(), 0x05).As<double, T>().Vec4();
+                return Avx.Permute(this.As256().AsDouble(), 0x05).As<double, T>().Vec4();
         }
         return Permute(1, 0, 3, 2);
     }
@@ -188,13 +197,13 @@ public partial struct Vec4<T>
         if (SizeOf<T>() == 4)
         {
             if (Avx.IsSupported)
-                return Avx.Permute(this.As128().As<T, float>(), 0x4E).As<float, T>().Vec4();
+                return Avx.Permute(this.As128().AsSingle(), 0x4E).As<float, T>().Vec4();
         }
         if (SizeOf<T>() == 8)
         {
             if (Avx.IsSupported)
             {
-                var v = this.As256().As<T, double>();
+                var v = this.As256().AsDouble();
                 return Avx.Permute2x128(v, v, 0x01).As<double, T>().Vec4();
             }
         }
@@ -203,6 +212,15 @@ public partial struct Vec4<T>
 
     [MethodImpl(AggressiveInlining)]
     internal Vec4<T> ZWZW() => Permute(2, 3, 2, 3);
+
+    [MethodImpl(AggressiveInlining)]
+    internal Vec4<T> ZWZW(Vec4<T> v)
+    {
+        if (SizeOf<T>() == 4)
+            return Vector128.ConcatUpperUpper(this.As128(), v.As128()).Vec4();
+
+        return Vector256.ConcatUpperUpper(this.As256(), v.As256()).Vec4();
+    }
 
     [MethodImpl(AggressiveInlining)]
     internal Vec4<T> ZXYX() => Permute(2, 0, 1, 0);

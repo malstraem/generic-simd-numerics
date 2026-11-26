@@ -253,8 +253,8 @@ public static class Vec2
         //if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
         //    return Vector128.Sin(v.As128()).Vec2(); it should be like this
 
-        if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated && typeof(T) == typeof(float))
-            return Vector128.Sin(v.As128().As<T, float>()).As<float, T>().Vec2();
+        if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+            return Vector128.Sin(v.As128().AsDouble()).As<double, T>().Vec2();
 
         return new(T.Sin(v.X), T.Sin(v.Y));
     }
@@ -266,8 +266,8 @@ public static class Vec2
         //if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
         //    return Vector128.Cos(v.As128()).Vec2(); it should be like this
 
-        if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated && typeof(T) == typeof(float))
-            return Vector128.Cos(v.As128().As<T, float>()).As<float, T>().Vec2();
+        if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+            return Vector128.Cos(v.As128().AsDouble()).As<double, T>().Vec2();
 
         return new(T.Cos(v.X), T.Cos(v.Y));
     }

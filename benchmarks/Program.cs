@@ -1,5 +1,3 @@
-using System.Numerics.Bench;
-
 using BenchmarkDotNet.Running;
 
 // todo: post process results to prettified reports
@@ -30,7 +28,7 @@ var bench = BenchmarkSwitcher.FromTypes([
     //typeof(StressMatrix4X4<>),
 
     //typeof(StressMatrix4x4),
-    typeof(StressMat44WithQuat<>),
+    //typeof(StressMat44WithQuat<>),
     //typeof(StressMatrix4X4WithQuaternion<>),
 
     //typeof(StressQuaternion),
@@ -47,6 +45,6 @@ var bench = BenchmarkSwitcher.FromTypes([
     //typeof(StressConversionMatrix4X4<,>)
 ]);
 
-var summaries = bench.RunAll();
+var summuries = bench.RunAll();
 
 Console.ReadLine();

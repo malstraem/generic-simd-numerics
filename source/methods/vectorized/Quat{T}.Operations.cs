@@ -9,11 +9,7 @@ public partial struct Quat<T>
     inv2 = new(+T.One, +T.One, -T.One, -T.One),
     inv3 = new(-T.One, +T.One, +T.One, -T.One),
 
-    conjugate = new(-T.One, -T.One, -T.One, +T.One),
-
-    inverseEpsilon = typeof(T) == typeof(float)
-        ? new Vec4<T>(T.CreateChecked(MathF.BitIncrement(1f) - 1f)) // bit increment should be generalized
-        : new Vec4<T>(T.CreateChecked(Math.BitIncrement(1d) - 1d));
+    conjugate = new(-T.One, -T.One, -T.One, +T.One);
 
     internal static readonly T slerpEpsilon = typeof(T) == typeof(float)
         ? T.CreateChecked(MathF.BitIncrement(1f) - 1f)
@@ -35,7 +31,7 @@ public partial struct Quat<T>
     }
 
     [MethodImpl(AggressiveInlining)]
-    public static Quat<T> Inverse(Vec4<T> conjugate, T lengthSquared)
+    internal static Quat<T> Inverse(Vec4<T> conjugate, T lengthSquared, T eps)
     {
         if (SizeOf<T>() == 4)
         {
@@ -43,7 +39,7 @@ public partial struct Quat<T>
 
             return Vector128.AndNot(
                 conjugate.As128() / v,
-                Vector128.LessThanOrEqual(v, inverseEpsilon.As128())).Quat();
+                Vector128.LessThanOrEqual(v, Vector128.Create(eps))).Quat();
         }
         else
         {
@@ -51,7 +47,7 @@ public partial struct Quat<T>
 
             return Vector256.AndNot(
                 conjugate.As256() / v,
-                Vector256.LessThanOrEqual(v, inverseEpsilon.As256())).Quat();
+                Vector256.LessThanOrEqual(v, Vector256.Create(eps))).Quat();
         }
     }
 

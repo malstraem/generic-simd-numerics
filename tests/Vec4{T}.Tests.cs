@@ -132,11 +132,11 @@ public abstract class Vec4Signed<T> : Vec4Base<T>
 public abstract class Vec4Base<T>
     where T : unmanaged, INumber<T>
 {
-    protected static readonly Vec4<T>
-       a = Vec4<T>.Gen(T.One + T.One),
-       b = Vec4<T>.Gen(T.One),
+    protected readonly Vec4<T>
+       a = Vec4<T>.Gen(T.One),
+       b = Vec4<T>.Gen(T.One + T.One),
        min = Vec4<T>.Gen(-T.One),
-       max = a;
+       max = Vec4<T>.Gen(T.One);
 
     [Test, DisplayName("a + b")]
     public async Task Add()
@@ -172,7 +172,7 @@ public abstract class Vec4Base<T>
     }
 
     [Test, DisplayName("a × b (element wise)")]
-    public async Task MultiplyWise()
+    public async Task Multiply()
     {
         var mul = a * b;
 
@@ -183,7 +183,7 @@ public abstract class Vec4Base<T>
     }
 
     [Test, DisplayName("a / b (element wise)")]
-    public async Task DivideWise()
+    public async Task Divide()
     {
         var div = a / b;
 

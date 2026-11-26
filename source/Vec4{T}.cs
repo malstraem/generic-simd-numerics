@@ -1,19 +1,59 @@
 namespace System.Numerics;
 
 [StructLayout(LayoutKind.Sequential)]
-public partial struct Vec4<T>(T x, T y, T z, T w) :
+public partial struct Vec4<T> :
     IVector<Vec4<T>, T>,
     IVectorScalarOperators<Vec4<T>, T>,
     IEquatable<Vec4<T>>
         where T : unmanaged, INumber<T>
 {
-    public T X = x, Y = y, Z = z, W = w;
+    public T X, Y, Z, W;
 
-    public Vec4(T n) : this(n, n, n, n) { }
+    public Vec4(T x, T y, T z, T w)
+    {
+        X = x; Y = y; Z = z; W = w;
+    }
 
-    public static Vec4<T> One { get; } = new(T.One);
+    public Vec4(T n)
+    {
+        if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+            this = Vector128.Create(n).Vec4();
 
-    public static Vec4<T> Zero { get; } = new(T.Zero);
+        if (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
+            this = Vector256.Create(n).Vec4();
+
+        this = new(T.One, T.One, T.One, T.One);
+    }
+
+    public static Vec4<T> One
+    {
+        [MethodImpl(AggressiveInlining)]
+        get
+        {
+            if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+                return Vector128<T>.One.Vec4();
+
+            if (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
+                return Vector256<T>.One.Vec4();
+
+            return new(T.One);
+        }
+    }
+
+    public static Vec4<T> Zero
+    {
+        [MethodImpl(AggressiveInlining)]
+        get
+        {
+            if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+                return Vector128<T>.Zero.Vec4();
+
+            if (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
+                return Vector256<T>.Zero.Vec4();
+
+            return new(T.Zero);
+        }
+    }
 
     public static Vec4<T> UnitX { get; } = new(T.One, T.Zero, T.Zero, T.Zero);
 
