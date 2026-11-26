@@ -5,9 +5,10 @@ public partial struct Quat<T>(T x, T y, T z, T w) :
     IMultiplicativeIdentity<Quat<T>, Quat<T>>,
 
     IMultiplyOperators<Quat<T>, Quat<T>, Quat<T>>,
-    IDivisionOperators<Quat<T>, Quat<T>, Quat<T>>,
     IAdditionOperators<Quat<T>, Quat<T>, Quat<T>>,
     ISubtractionOperators<Quat<T>, Quat<T>, Quat<T>>,
+
+    IDivisionOperators<Quat<T>, T, Quat<T>>,
 
     IEqualityOperators<Quat<T>, Quat<T>, bool>,
     IEquatable<Quat<T>>
@@ -49,9 +50,6 @@ public partial struct Quat<T>(T x, T y, T z, T w) :
 
     [MethodImpl(AggressiveInlining)]
     public static Quat<T> operator *(Quat<T> a, Quat<T> b) => Quat.Multiply(a, b);
-
-    [MethodImpl(AggressiveInlining)]
-    public static Quat<T> operator /(Quat<T> a, Quat<T> b) => Quat.Divide(a, b);
     #endregion
 
     [MethodImpl(AggressiveInlining)]
@@ -70,13 +68,13 @@ public partial struct Quat<T>(T x, T y, T z, T w) :
     public readonly Quat<T> Normalize() => Quat.Normalize(this);
 
     [MethodImpl(AggressiveInlining)]
-    public readonly Quat<T> Inverse() => Quat.Inverse(this);
+    public readonly Quat<T> Inverse(T eps) => Quat.Inverse(this, eps);
 
     [MethodImpl(AggressiveInlining)]
     public readonly Quat<T> Lerp(Quat<T> q, T am) => Quat.Lerp(this, q, am);
 
     [MethodImpl(AggressiveInlining)]
-    public readonly Quat<T> Slerp(Quat<T> q, T am) => Quat.Slerp(this, q, am);
+    public readonly Quat<T> Slerp(Quat<T> q, T am, T eps) => Quat.Slerp(this, q, am, eps);
 
     public readonly Quat<TOther> As<TOther>()
         where TOther : unmanaged, IFloatingPoint<TOther>, IRootFunctions<TOther>, ITrigonometricFunctions<TOther>

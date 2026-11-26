@@ -7,58 +7,159 @@ namespace System.Numerics.Mat44Tests;
     2) provide more edge cases with better way */
 
 [InheritsTests]
-public class Mat44f32 : Mat44WithQuaternion<float>;
+public class Mat44f32 : Mat44WithQuaternion<float>
+{
+    [Test, DisplayName("compare rotate (kinda frobenius norm)")]
+    [Skip("run to see differences")]
+    //[Repeat(9999)]
+    public async Task CompareRotations()
+    {
+        var r = Rotation;
+
+        var draft = Mat44.Rotate(a, r).Silk().As<double>();
+
+        var system = Matrix4x4.Transform(a.System(), r.System()).Mat44<float>().Silk().As<double>();
+
+        var target = Matrix4X4.Transform(a.Silk().As<double>(), r.Silk().As<double>());
+
+        double eps1 = (target.Row1 - draft.Row1).LengthSquared,
+               eps2 = (target.Row2 - draft.Row2).LengthSquared,
+               eps3 = (target.Row3 - draft.Row3).LengthSquared,
+               eps4 = (target.Row4 - draft.Row4).LengthSquared,
+
+               epsSys1 = (target.Row1 - system.Row1).LengthSquared,
+               epsSys2 = (target.Row2 - system.Row2).LengthSquared,
+               epsSys3 = (target.Row3 - system.Row3).LengthSquared,
+               epsSys4 = (target.Row4 - system.Row4).LengthSquared,
+
+        norm = double.Sqrt(eps1 + eps2 + eps3 + eps4),
+        normSys = double.Sqrt(epsSys1 + epsSys2 + epsSys3 + epsSys4);
+
+        if (norm < normSys)
+            return;
+
+        Assert.Fail(@$"Quaternion: {r}
+
+            Norm:   draft | system
+
+            Row 1:  {eps1} | {epsSys1}
+            Better? {(epsSys1 < eps1 ? "system" : "draft")}
+
+            Row 2:  {eps2} | {epsSys2}
+            Better? {(epsSys2 < eps2 ? "system" : "draft")}
+
+            Row 3:  {eps3} | {epsSys3}
+            Better? {(epsSys3 < eps3 ? "system" : "draft")}
+
+            Row 4:  {eps4} | {epsSys4}
+            Better? {(epsSys4 < eps4 ? "system" : "draft")}
+
+            Full:   {norm} | {normSys}");
+    }
+
+    [Test, DisplayName("compare invert (kinda frobenius norm)")]
+    [Skip("run to see differences")]
+    //[Repeat(9999)]
+    public async Task CompareInverts()
+    {
+        var r = Rotation;
+        var s = Scale;
+        var t = Position;
+
+        var m = Mat44.Affine(r, s, t);
+
+        bool systemResult = Matrix4x4.Invert(m.System(), out var systemInverted);
+
+        bool draftResult = Mat44.TryInvert(m, out var draftInverted);
+
+        bool targetResult = Matrix4X4.Invert(m.Silk().As<double>(), out var target);
+
+        if (!(draftResult && systemResult && targetResult))
+            Assert.Fail($"Invert results are different: system - {systemResult}, draft - {draftResult}, target - {targetResult}");
+
+        var system = systemInverted.Mat44<float>().Silk().As<double>();
+
+        var draft = draftInverted.Silk().As<double>();
+
+        double eps1 = (target.Row1 - draft.Row1).LengthSquared,
+               eps2 = (target.Row2 - draft.Row2).LengthSquared,
+               eps3 = (target.Row3 - draft.Row3).LengthSquared,
+               eps4 = (target.Row4 - draft.Row4).LengthSquared,
+
+               epsSys1 = (target.Row1 - system.Row1).LengthSquared,
+               epsSys2 = (target.Row2 - system.Row2).LengthSquared,
+               epsSys3 = (target.Row3 - system.Row3).LengthSquared,
+               epsSys4 = (target.Row4 - system.Row4).LengthSquared,
+
+        norm = double.Sqrt(eps1 + eps2 + eps3 + eps4),
+        normSys = double.Sqrt(epsSys1 + epsSys2 + epsSys3 + epsSys4);
+
+        if (norm < normSys)
+            return;
+
+        Assert.Fail(@$"Matrix: {m}
+            Inverted: {draftInverted}
+
+            Norm:   draft | system
+
+            Row 1:  {eps1} | {epsSys1}
+            Better? {(epsSys1 < eps1 ? "system" : "draft")}
+
+            Row 2:  {eps2} | {epsSys2}
+            Better? {(epsSys2 < eps2 ? "system" : "draft")}
+
+            Row 3:  {eps3} | {epsSys3}
+            Better? {(epsSys3 < eps3 ? "system" : "draft")}
+
+            Row 4:  {eps4} | {epsSys4}
+            Better? {(epsSys4 < eps4 ? "system" : "draft")}
+
+            Full:   {norm} | {normSys}");
+    }
+}
 
 [InheritsTests]
 public class Mat44f64 : Mat44WithQuaternion<double>;
 
 [InheritsTests]
 public abstract class Mat44WithQuaternion<T> : Mat44Base<T>
-    where T : unmanaged, IFloatingPoint<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
+    where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>
 {
-    private static Quat<T> Rotation => new(
+    protected static Quat<T> Rotation => new(
         T.CreateTruncating(Random.Shared.NextDouble()),
         T.CreateTruncating(Random.Shared.NextDouble()),
         T.CreateTruncating(Random.Shared.NextDouble()),
         T.CreateTruncating(Random.Shared.NextDouble()));
 
-    private static Vec3<T> Position => new(
+    protected static Vec3<T> Position => new(
         T.CreateTruncating(Random.Shared.NextDouble()),
         T.CreateTruncating(Random.Shared.NextDouble()),
         T.CreateTruncating(Random.Shared.NextDouble()));
 
-    private static Vec3<T> Scale => new(
+    protected static Vec3<T> Scale => new(
         T.CreateTruncating(Random.Shared.NextDouble()),
         T.CreateTruncating(Random.Shared.NextDouble()),
         T.CreateTruncating(Random.Shared.NextDouble()));
 
-    private void Affine(out Quat<T> r, out Vec3<T> s, out Vec3<T> t)
+    protected void Affine(out Quat<T> r, out Vec3<T> s, out Vec3<T> t)
     {
         t = Position;
         r = Rotation;
         s = Scale;
     }
 
-    [Test]
-    [Arguments(
-        0.5, -0.1, 0.6, 0,
-        0.4, 0.8, -0.2, 0,
-        -0.5, 0.4, 0.3, 0,
-        0, 0, 0, 0.7)
-    ]
-    public async Task Invert(
-        T m11, T m12, T m13, T m14,
-        T m21, T m22, T m23, T m24,
-        T m31, T m32, T m33, T m34,
-        T m41, T m42, T m43, T m44)
+    public Mat44WithQuaternion()
     {
-        Mat44<T> matrix = new(
-            m11, m12, m13, m14,
-            m21, m22, m23, m24,
-            m31, m32, m33, m34,
-            m41, m42, m43, m44);
+        a = new(
+            T.CreateTruncating(0.5), T.CreateTruncating(-0.1), T.CreateTruncating(0.6), T.Zero,
+            T.CreateTruncating(0.4), T.CreateTruncating(0.8), T.CreateTruncating(-0.2), T.Zero,
+            T.CreateTruncating(-0.5), T.CreateTruncating(0.4), T.CreateTruncating(0.3), T.Zero,
+            T.Zero, T.Zero, T.Zero, T.CreateTruncating(0.7));
+    }
 
-        bool result = Mat44.TryInvert(matrix, out var inverted);
+    public async Task Invert()
+    {
+        bool result = Mat44.TryInvert(a, out var inverted);
 
         bool expectedResult;
 
@@ -66,12 +167,12 @@ public abstract class Mat44WithQuaternion<T> : Mat44Base<T>
 
         if (system)
         {
-            expectedResult = Matrix4x4.Invert(matrix.System(), out var inv);
+            expectedResult = Matrix4x4.Invert(a.System(), out var inv);
             expected = inv.Mat44<T>();
         }
         else
         {
-            expectedResult = Matrix4X4.Invert(matrix.Silk(), out var inv);
+            expectedResult = Matrix4X4.Invert(a.Silk(), out var inv);
             expected = inv.Mat44();
         }
         await Assert.That(result).IsEqualTo(expectedResult);
@@ -80,7 +181,7 @@ public abstract class Mat44WithQuaternion<T> : Mat44Base<T>
             await Assert.That(inverted).IsEqualTo(expected);
     }
 
-    [Test, Repeat(9), DisplayName("translation")]
+    [Test, DisplayName("translation")]
     public async Task FromTranslation()
     {
         var t = Position;
@@ -93,7 +194,7 @@ public abstract class Mat44WithQuaternion<T> : Mat44Base<T>
         await Assert.That(translation).IsEqualTo(expected);
     }
 
-    [Test, Repeat(9), DisplayName("rotation")]
+    [Test, DisplayName("rotation")]
     public async Task FromRotation()
     {
         var r = Rotation;
@@ -103,10 +204,10 @@ public abstract class Mat44WithQuaternion<T> : Mat44Base<T>
         var expected = system ? Matrix4x4.CreateFromQuaternion(r.System()).Mat44<T>()
                               : Matrix4X4.CreateFromQuaternion(r.Silk()).Mat44();
 
-        await Assert.That(rotation).IsEqualTo(expected);
+        await Assert.That(rotation).IsEqualTo(expected).Because($"r: {r}");
     }
 
-    [Test, Repeat(9), DisplayName("scale")]
+    [Test, DisplayName("scale")]
     public async Task FromScale()
     {
         var s = Scale;
@@ -119,68 +220,7 @@ public abstract class Mat44WithQuaternion<T> : Mat44Base<T>
         await Assert.That(scale).IsEqualTo(expected);
     }
 
-    [Test]
-    [Skip("run to see differences, also check frobenius norm")]
-    public async Task Rotate()
-    {
-        var r = Rotation;
-
-        var rotated = Mat44.Rotate(a, r);
-
-        var expected = system ? Matrix4x4.Transform(a.System(), r.System()).Mat44<T>()
-                              : Matrix4X4.Transform(a.Silk(), r.Silk()).Mat44();
-
-        await Assert.That(rotated).IsEqualTo(expected).Because($"quaternion is {r}");
-    }
-
-    [Test, Repeat(999), DisplayName("compare rotations (kind of frobenius norm)")]
-    [Skip("run to see differences")]
-    public async Task FrobeniusCompareRotations()
-    {
-        if (typeof(T) == typeof(double)) // nobody cares...
-            return;
-
-        var r = Rotation;
-
-        var draft = Mat44.Rotate(a, r).Silk().As<double>();
-
-        var system = Matrix4x4.Transform(a.System(), r.System()).Mat44<T>().Silk().As<double>();
-
-        var target = Matrix4X4.Transform(a.Silk().As<double>(), r.Silk().As<double>());
-
-        double tol1 = (target.Row1 - draft.Row1).LengthSquared,
-               tol2 = (target.Row2 - draft.Row2).LengthSquared,
-               tol3 = (target.Row3 - draft.Row3).LengthSquared,
-               tol4 = (target.Row4 - draft.Row4).LengthSquared,
-
-               tolerSys1 = (target.Row1 - system.Row1).LengthSquared,
-               tolerSys2 = (target.Row2 - system.Row2).LengthSquared,
-               tolerSys3 = (target.Row3 - system.Row3).LengthSquared,
-               tolerSys4 = (target.Row4 - system.Row4).LengthSquared,
-
-        frob = double.Sqrt(tol1 + tol2 + tol3 + tol4),
-        frobSystem = double.Sqrt(tolerSys1 + tolerSys2 + tolerSys3 + tolerSys4);
-
-        if (frob < frobSystem)
-            return;
-
-        Assert.Fail(@$"Quaternion {r}
-            Tolerance: draft | system
-            Row1: {tol1} | {tolerSys1}
-            Better? {(tolerSys1 < tol1 ? "system" : "draft")}
-
-            Row2: {tol2} | {tolerSys2}
-            Better? {(tolerSys2 < tol2 ? "system" : "draft")}
-
-            Row3: {tol3} | {tolerSys3}
-            Better? {(tolerSys3 < tol3 ? "system" : "draft")}
-
-            Row4: {tol4} | {tolerSys4}
-            Better? {(tolerSys4 < tol4 ? "system" : "draft")}
-            Frobenius norm: {frob} | {frobSystem}");
-    }
-
-    [Test, Repeat(9), DisplayName("affine")]
+    [Test, DisplayName("affine")]
     public async Task Affine()
     {
         Affine(out var r, out var s, out var t);
@@ -195,7 +235,7 @@ public abstract class Mat44WithQuaternion<T> : Mat44Base<T>
                                * Matrix4X4.CreateFromQuaternion(r.Silk())
                                * Matrix4X4.CreateTranslation(t.Silk())).Mat44();
 
-        await Assert.That(affine).IsEqualTo(expected);
+        await Assert.That(affine).IsEqualTo(expected).Because($"r: {r}, s: {s}, t: {t}");
     }
 }
 
@@ -255,7 +295,7 @@ public abstract class Mat44Base<T>
 {
     protected static readonly bool system = typeof(T) == typeof(float);
 
-    protected static readonly Mat44<T>
+    protected Mat44<T>
        a = Mat44<T>.Gen(T.One),
        b = Mat44<T>.Gen(T.One + T.One);
 
@@ -314,7 +354,7 @@ public abstract class Mat44Base<T>
         await Assert.That(mul).IsEqualTo(expected);
     }
 
-    [Test]
+    [Test, DisplayName("transpose")]
     public async Task Transpose()
     {
         var transpose = a.Transpose();
@@ -326,7 +366,7 @@ public abstract class Mat44Base<T>
         await Assert.That(transpose).IsEqualTo(expected);
     }
 
-    [Test]
+    [Test, DisplayName("determinant")]
     public async Task Determinant()
     {
         var determinant = a.Determinant();

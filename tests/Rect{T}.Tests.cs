@@ -33,10 +33,10 @@ public class Rectui64 : RectBase<ulong>;
 public class RectBase<T>
     where T : unmanaged, INumber<T>
 {
-    protected static readonly Vec2<T>
+    protected readonly Vec2<T>
        point = Vec2<T>.Gen(T.One);
 
-    protected static readonly Rect<T>
+    protected readonly Rect<T>
        a = Rect<T>.Gen(T.One),
        b = Rect<T>.Gen(T.One + T.One);
 

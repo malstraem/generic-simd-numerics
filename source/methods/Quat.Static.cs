@@ -68,8 +68,13 @@ public static class Quat
     }
 
     [MethodImpl(AggressiveInlining)]
-    public static Quat<T> Divide<T>(Quat<T> a, Quat<T> b)
+    public static Quat<T> Divide<T>(Quat<T> a, Quat<T> b, T eps)
         where T : unmanaged, IFloatingPoint<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
+            => Multiply(a, Inverse(b, eps));
+
+    [MethodImpl(AggressiveInlining)]
+    public static Quat<T> Divide<T>(Quat<T> a, Quat<T> b)
+        where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>
             => Multiply(a, Inverse(b));
 
     [MethodImpl(AggressiveInlining)]
@@ -105,7 +110,7 @@ public static class Quat
     }
 
     [MethodImpl(AggressiveInlining)]
-    public static Quat<T> Inverse<T>(Quat<T> q)
+    public static Quat<T> Inverse<T>(Quat<T> q, T eps)
         where T : unmanaged, IFloatingPoint<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
     {
         var conjugate = Conjugate(q);
@@ -114,7 +119,7 @@ public static class Quat
         if ((SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
          || (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector128.IsHardwareAccelerated))
         {
-            return Quat<T>.Inverse(conjugate.Vec4(), lengthSquared);
+            return Quat<T>.Inverse(conjugate.Vec4(), lengthSquared, eps);
         }
         var c = T.One / lengthSquared;
 
@@ -123,6 +128,11 @@ public static class Quat
 
         return conjugate * c;
     }
+
+    //[MethodImpl(AggressiveInlining)]
+    //public static Quat<T> Inverse<T>(Quat<T> q)
+    //    where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>
+    //        => Inverse(q, T.BitIncrement(T.One) - T.One);
 
     [MethodImpl(AggressiveInlining)]
     public static Quat<T> Lerp<T>(Quat<T> a, Quat<T> b, T am)
@@ -144,7 +154,7 @@ public static class Quat
     }
 
     [MethodImpl(AggressiveInlining)]
-    public static Quat<T> Slerp<T>(Quat<T> a, Quat<T> b, T amount)
+    public static Quat<T> Slerp<T>(Quat<T> a, Quat<T> b, T amount, T eps)
         where T : unmanaged, IFloatingPoint<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
     {
         T cosω = a.Dot(b), sign = T.One, sa, sb;
@@ -155,7 +165,7 @@ public static class Quat
             sign = -sign;
         }
 
-        if (cosω > (T.One - Quat<T>.slerpEpsilon))
+        if (cosω > eps)
         {
             sa = T.One - amount;
             sb = amount * sign;
@@ -246,4 +256,17 @@ public static class Quat
         where T : unmanaged, IFloatingPoint<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
         where T2 : unmanaged, IFloatingPoint<T2>, IRootFunctions<T2>, ITrigonometricFunctions<T2>
             => Vec4.As<T, T2>(q.Vec4()).Quat();
+
+    extension<T>(Quat<T> q)
+        where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>
+    {
+        [MethodImpl(AggressiveInlining)]
+        public static Quat<T> operator /(Quat<T> a, Quat<T> b) => Divide(a, b);
+
+        [MethodImpl(AggressiveInlining)]
+        public Quat<T> Inverse() => Inverse(q, T.BitIncrement(T.One) - T.One);
+
+        [MethodImpl(AggressiveInlining)]
+        public Quat<T> Slerp(Quat<T> other, T am) => Slerp(q, other, am, T.BitDecrement(T.One));
+    }
 }

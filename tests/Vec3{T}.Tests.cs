@@ -105,11 +105,11 @@ public abstract class Vec3Root<T> : Vec3Base<T>
 public abstract class Vec3Base<T>
     where T : unmanaged, INumber<T>
 {
-    protected static readonly Vec3<T>
-       a = Vec3<T>.Gen(T.One + T.One),
-       b = Vec3<T>.Gen(T.One),
+    protected readonly Vec3<T>
+       a = Vec3<T>.Gen(T.One),
+       b = Vec3<T>.Gen(T.One + T.One),
        min = Vec3<T>.Gen(-T.One),
-       max = a;
+       max = Vec3<T>.Gen(T.One);
 
     [Test, DisplayName("a + b")]
     public async Task Add()
@@ -145,7 +145,7 @@ public abstract class Vec3Base<T>
     }
 
     [Test, DisplayName("a × b (element wise)")]
-    public async Task MultiplyWise()
+    public async Task Multiply()
     {
         var mul = a * b;
 
@@ -156,7 +156,7 @@ public abstract class Vec3Base<T>
     }
 
     [Test, DisplayName("a / b (element wise)")]
-    public async Task DivideWise()
+    public async Task Divide()
     {
         var div = a / b;
 

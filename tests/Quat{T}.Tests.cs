@@ -13,7 +13,7 @@ public class Quatf32 : QuatBase<float>;
 public class Quatf64 : QuatBase<double>;
 
 public abstract class QuatBase<T>
-    where T : unmanaged, IFloatingPoint<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
+    where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>
 {
     private static readonly bool system = typeof(T) == typeof(float);
 
@@ -21,10 +21,10 @@ public abstract class QuatBase<T>
                               num2 = T.CreateTruncating(0.5),
                               num3 = T.CreateTruncating(0.333333333);
 
-    private static readonly Vec3<T> axis = new(num3, num3, num3);
+    private readonly Vec3<T> axis = new(num3, num3, num3);
 
-    private static readonly Quat<T> a = new(num1, num1, num1, num1),
-                                    b = new(num2, num2, num2, num2);
+    private readonly Quat<T> a = new(num1, num1, num1, num1),
+                             b = new(num2, num2, num2, num2);
 
     [Test, DisplayName("a × b")]
     public async Task Multiply()
@@ -207,7 +207,7 @@ public abstract class QuatBase<T>
             return;
         }
 
-        var eps = T.One / T.CreateTruncating(1e-15);
+        var eps = T.One / T.CreateChecked(1e-15);
 
         var expected = Quaternion<T>.Inverse(quat.Silk()).Quat();
 
