@@ -2,6 +2,6 @@
   <ItemGroup>
     <PackageVersion Include="Silk.NET.Maths" Version="2.23.0" />
     <PackageVersion Include="TUnit" Version="1.87.12" />
-    <PackageVersion Include="BenchmarkDotNet" Version="0.16.0-nightly.20261120.689" />
+    <PackageVersion Include="BenchmarkDotNet" Version="0.16.0-nightly.20261127.698" />
   </ItemGroup>
 </Project>

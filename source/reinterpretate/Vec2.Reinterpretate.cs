@@ -11,8 +11,17 @@ internal static class ReinterpretateVec2
         [MethodImpl(AggressiveInlining)]
         internal Vector128<T> As128()
         {
+            if (typeof(T) == typeof(float))
+                return Vector128.Create((float)(object)v.X, (float)(object)v.Y, 0, 0).As<float, T>();
+
             if (SizeOf<T>() == 8)
                 return BitCast<Vec2<T>, Vector128<T>>(v);
+
+            //if (SizeOf<T>() == 4)
+            //    return BitCast<Vec2<T>, Vector2>(v).AsVector128Unsafe().As<float, T>();
+
+            //if (SizeOf<T>() == 8)
+            //    return BitCast<Vec2<T>, Vector128<T>>(v);
 
             return Vector128<T>.Zero
                 .WithElement(0, v.X)
@@ -33,10 +42,13 @@ internal static class ReinterpretateVec2
         {
             SkipInit(out Vec2<T> v);
 
+            if (SizeOf<T>() == 4)
+                return BitCast<double, Vec2<T>>(xmm.AsDouble().ToScalar());
+
             if (SizeOf<T>() == 8)
                 return BitCast<Vector128<T>, Vec2<T>>(xmm);
-            else
-                v.X = xmm[0]; v.Y = xmm[1];
+
+            v.X = xmm[0]; v.Y = xmm[1];
 
             return v;
         }

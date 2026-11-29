@@ -27,9 +27,9 @@ public static partial class Mat44
             ).As<float, T>().Vec4();
         }
         return Vector256.ConcatLowerLower(
-            Vector256.Shuffle(a.As256().AsDouble(), Vector256.Create(x, y, 0, 0)).As<double, T>(),
-            Vector256.Shuffle(b.As256().AsDouble(), Vector256.Create(z, w, 0, 0)).As<double, T>()
-        ).Vec4();
+            Vector256.Shuffle(a.As256().AsDouble(), Vector256.Create(x, y, 0, 0)),
+            Vector256.Shuffle(b.As256().AsDouble(), Vector256.Create(z, w, 0, 0))
+        ).As<double, T>().Vec4();
 #pragma warning restore CA1857
     }
 

@@ -88,8 +88,8 @@ public class StressMat44WithQuat<T> : BaseStressMat44<T>
     public void Invert()
     {
         for (int i = 0; i < Count; i++)
-            //_ = mats[i].TryInvert(out @out[i]);
-            _ = Mat44.TryInvert(mats[i], out @out[i]);
+            //_ = inverts[i].TryInvert(out @out[i]);
+            _ = Mat44.TryInvert(inverts[i], out @out[i]);
     }
 
     //[Benchmark]
@@ -149,12 +149,12 @@ public abstract class BaseStressMat44<T> : BaseBench<T>
     //        @out[i] = mats[i] - mats[i + 1];
     //}
 
-    //[Benchmark]
-    //public void Multiply()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        @out[i] = mats[i] * mats[i + 1];
-    //}
+    [Benchmark]
+    public void Multiply()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            @out[i] = mats[i] * mats[i + 1];
+    }
 
     //[Benchmark]
     //public void Transpose()

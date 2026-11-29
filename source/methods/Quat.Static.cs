@@ -129,11 +129,6 @@ public static class Quat
         return conjugate * c;
     }
 
-    //[MethodImpl(AggressiveInlining)]
-    //public static Quat<T> Inverse<T>(Quat<T> q)
-    //    where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>
-    //        => Inverse(q, T.BitIncrement(T.One) - T.One);
-
     [MethodImpl(AggressiveInlining)]
     public static Quat<T> Lerp<T>(Quat<T> a, Quat<T> b, T am)
         where T : unmanaged, IFloatingPoint<T>, IRootFunctions<T>, ITrigonometricFunctions<T>

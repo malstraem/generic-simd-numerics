@@ -5,15 +5,11 @@ namespace System.Numerics;
 public partial struct Quat<T>
 {
     private static readonly Vec4<T>
-    inv1 = new(+T.One, -T.One, +T.One, -T.One),
-    inv2 = new(+T.One, +T.One, -T.One, -T.One),
-    inv3 = new(-T.One, +T.One, +T.One, -T.One),
+        inv1 = new(+T.One, -T.One, +T.One, -T.One),
+        inv2 = new(+T.One, +T.One, -T.One, -T.One),
+        inv3 = new(-T.One, +T.One, +T.One, -T.One),
 
-    conjugate = new(-T.One, -T.One, -T.One, +T.One);
-
-    internal static readonly T slerpEpsilon = typeof(T) == typeof(float)
-        ? T.CreateChecked(MathF.BitIncrement(1f) - 1f)
-        : T.CreateChecked(Math.BitIncrement(1d) - 1d);
+        conjugate = new(-T.One, -T.One, -T.One, +T.One);
 
     [MethodImpl(AggressiveInlining)]
     internal static Quat<T> Conjugate(Quat<T> q) => (q.Vec4() * conjugate).Quat();

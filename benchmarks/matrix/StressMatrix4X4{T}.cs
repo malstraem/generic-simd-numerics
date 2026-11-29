@@ -75,12 +75,12 @@ public class StressMatrix4X4WithQuaternion<T> : BaseStressMatrix4X4<T>
         }
     }
 
-    //[Benchmark]
-    //public void Invert()
-    //{
-    //    for (int i = 0; i < Count; i++)
-    //        _ = Matrix4X4.Invert(mats[i], out @out[i]);
-    //}
+    [Benchmark]
+    public void Invert()
+    {
+        for (int i = 0; i < Count; i++)
+            _ = Matrix4X4.Invert(inverts[i], out @out[i]);
+    }
 
     //[Benchmark]
     //public void Rotation()

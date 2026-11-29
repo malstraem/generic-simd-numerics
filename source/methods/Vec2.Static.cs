@@ -48,7 +48,7 @@ public static class Vec2
     public static bool Equal<T>(Vec2<T> a, Vec2<T> b)
         where T : unmanaged, INumber<T>
     {
-        if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+        if ((SizeOf<T>() == 4 || SizeOf<T>() == 8) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
             return a.As128() == b.As128();
 
         return a.X == b.X && a.Y == b.Y;
@@ -65,7 +65,7 @@ public static class Vec2
     public static bool NotEqual<T>(Vec2<T> a, Vec2<T> b)
         where T : unmanaged, INumber<T>
     {
-        if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+        if ((SizeOf<T>() == 4 || SizeOf<T>() == 8) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
             return a.As128() != b.As128();
 
         return a.X != b.X && a.Y != b.Y;
@@ -75,7 +75,7 @@ public static class Vec2
     public static Vec2<T> Add<T>(Vec2<T> v, T n)
         where T : unmanaged, INumber<T>
     {
-        if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+        if ((SizeOf<T>() == 4 || SizeOf<T>() == 8) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
             return (v.As128() + Vector128.Create(n)).Vec2();
 
         return new(v.X + n, v.Y + n);
@@ -85,7 +85,7 @@ public static class Vec2
     public static Vec2<T> Subtract<T>(Vec2<T> v, T n)
         where T : unmanaged, INumber<T>
     {
-        if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+        if ((SizeOf<T>() == 4 || SizeOf<T>() == 8) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
             return (v.As128() - Vector128.Create(n)).Vec2();
 
         return new(v.X - n, v.Y - n);
@@ -95,17 +95,17 @@ public static class Vec2
     public static Vec2<T> Add<T>(Vec2<T> a, Vec2<T> b)
         where T : unmanaged, INumber<T>
     {
-        if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+        if ((SizeOf<T>() == 4 || SizeOf<T>() == 8) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
             return (a.As128() + b.As128()).Vec2();
 
-        return a + b;
+        return new(a.X + b.X, a.Y + b.Y);
     }
 
     [MethodImpl(AggressiveInlining)]
     public static Vec2<T> Subtract<T>(Vec2<T> a, Vec2<T> b)
         where T : unmanaged, INumber<T>
     {
-        if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+        if ((SizeOf<T>() == 4 || SizeOf<T>() == 8) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
             return (a.As128() - b.As128()).Vec2();
 
         return new(a.X - b.X, a.Y - b.Y);
@@ -115,7 +115,7 @@ public static class Vec2
     public static Vec2<T> Multiply<T>(Vec2<T> v, T n)
         where T : unmanaged, INumber<T>
     {
-        if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+        if ((SizeOf<T>() == 4 || SizeOf<T>() == 8) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
             return (v.As128() * n).Vec2();
 
         return new(v.X * n, v.Y * n);
@@ -125,7 +125,7 @@ public static class Vec2
     public static Vec2<T> Divide<T>(Vec2<T> v, T n)
         where T : unmanaged, INumber<T>
     {
-        if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+        if ((SizeOf<T>() == 4 || SizeOf<T>() == 8) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
             return (v.As128() / n).Vec2();
 
         return new(v.X / n, v.Y / n);
@@ -135,7 +135,7 @@ public static class Vec2
     public static Vec2<T> Multiply<T>(Vec2<T> a, Vec2<T> b)
         where T : unmanaged, INumber<T>
     {
-        if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+        if ((SizeOf<T>() == 4 || SizeOf<T>() == 8) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
             return (a.As128() * b.As128()).Vec2();
 
         return new(a.X * b.X, a.Y * b.Y);
@@ -145,7 +145,7 @@ public static class Vec2
     public static Vec2<T> Divide<T>(Vec2<T> a, Vec2<T> b)
         where T : unmanaged, INumber<T>
     {
-        if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+        if ((SizeOf<T>() == 4 || SizeOf<T>() == 8) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
             return (a.As128() / b.As128()).Vec2();
 
         return new(a.X / b.X, a.Y / b.Y);
@@ -155,7 +155,7 @@ public static class Vec2
     public static T Sum<T>(Vec2<T> v)
         where T : unmanaged, INumber<T>
     {
-        if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+        if ((SizeOf<T>() == 4 || SizeOf<T>() == 8) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
             return Vector128.Sum(v.As128());
 
         return v.X + v.Y;
@@ -165,7 +165,7 @@ public static class Vec2
     public static T Dot<T>(Vec2<T> a, Vec2<T> b)
         where T : unmanaged, INumber<T>
     {
-        if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+        if ((SizeOf<T>() == 4 || SizeOf<T>() == 8) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
             return Vector128.Dot(a.As128(), b.As128());
 
         return Sum(a * b);
@@ -175,7 +175,7 @@ public static class Vec2
     public static Vec2<T> Min<T>(Vec2<T> a, Vec2<T> b)
         where T : unmanaged, INumber<T>
     {
-        if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+        if ((SizeOf<T>() == 4 || SizeOf<T>() == 8) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
             return Vector128.Min(a.As128(), b.As128()).Vec2();
 
         return new(T.Min(a.X, b.X), T.Min(a.Y, b.Y));
@@ -185,7 +185,7 @@ public static class Vec2
     public static Vec2<T> Max<T>(Vec2<T> a, Vec2<T> b)
         where T : unmanaged, INumber<T>
     {
-        if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+        if ((SizeOf<T>() == 4 || SizeOf<T>() == 8) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
             return Vector128.Max(a.As128(), b.As128()).Vec2();
 
         return new(T.Max(a.X, b.X), T.Max(a.Y, b.Y));
@@ -195,7 +195,7 @@ public static class Vec2
     public static Vec2<T> Clamp<T>(Vec2<T> v, Vec2<T> min, Vec2<T> max)
         where T : unmanaged, INumber<T>
     {
-        if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+        if ((SizeOf<T>() == 4 || SizeOf<T>() == 8) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
             return Vector128.Clamp(v.As128(), min.As128(), max.As128()).Vec2();
 
         return Min(max, Max(v, min));
@@ -238,7 +238,7 @@ public static class Vec2
         [MethodImpl(AggressiveInlining)]
         public static Vec2<T> operator -(Vec2<T> v)
         {
-            if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+            if ((SizeOf<T>() == 4 || SizeOf<T>() == 8) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
                 return (-v.As128()).Vec2();
 
             return new(-v.X, -v.Y);
@@ -251,7 +251,7 @@ public static class Vec2
         [MethodImpl(AggressiveInlining)]
         public Vec2<T> Abs()
         {
-            if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+            if ((SizeOf<T>() == 4 || SizeOf<T>() == 8) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
                 return Vector128.Abs(v.As128()).Vec2();
 
             return new(T.Abs(v.X), T.Abs(v.Y));
@@ -275,7 +275,7 @@ public static class Vec2
         [MethodImpl(AggressiveInlining)]
         public Vec2<T> SquareRoot()
         {
-            if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+            if ((SizeOf<T>() == 4 || SizeOf<T>() == 8) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
                 return Vector128.Sqrt(v.As128()).Vec2();
 
             return new(T.Sqrt(v.X), T.Sqrt(v.Y));
@@ -322,7 +322,7 @@ public static class Vec2
             [MethodImpl(AggressiveInlining)]
             get
             {
-                if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+                if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
                     return Vector128<T>.E.Vec2();
 
                 return new(T.E);
@@ -334,7 +334,7 @@ public static class Vec2
             [MethodImpl(AggressiveInlining)]
             get
             {
-                if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+                if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
                     return Vector128<T>.Pi.Vec2();
 
                 return new(T.Pi);
@@ -346,7 +346,7 @@ public static class Vec2
             [MethodImpl(AggressiveInlining)]
             get
             {
-                if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+                if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
                     return Vector128<T>.Tau.Vec2();
 
                 return new(T.Tau);
@@ -362,7 +362,7 @@ public static class Vec2
             [MethodImpl(AggressiveInlining)]
             get
             {
-                if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+                if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
                     return Vector128<T>.NaN.Vec2();
 
                 return new(T.NaN);
@@ -374,7 +374,7 @@ public static class Vec2
             [MethodImpl(AggressiveInlining)]
             get
             {
-                if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+                if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
                     return Vector128<T>.PositiveInfinity.Vec2();
 
                 return new(T.PositiveInfinity);
@@ -386,7 +386,7 @@ public static class Vec2
             [MethodImpl(AggressiveInlining)]
             get
             {
-                if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+                if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
                     return Vector128<T>.NegativeInfinity.Vec2();
 
                 return new(T.NegativeInfinity);

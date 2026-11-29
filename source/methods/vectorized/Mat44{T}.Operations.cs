@@ -7,7 +7,7 @@ namespace System.Numerics;
 public static partial class Mat44
 {
     [MethodImpl(AggressiveInlining)]
-    private static Mat44<T> TransposeSoft<T>(Mat44<T> m)
+    private static Mat44<T> TransposeScalar<T>(Mat44<T> m)
         where T : unmanaged, INumber<T> => new(
             m.X.X, m.Y.X, m.Z.X, m.W.X,
             m.X.Y, m.Y.Y, m.Z.Y, m.W.Y,
@@ -57,7 +57,7 @@ public static partial class Mat44
 
             return m;
         }
-        return TransposeSoft(m);
+        return TransposeScalar(m);
     }
 
     [MethodImpl(AggressiveInlining)]
@@ -92,7 +92,7 @@ public static partial class Mat44
 
             return m;
         }
-        return TransposeSoft(m);
+        return TransposeScalar(m);
     }
 
     [MethodImpl(AggressiveInlining)]
@@ -145,8 +145,9 @@ public static partial class Mat44
 
         a = (y.ZWXY() * w).YXWZ();          /// fp, eo, hn, gm
         b = a - a.ZWXY();                   /// fp - hn, eo - gm, hn - fp, gm - eo
+        z = z.ZWXY();
 
-        c0 = z.ZWXY().Estimate(b, c0);      /// C0 += (k, l, i, j) * B => (C11, C12, C13, C14)
+        c0 = z.Estimate(b, c0);             /// C0 += (k, l, i, j) * B => (C11, C12, C13, C14)
 
         T determinant = x.Dot(c0);          /// a * C11 + b * C12 + c * C13 + d * C14
 

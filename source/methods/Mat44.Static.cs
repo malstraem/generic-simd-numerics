@@ -274,7 +274,7 @@ public static partial class Mat44
         if (SizeOf<T>() == 8)
             return Transpose64(m);
 
-        return TransposeSoft(m);
+        return TransposeScalar(m);
     }
 
     [Obsolete("vectorize, todo 'Scale' with input matrix")]
@@ -323,14 +323,9 @@ public static partial class Mat44
     }
 
     [MethodImpl(AggressiveInlining)]
-    public static bool TryInvert<T>(Mat44<T> m, T eps, out Mat44<T> inv)
+    private static bool TryInvertScalar<T>(Mat44<T> m, T eps, out Mat44<T> inv)
         where T : unmanaged, IFloatingPoint<T>
     {
-        if ((SizeOf<T>() == 4 && Vector128<T>.IsSupported)
-         || (SizeOf<T>() == 8 && Vector256<T>.IsSupported))
-        {
-            return TryInvert(m.X, m.Y, m.Z, m.W, eps, out inv);
-        }
         SkipInit(out inv);
 
         T
@@ -388,6 +383,18 @@ public static partial class Mat44
         inv *= T.One / determinant;
 
         return true;
+    }
+
+    [MethodImpl(AggressiveInlining)]
+    public static bool TryInvert<T>(Mat44<T> m, T eps, out Mat44<T> inv)
+        where T : unmanaged, IFloatingPoint<T>
+    {
+        if ((SizeOf<T>() == 4 && Vector128<T>.IsSupported)
+         || (SizeOf<T>() == 8 && Vector256<T>.IsSupported))
+        {
+            return TryInvert(m.X, m.Y, m.Z, m.W, eps, out inv);
+        }
+        return TryInvertScalar(m, eps, out inv); // respect inlining budget
     }
 
     /**<summary>

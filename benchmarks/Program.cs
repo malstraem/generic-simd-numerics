@@ -1,10 +1,12 @@
+using System.Numerics.Bench;
+
 using BenchmarkDotNet.Running;
 
 // todo: post process results to prettified reports
 
 var bench = BenchmarkSwitcher.FromTypes([
-    //typeof(StressVector2),
-    //typeof(StressVec2<>),
+    typeof(StressVector2),
+    typeof(StressVec2<>),
     //typeof(StressVector2D<>),
 
     //typeof(StressVec2I<>),

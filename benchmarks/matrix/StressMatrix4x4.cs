@@ -50,12 +50,12 @@ public class StressMatrix4x4 : BaseBench<float>
     //        @out[i] = mats[i] - mats[i + 1];
     //}
 
-    //[Benchmark]
-    //public void Multiply()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        @out[i] = mats[i] * mats[i + 1];
-    //}
+    [Benchmark]
+    public void Multiply()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            @out[i] = mats[i] * mats[i + 1];
+    }
 
     //[Benchmark]
     //public void Transpose()
@@ -64,18 +64,18 @@ public class StressMatrix4x4 : BaseBench<float>
     //        @out[i] = Matrix4x4.Transpose(mats[i]);
     //}
 
-    [Benchmark]
-    public void Determinant()
-    {
-        for (int i = 0; i < Count; i++)
-            nums[i] = mats[i].GetDeterminant();
-    }
+    //[Benchmark]
+    //public void Determinant()
+    //{
+    //    for (int i = 0; i < Count; i++)
+    //        nums[i] = mats[i].GetDeterminant();
+    //}
 
     [Benchmark]
     public void Invert()
     {
         for (int i = 0; i < Count; i++)
-            _ = Matrix4x4.Invert(mats[i], out @out[i]);
+            _ = Matrix4x4.Invert(inverts[i], out @out[i]);
     }
 
     //[Benchmark]
