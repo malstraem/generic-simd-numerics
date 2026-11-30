@@ -7,7 +7,7 @@ namespace System.Numerics;
 public partial struct Vec4<T>
 {
     [MethodImpl(AggressiveInlining)]
-    internal static Vec4<T2> ScalarConvert<T2>(Vec4<T> v)
+    internal static Vec4<T2> ConvertScalar<T2>(Vec4<T> v)
         where T2 : unmanaged, INumber<T2> => new(
             T2.CreateTruncating(v.X),
             T2.CreateTruncating(v.Y),
@@ -48,7 +48,7 @@ public partial struct Vec4<T>
             }
             // another type cases
         }
-        return ScalarConvert<T2>(v);
+        return ConvertScalar<T2>(v);
     }
 
     [MethodImpl(AggressiveInlining)]
@@ -86,6 +86,6 @@ public partial struct Vec4<T>
             // ...
             // another type cases
         }
-        return ScalarConvert<T2>(v);
+        return ConvertScalar<T2>(v);
     }
 }

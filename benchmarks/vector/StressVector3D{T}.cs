@@ -10,6 +10,13 @@ public class StressVector3D<T> : BaseStressVector3D<T>
     where T : unmanaged, INumber<T>
 {
     [Benchmark]
+    public void Root()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = Vector3D.SquareRoot(vecs[i]);
+    }
+
+    [Benchmark]
     public void Length()
     {
         for (int i = 0; i < Count; i++)

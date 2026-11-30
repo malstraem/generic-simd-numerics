@@ -329,7 +329,7 @@ public static partial class Vec4
         if (SizeOf<T>() == 8)
             return Vec4<T>.Convert64<T2>(v);
 
-        return Vec4<T>.ScalarConvert<T2>(v);
+        return Vec4<T>.ConvertScalar<T2>(v);
     }
 
     #region Sign

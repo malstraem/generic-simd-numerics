@@ -27,7 +27,6 @@ public partial struct Vec2<T>
             //    Vector128.CreateScalarUnsafe(BitCast<Vec2<T>, double>(a)).As<double, T>()
             //  + Vector128.CreateScalarUnsafe(BitCast<Vec2<T>, double>(b)).As<double, T>()
             //).AsDouble().ToScalar());
-
             unsafe
             {
                 double sa = BitCast<Vec2<T>, double>(a);

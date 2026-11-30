@@ -1,5 +1,7 @@
 using BenchmarkDotNet.Attributes;
 
+using Silk.NET.Maths;
+
 namespace System.Numerics.Bench;
 
 public class StressVector3 : BaseBench<float>
@@ -76,6 +78,13 @@ public class StressVector3 : BaseBench<float>
     {
         for (int i = 0; i < Count - 1; i++)
             nums[i] = Vector3.DistanceSquared(vecs[i], vecs[i + 1]);
+    }
+
+    [Benchmark]
+    public void Root()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = Vector3.SquareRoot(vecs[i]);
     }
 
     [Benchmark]

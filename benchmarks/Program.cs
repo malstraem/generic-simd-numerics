@@ -6,14 +6,14 @@ using BenchmarkDotNet.Running;
 
 var bench = BenchmarkSwitcher.FromTypes([
     //typeof(StressVector2),
-    typeof(StressVec2<>),
+    //typeof(StressVec2<>),
     //typeof(StressVector2D<>),
 
     //typeof(StressVec2I<>),
     //typeof(StressVector2DI<>),
 
     //typeof(StressVector3),
-    //typeof(StressVec3<>),
+    typeof(StressVec3<>),
     //typeof(StressVector3D<>),
 
     //typeof(StressVec3I<>),

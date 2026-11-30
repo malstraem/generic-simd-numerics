@@ -521,7 +521,7 @@ public static partial class Mat44
         if (SizeOf<T>() == 8)
             return Mat44<T>.Convert64<T2>(m);
 
-        return Mat44<T>.ByRows<T2>(m);
+        return Mat44<T>.ConvertByRows<T2>(m);
     }
 
     extension<T>(Mat44<T> m)
