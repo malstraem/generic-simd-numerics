@@ -1,18 +1,18 @@
 ## .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4 (Job: Job-IHFIKV(Runtime=.NET 11.0))
 
 ```
-BenchmarkDotNet v0.16.0-nightly.20261117.686, Windows 11 (10.0.26300.9974)
+BenchmarkDotNet v0.16.0-nightly.20261117.686, Windows 11 (10.0.26300.10075)
 AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 ```
 
 | Method    | Mean        | Error    | StdDev   | Code Size |
 |---------- |------------:|---------:|---------:|----------:|
-| Multiply  |   121.31 μs | 0.335 μs | 0.313 μs |     217 B |
-| Divide    |   206.03 μs | 0.548 μs | 0.512 μs |     271 B |
-| Conjugate |    48.93 μs | 0.066 μs | 0.055 μs |      85 B |
-| Inverse   |    76.06 μs | 0.434 μs | 0.406 μs |     125 B |
-| Lerp      |   171.66 μs | 0.203 μs | 0.159 μs |     213 B |
-| Slerp     | 1,185.24 μs | 1.809 μs | 1.692 μs |     456 B |
+| Multiply  |   103.40 μs | 0.273 μs | 0.255 μs |     195 B |
+| Divide    |   180.33 μs | 0.273 μs | 0.242 μs |     249 B |
+| Conjugate |    48.13 μs | 0.152 μs | 0.143 μs |      85 B |
+| Inverse   |    74.26 μs | 0.255 μs | 0.226 μs |     125 B |
+| Lerp      |   175.27 μs | 0.571 μs | 0.506 μs |     223 B |
+| Slerp     | 1,155.69 μs | 5.842 μs | 5.464 μs |     441 B |
 
 ```assembly
 ; System.Numerics.Bench.StressQuat`1[[System.Single, System.Private.CoreLib]].Multiply()
@@ -36,25 +36,20 @@ M00_L00:
        mov       r11d,r9d
        shl       r11,4
        vmovups   xmm1,[r10+r11+10]
-       vmovaps   xmm2,xmm0
-       vbroadcastss xmm2,xmm2
-       vmovshdup xmm3,xmm0
-       vunpckhps xmm0,xmm0,xmm0
-       vbroadcastss xmm0,xmm0
-       vpermilps xmm4,xmm1,0B1
-       vmulps    xmm0,xmm4,xmm0
-       vmovaps   xmm4,xmm3
-       vbroadcastss xmm4,xmm4
-       vpermilps xmm5,xmm1,4E
-       vmulps    xmm4,xmm5,xmm4
+       vpshufd   xmm2,xmm0,0AA
+       vpermilps xmm3,xmm1,0B1
+       vmulps    xmm2,xmm3,xmm2
+       vpshufd   xmm3,xmm0,55
+       vpermilps xmm4,xmm1,4E
+       vmulps    xmm3,xmm4,xmm3
+       vpshufd   xmm4,xmm0,0
        vpshufd   xmm5,xmm1,1B
-       vmulps    xmm2,xmm5,xmm2
-       vpermilpd xmm3,xmm3,1
-       vbroadcastss xmm3,xmm3
-       vmulps    xmm1,xmm3,xmm1
-       vfmadd231ps xmm1,xmm2,[7FF8E114B2A0]
-       vfmadd231ps xmm1,xmm4,[7FF8E114B2B0]
-       vfmadd132ps xmm0,xmm1,[7FF8E114B2C0]
+       vmulps    xmm4,xmm5,xmm4
+       vpshufd   xmm0,xmm0,0FF
+       vmulps    xmm0,xmm0,xmm1
+       vfmadd231ps xmm0,xmm4,[7FFB9B70ED30]
+       vfmadd231ps xmm0,xmm3,[7FFB9B70ED40]
+       vfmadd231ps xmm0,xmm2,[7FFB9B70ED50]
        cmp       edx,[r8+8]
        jae       short M00_L01
        vmovups   [r8+rbx+10],xmm0
@@ -67,7 +62,7 @@ M00_L00:
 M00_L01:
        call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
        int       3
-; Total bytes of code 217
+; Total bytes of code 195
 ```
 
 ```assembly
@@ -92,7 +87,7 @@ M00_L00:
        mov       r11d,r9d
        shl       r11,4
        vmovups   xmm1,[r10+r11+10]
-       vmulps    xmm2,xmm1,[7FF8E117C830]
+       vmulps    xmm2,xmm1,[7FFB9B75FDE0]
        vmulps    xmm1,xmm1,xmm1
        vpermilps xmm3,xmm1,0B1
        vaddps    xmm1,xmm3,xmm1
@@ -100,27 +95,22 @@ M00_L00:
        vaddps    xmm1,xmm3,xmm1
        vbroadcastss xmm1,xmm1
        vdivps    xmm2,xmm2,xmm1
-       vcmpnleps xmm1,xmm1,[7FF8E117C840]
+       vcmpnleps xmm1,xmm1,[7FFB9B75FDF0]
        vandps    xmm1,xmm1,xmm2
-       vmovaps   xmm2,xmm0
-       vbroadcastss xmm2,xmm2
-       vmovshdup xmm3,xmm0
-       vunpckhps xmm0,xmm0,xmm0
-       vbroadcastss xmm0,xmm0
-       vpermilps xmm4,xmm1,0B1
-       vmulps    xmm0,xmm4,xmm0
-       vmovaps   xmm4,xmm3
-       vbroadcastss xmm4,xmm4
-       vpermilps xmm5,xmm1,4E
-       vmulps    xmm4,xmm5,xmm4
+       vpshufd   xmm2,xmm0,0AA
+       vpermilps xmm3,xmm1,0B1
+       vmulps    xmm2,xmm3,xmm2
+       vpshufd   xmm3,xmm0,55
+       vpermilps xmm4,xmm1,4E
+       vmulps    xmm3,xmm4,xmm3
+       vpshufd   xmm4,xmm0,0
        vpshufd   xmm5,xmm1,1B
-       vmulps    xmm2,xmm5,xmm2
-       vpermilpd xmm3,xmm3,1
-       vbroadcastss xmm3,xmm3
-       vmulps    xmm1,xmm3,xmm1
-       vfmadd231ps xmm1,xmm2,[7FF8E117C850]
-       vfmadd231ps xmm1,xmm4,[7FF8E117C860]
-       vfmadd132ps xmm0,xmm1,[7FF8E117C870]
+       vmulps    xmm4,xmm5,xmm4
+       vpshufd   xmm0,xmm0,0FF
+       vmulps    xmm0,xmm0,xmm1
+       vfmadd231ps xmm0,xmm4,[7FFB9B75FE00]
+       vfmadd231ps xmm0,xmm3,[7FFB9B75FE10]
+       vfmadd231ps xmm0,xmm2,[7FFB9B75FE20]
        cmp       edx,[r8+8]
        jae       short M00_L01
        vmovups   [r8+rbx+10],xmm0
@@ -133,7 +123,7 @@ M00_L00:
 M00_L01:
        call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
        int       3
-; Total bytes of code 271
+; Total bytes of code 249
 ```
 
 ```assembly
@@ -208,7 +198,7 @@ M00_L01:
        push      rbx
        sub       rsp,28
        mov       rax,[rcx+10]
-       vbroadcastss xmm0,dword ptr [7FF8E113A858]
+       vbroadcastss xmm0,dword ptr [7FFB9B73E3C0]
        xor       edx,edx
 M00_L00:
        mov       r8,rax
@@ -227,26 +217,28 @@ M00_L00:
        shl       r11,4
        vmovups   xmm1,[r10+r11+10]
        vmovups   xmm2,[r9]
-       vxorps    xmm3,xmm3,xmm3
-       vmulps    xmm4,xmm1,xmm2
-       vpermilps xmm5,xmm4,0B1
-       vaddps    xmm4,xmm5,xmm4
-       vpermilps xmm5,xmm4,4E
-       vaddps    xmm4,xmm5,xmm4
+       vmulps    xmm3,xmm1,xmm2
+       vpermilps xmm4,xmm3,0B1
+       vaddps    xmm3,xmm4,xmm3
+       vpermilps xmm4,xmm3,4E
+       vaddps    xmm3,xmm4,xmm3
+       vxorps    xmm4,xmm4,xmm4
+       vbroadcastss xmm3,xmm3
        vxorps    xmm5,xmm5,xmm5
-       vpcmpnltd k1,xmm4,xmm5
-       vxorps    xmm4,xmm0,xmm1
-       vpblendmd xmm1{k1},xmm4,xmm1
-       vfmadd231ps xmm1,xmm3,xmm2
+       vpcmpnltd k1,xmm3,xmm5
+       vxorps    xmm3,xmm0,xmm1
+       vpblendmd xmm1{k1},xmm3,xmm1
+       vfmadd213ps xmm2,xmm4,xmm1
+       vmulps    xmm1,xmm2,xmm2
+       vpermilps xmm3,xmm1,0B1
+       vaddps    xmm1,xmm3,xmm1
+       vpermilps xmm3,xmm1,4E
+       vaddps    xmm1,xmm3,xmm1
        cmp       edx,[r8+8]
        jae       short M00_L01
-       vmulps    xmm2,xmm1,xmm1
-       vpermilps xmm3,xmm2,0B1
-       vaddps    xmm2,xmm3,xmm2
-       vpermilps xmm3,xmm2,4E
-       vaddps    xmm2,xmm3,xmm2
-       vsqrtps   xmm2,xmm2
-       vdivps    xmm1,xmm1,xmm2
+       vsqrtss   xmm1,xmm1,xmm1
+       vbroadcastss xmm1,xmm1
+       vdivps    xmm1,xmm2,xmm1
        vmovups   [r8+rbx+10],xmm1
        mov       edx,esi
        cmp       edx,1869F
@@ -258,7 +250,7 @@ M00_L00:
 M00_L01:
        call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
        int       3
-; Total bytes of code 213
+; Total bytes of code 223
 ```
 
 ```assembly
@@ -280,7 +272,7 @@ M00_L01:
        vmovaps   [rsp+20],xmm12
        mov       rbx,rcx
        mov       rsi,[rbx+10]
-       vmovss    xmm6,dword ptr [7FF8E110ABF0]
+       vmovss    xmm6,dword ptr [7FFB9B74F278]
        xor       edi,edi
 M00_L00:
        mov       rbp,rsi
@@ -303,22 +295,24 @@ M00_L00:
        vaddps    xmm0,xmm1,xmm0
        vpermilps xmm1,xmm0,4E
        vaddps    xmm0,xmm1,xmm0
+       vmovaps   xmm1,xmm0
        vmovaps   xmm9,xmm6
-       vmovd     eax,xmm0
+       vmovd     eax,xmm1
        test      eax,eax
        jl        near ptr M00_L04
 M00_L01:
-       vucomiss  xmm0,dword ptr [7FF8E110ABF4]
+       vucomiss  xmm1,dword ptr [7FFB9B74F27C]
        ja        near ptr M00_L03
-       call      qword ptr [7FF8E102DC80]; System.Single.Acos(Single)
+       vmovaps   xmm0,xmm1
+       call      qword ptr [7FFB9B66E7C0]; System.Single.Acos(Single)
        vmovaps   xmm10,xmm0
        vmovaps   xmm0,xmm10
-       call      qword ptr [7FF8E102DC98]; System.Single.Sin(Single)
+       call      qword ptr [7FFB9B66E7D8]; System.Single.Sin(Single)
        vmovaps   xmm11,xmm0
        vdivss    xmm12,xmm6,xmm11
        vxorps    xmm0,xmm0,xmm0
        vmulss    xmm0,xmm10,xmm0
-       call      qword ptr [7FF8E102DC98]; System.Single.Sin(Single)
+       call      qword ptr [7FFB9B66E7D8]; System.Single.Sin(Single)
        vmulss    xmm0,xmm12,xmm0
        vmulss    xmm1,xmm11,xmm12
        vmulss    xmm9,xmm9,xmm1
@@ -353,18 +347,18 @@ M00_L03:
        vxorps    xmm0,xmm0,xmm0
        jmp       short M00_L02
 M00_L04:
-       vxorps    xmm0,xmm0,[7FF8E110AC00]
-       vmovss    xmm9,dword ptr [7FF8E110AC10]
+       vxorps    xmm1,xmm0,[7FFB9B74F280]
+       vmovss    xmm9,dword ptr [7FFB9B74F290]
        jmp       near ptr M00_L01
 M00_L05:
        call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
        int       3
-; Total bytes of code 397
+; Total bytes of code 405
 
 ; System.Single.Acos(Single)
        sub       rsp,28
        vzeroupper
-       call      00007FFA2D714470
+       call      00007FFBFAB34470
        nop
        add       rsp,28
        ret
@@ -373,7 +367,7 @@ M00_L05:
 ; System.Single.Sin(Single)
        sub       rsp,28
        vzeroupper
-       call      00007FFA2D714570
+       call      00007FFBFAB34570
        nop
        add       rsp,28
        ret

@@ -23,11 +23,10 @@ public partial struct Vec2<T>
         {
             //return (a.As128() + b.As128()).Vec2(); // this way use WithElement call
 
-            //var x = Vector128.CreateScalarUnsafe(BitCast<Vec2<T>, double>(a)).As<double, T>();
-
-            //var y = Vector128.CreateScalarUnsafe(BitCast<Vec2<T>, double>(b)).As<double, T>();
-
-            //return BitCast<double, Vec2<T>>((x + y).AsDouble().ToScalar());
+            //return BitCast<double, Vec2<T>>((
+            //    Vector128.CreateScalarUnsafe(BitCast<Vec2<T>, double>(a)).As<double, T>()
+            //  + Vector128.CreateScalarUnsafe(BitCast<Vec2<T>, double>(b)).As<double, T>()
+            //).AsDouble().ToScalar());
 
             unsafe
             {

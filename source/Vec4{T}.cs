@@ -22,7 +22,7 @@ public partial struct Vec4<T> :
         if (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
             this = Vector256.Create(n).Vec4();
 
-        this = new(T.One, T.One, T.One, T.One);
+        this = new(n, n, n, n);
     }
 
     public static Vec4<T> One

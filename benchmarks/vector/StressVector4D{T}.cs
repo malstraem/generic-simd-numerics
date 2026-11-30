@@ -48,25 +48,32 @@ public class StressVector4D<T> : BaseStressVector4D<T>
     where T : unmanaged, INumber<T>
 {
     [Benchmark]
-    public void Length()
+    public void Root()
     {
         for (int i = 0; i < Count; i++)
-            nums[i] = vecs[i].Length;
+            @out[i] = Vector4D.SquareRoot(vecs[i]);
     }
 
-    [Benchmark]
-    public void Distance()
-    {
-        for (int i = 0; i < Count - 1; i++)
-            nums[i] = Vector4D.Distance(vecs[i], vecs[i + 1]);
-    }
+    //[Benchmark]
+    //public void Length()
+    //{
+    //    for (int i = 0; i < Count; i++)
+    //        nums[i] = vecs[i].Length;
+    //}
 
-    [Benchmark]
-    public void Normalize()
-    {
-        for (int i = 0; i < Count; i++)
-            @out[i] = Vector4D.Normalize(vecs[i]);
-    }
+    //[Benchmark]
+    //public void Distance()
+    //{
+    //    for (int i = 0; i < Count - 1; i++)
+    //        nums[i] = Vector4D.Distance(vecs[i], vecs[i + 1]);
+    //}
+
+    //[Benchmark]
+    //public void Normalize()
+    //{
+    //    for (int i = 0; i < Count; i++)
+    //        @out[i] = Vector4D.Normalize(vecs[i]);
+    //}
 }
 
 [GenericTypeArguments(typeof(byte))]
@@ -92,66 +99,66 @@ public abstract class BaseStressVector4D<T> : BaseBench<T>
             vecs[i] = v;
     }
 
-    [Benchmark]
-    public void Add()
-    {
-        for (int i = 0; i < Count - 1; i++)
-            @out[i] = vecs[i] + vecs[i + 1];
-    }
+    //[Benchmark]
+    //public void Add()
+    //{
+    //    for (int i = 0; i < Count - 1; i++)
+    //        @out[i] = vecs[i] + vecs[i + 1];
+    //}
 
-    [Benchmark]
-    public void Subtract()
-    {
-        for (int i = 0; i < Count - 1; i++)
-            @out[i] = vecs[i] - vecs[i + 1];
-    }
+    //[Benchmark]
+    //public void Subtract()
+    //{
+    //    for (int i = 0; i < Count - 1; i++)
+    //        @out[i] = vecs[i] - vecs[i + 1];
+    //}
 
-    [Benchmark]
-    public void Multiply()
-    {
-        for (int i = 0; i < Count - 1; i++)
-            @out[i] = vecs[i] * vecs[i + 1];
-    }
+    //[Benchmark]
+    //public void Multiply()
+    //{
+    //    for (int i = 0; i < Count - 1; i++)
+    //        @out[i] = vecs[i] * vecs[i + 1];
+    //}
 
-    [Benchmark]
-    public void Divide()
-    {
-        for (int i = 0; i < Count - 1; i++)
-            @out[i] = vecs[i] / vecs[i + 1];
-    }
+    //[Benchmark]
+    //public void Divide()
+    //{
+    //    for (int i = 0; i < Count - 1; i++)
+    //        @out[i] = vecs[i] / vecs[i + 1];
+    //}
 
-    [Benchmark]
-    public void Abs()
-    {
-        for (int i = 0; i < Count; i++)
-            @out[i] = Vector4D.Abs(vecs[i]);
-    }
+    //[Benchmark]
+    //public void Abs()
+    //{
+    //    for (int i = 0; i < Count; i++)
+    //        @out[i] = Vector4D.Abs(vecs[i]);
+    //}
 
-    [Benchmark]
-    public void Dot()
-    {
-        for (int i = 0; i < Count - 1; i++)
-            nums[i] = Vector4D.Dot(vecs[i], vecs[i + 1]);
-    }
+    //[Benchmark]
+    //public void Dot()
+    //{
+    //    for (int i = 0; i < Count - 1; i++)
+    //        nums[i] = Vector4D.Dot(vecs[i], vecs[i + 1]);
+    //}
 
-    [Benchmark]
-    public void LengthSquared()
-    {
-        for (int i = 0; i < Count; i++)
-            nums[i] = vecs[i].LengthSquared;
-    }
+    //[Benchmark]
+    //public void LengthSquared()
+    //{
+    //    for (int i = 0; i < Count; i++)
+    //        nums[i] = vecs[i].LengthSquared;
+    //}
 
-    [Benchmark]
-    public void DistanceSquared()
-    {
-        for (int i = 0; i < Count - 1; i++)
-            nums[i] = Vector4D.DistanceSquared(vecs[i], vecs[i + 1]);
-    }
+    //[Benchmark]
+    //public void DistanceSquared()
+    //{
+    //    for (int i = 0; i < Count - 1; i++)
+    //        nums[i] = Vector4D.DistanceSquared(vecs[i], vecs[i + 1]);
+    //}
 
-    [Benchmark]
-    public void Transform()
-    {
-        for (int i = 0; i < Count; i++)
-            @out[i] = Vector4D.Transform(vecs[i], m);
-    }
+    //[Benchmark]
+    //public void Transform()
+    //{
+    //    for (int i = 0; i < Count; i++)
+    //        @out[i] = Vector4D.Transform(vecs[i], m);
+    //}
 }

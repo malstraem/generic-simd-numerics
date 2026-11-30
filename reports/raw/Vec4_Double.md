@@ -10,16 +10,17 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 | Add             |  55.32 μs | 0.130 μs | 0.115 μs |      81 B |
 | Subtract        |  55.16 μs | 0.204 μs | 0.191 μs |      81 B |
 | Multiply        |  55.34 μs | 0.108 μs | 0.096 μs |      81 B |
-| Divide          |  88.84 μs | 0.329 μs | 0.308 μs |      81 B |
+| Divide          |  86.35 μs | 0.142 μs | 0.133 μs |      81 B |
 | Abs             |  50.33 μs | 0.411 μs | 0.343 μs |      71 B |
 | Sum             |  33.62 μs | 0.116 μs | 0.109 μs |      79 B |
-| Dot             |  57.92 μs | 0.116 μs | 0.109 μs |     106 B |
-| LengthSquared   |  36.10 μs | 0.100 μs | 0.084 μs |      83 B |
-| DistanceSquared |  58.49 μs | 0.424 μs | 0.354 μs |     110 B |
-| Transform       |  88.23 μs | 0.238 μs | 0.211 μs |     145 B |
-| Length          | 165.50 μs | 0.707 μs | 0.661 μs |      87 B |
-| Distance        | 163.64 μs | 0.544 μs | 0.454 μs |     107 B |
-| Normalize       | 249.87 μs | 0.694 μs | 0.580 μs |      97 B |
+| Dot             |  56.64 μs | 0.061 μs | 0.057 μs |     102 B |
+| LengthSquared   |  35.34 μs | 0.046 μs | 0.043 μs |      83 B |
+| DistanceSquared |  60.04 μs | 0.216 μs | 0.180 μs |     110 B |
+| Transform       |  67.62 μs | 0.122 μs | 0.114 μs |     123 B |
+| Root            |  155.5 μs | 0.061 μs | 0.057 μs |      60 B |
+| Length          | 160.85 μs | 0.133 μs | 0.125 μs |      87 B |
+| Distance        | 160.88 μs | 0.125 μs | 0.098 μs |     107 B |
+| Normalize       | 243.98 μs | 0.489 μs | 0.457 μs |      97 B |
 | Sin             | 717.35 μs | 2.163 μs | 2.023 μs |     858 B |
 | Cos             | 693.64 μs | 1.922 μs | 1.605 μs |     872 B |
 
@@ -166,9 +167,9 @@ M00_L00:
 ```assembly
 ; System.Numerics.Bench.BaseStressVec4`1[[System.Double, System.Private.CoreLib]].Dot()
        xor       eax,eax
-       mov       rcx,1951C801568
+       mov       rcx,2AE12000BF8
        mov       rcx,[rcx]
-       mov       rdx,1951C801578
+       mov       rdx,2AE12000C08
        mov       rdx,[rdx]
 M00_L00:
        mov       r8d,eax
@@ -179,35 +180,34 @@ M00_L00:
        mov       r9d,eax
        shl       r9,5
        vmovups   ymm0,[rcx+r9+10]
-       vmovups   ymm1,[r10]
-       vmulpd    ymm0,ymm1,ymm0
-       vpermilpd ymm1,ymm0,5
+       vmulpd    ymm0,ymm0,[r10]
+       vpermilpd ymm1,ymm0,55
        vaddpd    ymm0,ymm1,ymm0
-       vperm2f128 ymm1,ymm0,ymm0,1
-       vaddpd    ymm0,ymm1,ymm0
+       vextractf128 xmm1,ymm0,1
+       vaddpd    xmm0,xmm1,xmm0
        vmovsd    qword ptr [rdx+r8*8+10],xmm0
        cmp       eax,1869F
        jl        short M00_L00
        vzeroupper
        ret
-; Total bytes of code 106
+; Total bytes of code 102
 ```
 
 ```assembly
 ; System.Numerics.Bench.BaseStressVec4`1[[System.Double, System.Private.CoreLib]].LengthSquared()
-       mov       rax,140FF801568
+       mov       rax,25172000BF8
        mov       rax,[rax]
-       mov       rcx,140FF801578
+       mov       rcx,25172000C08
        mov       rcx,[rcx]
        xor       edx,edx
        mov       r8d,186A0
 M00_L00:
        vmovups   ymm0,[rax+rdx*4+10]
        vmulpd    ymm0,ymm0,ymm0
-       vpermilpd ymm1,ymm0,5
+       vpermilpd ymm1,ymm0,55
        vaddpd    ymm0,ymm1,ymm0
-       vperm2f128 ymm1,ymm0,ymm0,1
-       vaddpd    ymm0,ymm1,ymm0
+       vextractf128 xmm1,ymm0,1
+       vaddpd    xmm0,xmm1,xmm0
        vmovsd    qword ptr [rcx+rdx+10],xmm0
        add       rdx,8
        dec       r8d
@@ -220,9 +220,9 @@ M00_L00:
 ```assembly
 ; System.Numerics.Bench.BaseStressVec4`1[[System.Double, System.Private.CoreLib]].DistanceSquared()
        xor       eax,eax
-       mov       rcx,297C2C01568
+       mov       rcx,1C81C400BF8
        mov       rcx,[rcx]
-       mov       rdx,297C2C01578
+       mov       rdx,1C81C400C08
        mov       rdx,[rdx]
 M00_L00:
        mov       r8d,eax
@@ -236,10 +236,10 @@ M00_L00:
        vmovups   ymm1,[r10]
        vsubpd    ymm0,ymm1,ymm0
        vmulpd    ymm0,ymm0,ymm0
-       vpermilpd ymm1,ymm0,5
+       vpermilpd ymm1,ymm0,55
        vaddpd    ymm0,ymm1,ymm0
-       vperm2f128 ymm1,ymm0,ymm0,1
-       vaddpd    ymm0,ymm1,ymm0
+       vextractf128 xmm1,ymm0,1
+       vaddpd    xmm0,xmm1,xmm0
        vmovsd    qword ptr [rdx+r8*8+10],xmm0
        cmp       eax,1869F
        jl        short M00_L00
@@ -250,35 +250,49 @@ M00_L00:
 
 ```assembly
 ; System.Numerics.Bench.BaseStressVec4`1[[System.Double, System.Private.CoreLib]].Transform()
-       mov       rax,14D98001568
+       mov       rax,1B293400BE8
        mov       rax,[rax]
-       mov       rcx,14D98001570
+       mov       rcx,1B293400BF0
        mov       rcx,[rcx]
        mov       edx,10
        mov       r8d,186A0
 M00_L00:
        lea       r10,[rax+rdx]
        vmovups   ymm0,[r10]
-       vmovaps   xmm1,xmm0
-       vmovaps   xmm2,xmm1
-       vbroadcastsd ymm2,xmm2
-       vpermilpd xmm1,xmm1,1
-       vperm2f128 ymm0,ymm0,ymm0,1
-       vpermilpd xmm3,xmm0,1
-       vbroadcastsd ymm3,xmm3
-       vbroadcastsd ymm0,xmm0
-       vbroadcastsd ymm1,xmm1
-       vmulpd    ymm2,ymm2,[7FF9C99B3AE0]
-       vfmadd132pd ymm1,ymm2,[7FF9C99B3B00]
-       vfmadd132pd ymm0,ymm1,[7FF9C99B3B20]
-       vfmadd231pd ymm0,ymm3,[7FF9C99B3B40]
+       vpermq    ymm1,ymm0,0FF
+       vpermq    ymm2,ymm0,0AA
+       vpermq    ymm3,ymm0,55
+       vpermq    ymm0,ymm0,0
+       vmulpd    ymm0,ymm0,[7FFBC0E5E8E0]
+       vfmadd231pd ymm0,ymm3,[7FFBC0E5E900]
+       vfmadd231pd ymm0,ymm2,[7FFBC0E5E920]
+       vfmadd231pd ymm0,ymm1,[7FFBC0E5E940]
        vmovups   [rcx+rdx],ymm0
        add       rdx,20
        dec       r8d
        jne       short M00_L00
        vzeroupper
        ret
-; Total bytes of code 145
+; Total bytes of code 123
+```
+
+```assembly
+; System.Numerics.Bench.StressVec4`1[[System.Double, System.Private.CoreLib]].Root()
+       mov       rax,259FE800BF8
+       mov       rax,[rax]
+       mov       rcx,259FE800C00
+       mov       rcx,[rcx]
+       mov       edx,10
+       mov       r8d,186A0
+M00_L00:
+       vsqrtpd   ymm0,[rax+rdx]
+       vmovups   [rcx+rdx],ymm0
+       add       rdx,20
+       dec       r8d
+       jne       short M00_L00
+       vzeroupper
+       ret
+; Total bytes of code 60
 ```
 
 ```assembly
@@ -338,19 +352,19 @@ M00_L00:
 
 ```assembly
 ; System.Numerics.Bench.StressVec4`1[[System.Double, System.Private.CoreLib]].Normalize()
-       mov       rax,1F2D8801568
+       mov       rax,26A92000BF8
        mov       rax,[rax]
-       mov       rcx,1F2D8801570
+       mov       rcx,26A92000C00
        mov       rcx,[rcx]
        mov       edx,10
        mov       r8d,186A0
 M00_L00:
        vmovups   ymm0,[rax+rdx]
        vmulpd    ymm1,ymm0,ymm0
-       vpermilpd ymm2,ymm1,5
+       vpermilpd ymm2,ymm1,55
        vaddpd    ymm1,ymm2,ymm1
-       vperm2f128 ymm2,ymm1,ymm1,1
-       vaddpd    ymm1,ymm2,ymm1
+       vextractf128 xmm2,ymm1,1
+       vaddpd    xmm1,xmm2,xmm1
        vsqrtsd   xmm1,xmm1,xmm1
        vbroadcastsd ymm1,xmm1
        vdivpd    ymm0,ymm0,ymm1

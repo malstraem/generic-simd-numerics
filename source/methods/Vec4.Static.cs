@@ -214,11 +214,13 @@ public static partial class Vec4
     public static T Dot<T>(Vec4<T> a, Vec4<T> b)
         where T : unmanaged, INumber<T>
     {
+        // Dot call produce more asm currently
+
         if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
-            return Vector128.Dot(a.As128(), b.As128());
+            return Vector128.Sum((a * b).As128());
 
         if (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
-            return Vector256.Dot(a.As256(), b.As256());
+            return Vector256.Sum((a * b).As256());
 
         return Sum(a * b);
     }

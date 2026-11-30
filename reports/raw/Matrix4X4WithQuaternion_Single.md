@@ -1,20 +1,21 @@
 ## .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4 (Job: Job-IHFIKV(Runtime=.NET 11.0))
 
 ```
-BenchmarkDotNet v0.16.0-nightly.20261117.686, Windows 11 (10.0.26300.9974)
+BenchmarkDotNet v0.16.0-nightly.20261117.686, Windows 11 (10.0.26300.10075)
 AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 ```
 
-| Method    | Mean       | Error   | StdDev  | Code Size |
-|---------- |-----------:|--------:|--------:|----------:|
-| Add       |   481.8 μs | 0.84 μs | 0.75 μs |     649 B |
-| Subtract  |   481.5 μs | 0.72 μs | 0.64 μs |     649 B |
-| Multiply  | 4,523.5 μs | 4.77 μs | 3.98 μs |   2,068 B |
-| Transpose |   296.9 μs | 0.61 μs | 0.51 μs |     274 B |
-| Invert    |   609.2 μs | 1.86 μs | 1.74 μs |   1,445 B |
-| Rotation  | 1,158.8 μs | 5.16 μs | 4.83 μs |     409 B |
-| Transform |   927.3 μs | 3.25 μs | 3.04 μs |     911 B |
-| Affine    | 4,994.3 μs | 9.31 μs | 8.25 μs |   2,861 B |
+| Method      | Mean       | Error   | StdDev  | Code Size |
+|------------ |-----------:|--------:|--------:|----------:|
+| Add         |   481.8 μs | 0.84 μs | 0.75 μs |     649 B |
+| Subtract    |   481.5 μs | 0.72 μs | 0.64 μs |     649 B |
+| Multiply    | 4,523.5 μs | 4.77 μs | 3.98 μs |   2,068 B |
+| Transpose   |   296.9 μs | 0.61 μs | 0.51 μs |     274 B |
+| Determinant |   345.5 μs | 1.41 μs | 1.10 μs |     438 B |
+| Invert      | 1,476.4 μs | 2.96 μs | 2.77 μs |   1,645 B |
+| Rotation    | 1,158.8 μs | 5.16 μs | 4.83 μs |     409 B |
+| Transform   |   927.3 μs | 3.25 μs | 3.04 μs |     911 B |
+| Affine      | 4,994.3 μs | 9.31 μs | 8.25 μs |   2,861 B |
 
 ```assembly
 ; System.Numerics.Bench.BaseStressMatrix4X4`1[[System.Single, System.Private.CoreLib]].Add()
@@ -625,6 +626,162 @@ M00_L01:
        vmovups   [rcx+30],xmm0
        ret
 ; Total bytes of code 43
+```
+
+```assembly
+; System.Numerics.Bench.BaseStressMatrix4X4`1[[System.Single, System.Private.CoreLib]].Transpose()
+       sub       rsp,28
+       xor       eax,eax
+M00_L00:
+       mov       rdx,[rcx+10]
+       mov       r8,[rcx+8]
+       cmp       eax,[r8+8]
+       jae       near ptr M00_L01
+       mov       r10,rax
+       shl       r10,6
+       lea       r8,[r8+r10+10]
+       vmovss    xmm0,dword ptr [r8]
+       vmovss    xmm1,dword ptr [r8+4]
+       vmovss    xmm2,dword ptr [r8+8]
+       vmovss    xmm3,dword ptr [r8+0C]
+       vmovss    xmm4,dword ptr [r8+10]
+       vmovss    xmm5,dword ptr [r8+14]
+       vmovss    xmm16,dword ptr [r8+18]
+       vmovss    xmm17,dword ptr [r8+1C]
+       vmovss    xmm18,dword ptr [r8+20]
+       vmovss    xmm19,dword ptr [r8+24]
+       vmovss    xmm20,dword ptr [r8+28]
+       vmovss    xmm21,dword ptr [r8+2C]
+       vmovss    xmm22,dword ptr [r8+30]
+       vmovss    xmm23,dword ptr [r8+34]
+       vmovss    xmm24,dword ptr [r8+38]
+       vmovss    xmm25,dword ptr [r8+3C]
+       cmp       eax,[rdx+8]
+       jae       short M00_L01
+       lea       rdx,[rdx+r10+10]
+       vmovss    dword ptr [rdx],xmm0
+       vmovss    dword ptr [rdx+4],xmm4
+       vmovss    dword ptr [rdx+8],xmm18
+       vmovss    dword ptr [rdx+0C],xmm22
+       vmovss    dword ptr [rdx+10],xmm1
+       vmovss    dword ptr [rdx+14],xmm5
+       vmovss    dword ptr [rdx+18],xmm19
+       vmovss    dword ptr [rdx+1C],xmm23
+       vmovss    dword ptr [rdx+20],xmm2
+       vmovss    dword ptr [rdx+24],xmm16
+       vmovss    dword ptr [rdx+28],xmm20
+       vmovss    dword ptr [rdx+2C],xmm24
+       vmovss    dword ptr [rdx+30],xmm3
+       vmovss    dword ptr [rdx+34],xmm17
+       vmovss    dword ptr [rdx+38],xmm21
+       vmovss    dword ptr [rdx+3C],xmm25
+       inc       eax
+       cmp       eax,186A0
+       jl        near ptr M00_L00
+       add       rsp,28
+       ret
+M00_L01:
+       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
+       int       3
+; Total bytes of code 274
+```
+
+```assembly
+; System.Numerics.Bench.BaseStressMatrix4X4`1[[System.Single, System.Private.CoreLib]].Determinant()
+       push      rdi
+       push      rsi
+       push      rbx
+       sub       rsp,20
+       mov       rbx,rcx
+       mov       rcx,18806000C20
+       mov       rsi,[rcx]
+       xor       edi,edi
+M00_L00:
+       mov       rcx,[rbx+8]
+       cmp       edi,[rcx+8]
+       jae       short M00_L01
+       mov       rax,rdi
+       shl       rax,6
+       lea       rcx,[rcx+rax+10]
+       call      qword ptr [7FFBC0DBFA80]; Silk.NET.Maths.Matrix4X4`1[[System.Single, System.Private.CoreLib]].GetDeterminant()
+       vmovss    dword ptr [rsi+rdi*4+10],xmm0
+       inc       edi
+       cmp       edi,186A0
+       jl        short M00_L00
+       add       rsp,20
+       pop       rbx
+       pop       rsi
+       pop       rdi
+       ret
+M00_L01:
+       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
+       int       3
+; Total bytes of code 82
+
+; Silk.NET.Maths.Matrix4X4`1[[System.Single, System.Private.CoreLib]].GetDeterminant()
+       vmovss    xmm0,dword ptr [rcx]
+       vmovss    xmm1,dword ptr [rcx+4]
+       vmovss    xmm2,dword ptr [rcx+8]
+       vmovss    xmm3,dword ptr [rcx+0C]
+       vmovss    xmm4,dword ptr [rcx+10]
+       vmovss    xmm5,dword ptr [rcx+14]
+       vmovss    xmm16,dword ptr [rcx+18]
+       vmovss    xmm17,dword ptr [rcx+1C]
+       vmovss    xmm18,dword ptr [rcx+20]
+       vmovss    xmm19,dword ptr [rcx+24]
+       vmovss    xmm20,dword ptr [rcx+28]
+       vmovss    xmm21,dword ptr [rcx+2C]
+       vmovss    xmm22,dword ptr [rcx+30]
+       vmovss    xmm23,dword ptr [rcx+34]
+       vmovss    xmm24,dword ptr [rcx+38]
+       vmovss    xmm25,dword ptr [rcx+3C]
+       vmulss    xmm26,xmm20,xmm25
+       vmulss    xmm27,xmm21,xmm24
+       vsubss    xmm26,xmm26,xmm27
+       vmulss    xmm27,xmm19,xmm25
+       vmulss    xmm28,xmm21,xmm23
+       vsubss    xmm27,xmm27,xmm28
+       vmulss    xmm28,xmm19,xmm24
+       vmulss    xmm29,xmm20,xmm23
+       vsubss    xmm28,xmm28,xmm29
+       vmulss    xmm25,xmm18,xmm25
+       vmulss    xmm21,xmm21,xmm22
+       vsubss    xmm21,xmm25,xmm21
+       vmulss    xmm24,xmm18,xmm24
+       vmulss    xmm20,xmm20,xmm22
+       vsubss    xmm20,xmm24,xmm20
+       vmulss    xmm18,xmm18,xmm23
+       vmulss    xmm19,xmm19,xmm22
+       vsubss    xmm18,xmm18,xmm19
+       vmulss    xmm19,xmm26,xmm5
+       vmulss    xmm22,xmm16,xmm27
+       vsubss    xmm19,xmm19,xmm22
+       vmulss    xmm22,xmm17,xmm28
+       vaddss    xmm19,xmm22,xmm19
+       vmulss    xmm0,xmm19,xmm0
+       vmulss    xmm19,xmm26,xmm4
+       vmulss    xmm22,xmm16,xmm21
+       vsubss    xmm19,xmm19,xmm22
+       vmulss    xmm22,xmm17,xmm20
+       vaddss    xmm19,xmm22,xmm19
+       vmulss    xmm1,xmm19,xmm1
+       vsubss    xmm0,xmm0,xmm1
+       vmulss    xmm1,xmm27,xmm4
+       vmulss    xmm19,xmm21,xmm5
+       vsubss    xmm1,xmm1,xmm19
+       vmulss    xmm17,xmm17,xmm18
+       vaddss    xmm1,xmm17,xmm1
+       vmulss    xmm1,xmm2,xmm1
+       vmulss    xmm2,xmm28,xmm4
+       vmulss    xmm4,xmm20,xmm5
+       vsubss    xmm2,xmm2,xmm4
+       vmulss    xmm4,xmm16,xmm18
+       vaddss    xmm2,xmm4,xmm2
+       vmulss    xmm2,xmm3,xmm2
+       vsubss    xmm1,xmm1,xmm2
+       vaddss    xmm0,xmm1,xmm0
+       ret
+; Total bytes of code 356
 ```
 
 ```assembly

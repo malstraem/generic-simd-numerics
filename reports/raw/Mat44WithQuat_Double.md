@@ -5,17 +5,18 @@ BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.10075)
 AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 ```
 
-| Method      | Mean     | Error   | StdDev  | Code Size |
-|------------ |---------:|--------:|--------:|----------:|
-| Add         | 208.8 μs | 1.27 μs | 1.13 μs |     144 B |
-| Subtract    | 212.7 μs | 3.70 μs | 3.46 μs |     144 B |
-| Multiply    | 334.9 μs | 0.57 μs | 0.47 μs |     490 B |
-| Transpose   | 233.3 μs | 1.04 μs | 0.97 μs |     173 B |
-| Determinant | 196.7 μs | 0.72 μs | 0.67 μs |     242 B |
-| Invert      | 438.0 μs | 1.27 μs | 1.19 μs |     778 B |
-| Rotation    | 275.9 μs | 1.27 μs | 1.18 μs |     398 B |
-| Transform   | 494.3 μs | 4.54 μs | 4.24 μs |     491 B |
-| Affine      | 348.4 μs | 2.11 μs | 1.97 μs |     495 B |
+| Method       | Mean     | Error   | StdDev   | Code Size |
+|------------- |---------:|--------:|---------:|----------:|
+| Add          | 285.8 μs | 5.55 μs |  9.58 μs |     144 B |
+| Subtract     | 292.1 μs | 5.33 μs |  4.45 μs |     144 B |
+| Multiply     | 340.6 μs | 6.47 μs | 14.06 μs |     370 B |
+| Transpose    | 277.0 μs | 6.08 μs | 17.82 μs |     173 B |
+| Determinant  | 186.9 μs | 0.99 μs |  0.93 μs |     242 B |
+| Invert       | 695.1 μs | 2.93 μs |  2.29 μs |     682 B |
+| Rotation     | 273.8 μs | 0.55 μs |  0.51 μs |     398 B |
+| Transform    | 490.8 μs | 4.20 μs |  3.28 μs |     491 B |
+| Affine       | 332.4 μs | 4.26 μs |  3.56 μs |     495 B |
+| EqualEpsilon | 153.4 μs | 1.37 μs |  1.22 μs |     194 B |
 
 ```assembly
 ; System.Numerics.Bench.BaseStressMat44`1[[System.Double, System.Private.CoreLib]].Add()
@@ -131,58 +132,38 @@ M00_L00:
        vmovups   ymm5,[r8+20]
        vmovups   ymm16,[r8+40]
        vmovups   ymm17,[r8+60]
-       vmovaps   xmm18,xmm0
-       vmovaps   xmm19,xmm18
-       vbroadcastsd ymm19,xmm19
-       vpermilpd xmm18,xmm18,1
-       vperm2f128 ymm0,ymm0,ymm0,1
-       vpermilpd xmm20,xmm0,1
-       vbroadcastsd ymm20,xmm20
-       vbroadcastsd ymm0,xmm0
-       vbroadcastsd ymm18,xmm18
-       vmulpd    ymm19,ymm19,ymm4
-       vfmadd213pd ymm18,ymm5,ymm19
-       vfmadd213pd ymm0,ymm16,ymm18
-       vfmadd231pd ymm0,ymm20,ymm17
-       vmovaps   xmm18,xmm1
-       vmovaps   xmm19,xmm18
-       vbroadcastsd ymm19,xmm19
-       vpermilpd xmm18,xmm18,1
-       vperm2f128 ymm1,ymm1,ymm1,1
-       vpermilpd xmm20,xmm1,1
-       vbroadcastsd ymm20,xmm20
-       vbroadcastsd ymm1,xmm1
-       vbroadcastsd ymm18,xmm18
-       vmulpd    ymm19,ymm19,ymm4
-       vfmadd213pd ymm18,ymm5,ymm19
-       vfmadd213pd ymm1,ymm16,ymm18
-       vfmadd231pd ymm1,ymm20,ymm17
-       vmovaps   xmm18,xmm2
-       vmovaps   xmm19,xmm18
-       vbroadcastsd ymm19,xmm19
-       vpermilpd xmm18,xmm18,1
-       vperm2f128 ymm2,ymm2,ymm2,1
-       vpermilpd xmm20,xmm2,1
-       vbroadcastsd ymm20,xmm20
-       vbroadcastsd ymm2,xmm2
-       vbroadcastsd ymm18,xmm18
-       vmulpd    ymm19,ymm19,ymm4
-       vfmadd213pd ymm18,ymm5,ymm19
-       vfmadd213pd ymm2,ymm16,ymm18
-       vfmadd231pd ymm2,ymm20,ymm17
-       vmovaps   xmm18,xmm3
-       vmovaps   xmm19,xmm18
-       vbroadcastsd ymm19,xmm19
-       vpermilpd xmm18,xmm18,1
-       vperm2f128 ymm3,ymm3,ymm3,1
-       vpermilpd xmm20,xmm3,1
-       vbroadcastsd ymm20,xmm20
-       vbroadcastsd ymm3,xmm3
-       vbroadcastsd ymm18,xmm18
-       vmulpd    ymm4,ymm19,ymm4
-       vfmadd213pd ymm5,ymm18,ymm4
-       vfmadd213pd ymm3,ymm16,ymm5
-       vfmadd213pd ymm17,ymm20,ymm3
+       vpermq    ymm18,ymm0,0FF
+       vpermq    ymm19,ymm0,0AA
+       vpermq    ymm20,ymm0,55
+       vpermq    ymm0,ymm0,0
+       vmulpd    ymm0,ymm0,ymm4
+       vfmadd231pd ymm0,ymm20,ymm5
+       vfmadd231pd ymm0,ymm19,ymm16
+       vfmadd231pd ymm0,ymm18,ymm17
+       vpermq    ymm18,ymm1,0FF
+       vpermq    ymm19,ymm1,0AA
+       vpermq    ymm20,ymm1,55
+       vpermq    ymm1,ymm1,0
+       vmulpd    ymm1,ymm1,ymm4
+       vfmadd231pd ymm1,ymm20,ymm5
+       vfmadd231pd ymm1,ymm19,ymm16
+       vfmadd231pd ymm1,ymm18,ymm17
+       vpermq    ymm18,ymm2,0FF
+       vpermq    ymm19,ymm2,0AA
+       vpermq    ymm20,ymm2,55
+       vpermq    ymm2,ymm2,0
+       vmulpd    ymm2,ymm2,ymm4
+       vfmadd231pd ymm2,ymm20,ymm5
+       vfmadd231pd ymm2,ymm19,ymm16
+       vfmadd231pd ymm2,ymm18,ymm17
+       vpermq    ymm18,ymm3,0FF
+       vpermq    ymm19,ymm3,0AA
+       vpermq    ymm20,ymm3,55
+       vpermq    ymm3,ymm3,0
+       vmulpd    ymm3,ymm3,ymm4
+       vfmadd213pd ymm5,ymm20,ymm3
+       vfmadd213pd ymm16,ymm19,ymm5
+       vfmadd213pd ymm17,ymm18,ymm16
        cmp       eax,[rdx+8]
        jae       short M00_L01
        lea       rax,[rdx+r11+10]
@@ -199,7 +180,7 @@ M00_L00:
 M00_L01:
        call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
        int       3
-; Total bytes of code 490
+; Total bytes of code 370
 ```
 
 ```assembly
@@ -250,7 +231,7 @@ M00_L01:
        vmovaps   [rsp+20],xmm6
        xor       eax,eax
        mov       rcx,[rcx+8]
-       mov       rdx,18142000BF8
+       mov       rdx,1EA16400C20
        mov       rdx,[rdx]
 M00_L00:
        mov       r8,rcx
@@ -284,10 +265,10 @@ M00_L00:
        vperm2f128 ymm2,ymm2,ymm2,1
        vfmadd213pd ymm1,ymm2,ymm4
        vmulpd    ymm0,ymm1,ymm0
-       vpermilpd ymm1,ymm0,5
+       vpermilpd ymm1,ymm0,55
        vaddpd    ymm0,ymm1,ymm0
-       vperm2f128 ymm1,ymm0,ymm0,1
-       vaddpd    ymm0,ymm1,ymm0
+       vextractf128 xmm1,ymm0,1
+       vaddpd    xmm0,xmm1,xmm0
        vmovsd    qword ptr [rdx+r10*8+10],xmm0
        inc       eax
        cmp       eax,186A0
@@ -304,239 +285,131 @@ M00_L01:
 
 ```assembly
 ; System.Numerics.Bench.StressMat44WithQuat`1[[System.Double, System.Private.CoreLib]].Invert()
-       sub       rsp,88
-       vmovaps   [rsp+70],xmm6
-       vmovaps   [rsp+60],xmm7
-       vmovaps   [rsp+50],xmm8
-       vmovaps   [rsp+40],xmm9
-       vmovaps   [rsp+30],xmm10
-       vmovaps   [rsp+20],xmm11
-       vmovsd    xmm0,qword ptr [7FFEA6E58FC8]
+       sub       rsp,48
+       vmovaps   [rsp+30],xmm6
+       vmovaps   [rsp+20],xmm7
+       vbroadcastsd ymm0,qword ptr [7FFB95D22810]
        xor       eax,eax
 M00_L00:
-       mov       rdx,[rcx+8]
+       mov       rdx,[rcx+30]
        cmp       eax,[rdx+8]
-       jae       near ptr M00_L03
+       jae       near ptr M00_L02
        mov       r8,rax
        shl       r8,7
        lea       rdx,[rdx+r8+10]
-       vmovsd    xmm1,qword ptr [rdx]
-       vmovsd    xmm2,qword ptr [rdx+8]
-       vmovsd    xmm3,qword ptr [rdx+10]
-       vmovsd    xmm4,qword ptr [rdx+18]
-       vmovsd    xmm5,qword ptr [rdx+20]
-       vmovsd    xmm16,qword ptr [rdx+28]
-       vmovsd    xmm17,qword ptr [rdx+30]
-       vmovsd    xmm18,qword ptr [rdx+38]
-       vmovsd    xmm19,qword ptr [rdx+40]
-       vmovsd    xmm20,qword ptr [rdx+48]
-       vmovsd    xmm21,qword ptr [rdx+50]
-       vmovsd    xmm22,qword ptr [rdx+58]
-       vmovsd    xmm23,qword ptr [rdx+60]
-       vmovsd    xmm24,qword ptr [rdx+68]
-       vmovsd    xmm25,qword ptr [rdx+70]
-       vmovsd    xmm26,qword ptr [rdx+78]
+       vmovups   ymm1,[rdx]
+       vmovups   ymm2,[rdx+20]
+       vmovups   ymm3,[rdx+40]
+       vmovups   ymm4,[rdx+60]
        mov       rdx,[rcx+10]
        cmp       eax,[rdx+8]
-       jae       near ptr M00_L03
+       jae       near ptr M00_L02
        lea       rdx,[rdx+r8+10]
-       vmulsd    xmm27,xmm21,xmm26
-       vmulsd    xmm28,xmm22,xmm25
-       vsubsd    xmm27,xmm27,xmm28
-       vmulsd    xmm28,xmm20,xmm26
-       vmulsd    xmm29,xmm22,xmm24
-       vsubsd    xmm28,xmm28,xmm29
-       vmulsd    xmm29,xmm20,xmm25
-       vmulsd    xmm30,xmm21,xmm24
-       vsubsd    xmm29,xmm29,xmm30
-       vmulsd    xmm30,xmm19,xmm26
-       vmulsd    xmm31,xmm22,xmm23
-       vsubsd    xmm30,xmm30,xmm31
-       vmulsd    xmm31,xmm19,xmm25
-       vmulsd    xmm6,xmm21,xmm23
-       vsubsd    xmm31,xmm31,xmm6
-       vmulsd    xmm6,xmm19,xmm24
-       vmulsd    xmm7,xmm20,xmm23
-       vsubsd    xmm6,xmm6,xmm7
-       vmulsd    xmm7,xmm16,xmm27
-       vmulsd    xmm8,xmm17,xmm28
-       vsubsd    xmm7,xmm7,xmm8
-       vmulsd    xmm8,xmm18,xmm29
-       vaddsd    xmm7,xmm8,xmm7
-       vmovsd    qword ptr [rdx],xmm7
-       vmulsd    xmm8,xmm27,xmm5
-       vmulsd    xmm9,xmm17,xmm30
-       vsubsd    xmm8,xmm8,xmm9
-       vmulsd    xmm9,xmm18,xmm31
-       vaddsd    xmm8,xmm8,xmm9
-       vxorps    xmm8,xmm8,[7FFEA6E58FD0]
-       vmovsd    qword ptr [rdx+20],xmm8
-       vmulsd    xmm9,xmm28,xmm5
-       vmulsd    xmm10,xmm16,xmm30
-       vsubsd    xmm9,xmm9,xmm10
-       vmulsd    xmm10,xmm18,xmm6
-       vaddsd    xmm9,xmm9,xmm10
-       vmovsd    qword ptr [rdx+40],xmm9
-       vmulsd    xmm10,xmm29,xmm5
-       vmulsd    xmm11,xmm16,xmm31
-       vsubsd    xmm10,xmm10,xmm11
-       vmulsd    xmm11,xmm17,xmm6
-       vaddsd    xmm10,xmm10,xmm11
-       vxorps    xmm10,xmm10,[7FFEA6E58FE0]
-       vmovsd    qword ptr [rdx+60],xmm10
-       vmulsd    xmm7,xmm1,xmm7
-       vmulsd    xmm8,xmm8,xmm2
-       vaddsd    xmm7,xmm8,xmm7
-       vmulsd    xmm8,xmm9,xmm3
-       vaddsd    xmm7,xmm8,xmm7
-       vmulsd    xmm8,xmm10,xmm4
-       vaddsd    xmm7,xmm8,xmm7
-       vandps    xmm8,xmm7,[7FFEA6E58FF0]
-       vucomisd  xmm0,xmm8
-       jb        short M00_L02
+       vperm2f128 ymm2,ymm2,ymm2,1
+       vperm2f128 ymm4,ymm4,ymm4,1
+       vmulpd    ymm5,ymm4,ymm3
+       vpermilpd ymm5,ymm5,5
+       vperm2f128 ymm6,ymm5,ymm5,1
+       vsubpd    ymm16,ymm6,ymm5
+       vmulpd    ymm17,ymm16,ymm2
+       vmulpd    ymm5,ymm16,ymm1
+       vperm2f128 ymm5,ymm5,ymm5,1
+       vmulpd    ymm16,ymm2,ymm3
+       vpermilpd ymm16,ymm16,5
+       vmovaps   ymm6,ymm16
+       vmovaps   ymm7,ymm16
+       vperm2f128 ymm6,ymm6,ymm7,1
+       vsubpd    ymm16,ymm16,ymm6
+       vfmadd231pd ymm17,ymm16,ymm4
+       vmulpd    ymm6,ymm16,ymm1
+       vperm2f128 ymm6,ymm6,ymm6,1
+       vxorpd    ymm18,ymm6,ymm0
+       vperm2f128 ymm6,ymm2,ymm2,1
+       vmulpd    ymm16,ymm6,ymm4
+       vpermilpd ymm16,ymm16,5
+       vmovaps   ymm6,ymm16
+       vmovaps   ymm7,ymm16
+       vperm2f128 ymm6,ymm6,ymm7,1
+       vsubpd    ymm16,ymm16,ymm6
+       vperm2f128 ymm3,ymm3,ymm3,1
+       vfmadd231pd ymm17,ymm16,ymm3
+       vmulpd    ymm19,ymm17,ymm1
+       vpermilpd ymm20,ymm19,55
+       vaddpd    ymm19,ymm20,ymm19
+       vextractf32x4 xmm20,ymm19,1
+       vaddpd    xmm19,xmm20,xmm19
+       vandps    xmm20,xmm19,[7FFB95D22820]
+       vmovsd    xmm21,qword ptr [7FFB95D22830]
+       vucomisd  xmm21,xmm20
+       jae       near ptr M00_L01
+       vmulpd    ymm6,ymm16,ymm1
+       vperm2f128 ymm6,ymm6,ymm6,1
+       vxorpd    ymm16,ymm6,ymm0
+       vmulpd    ymm20,ymm2,ymm1
+       vpermilpd ymm20,ymm20,5
+       vfmadd231pd ymm16,ymm20,ymm4
+       vfmsub231pd ymm18,ymm20,ymm3
+       vmovaps   ymm6,ymm20
+       vmovaps   ymm7,ymm20
+       vperm2f128 ymm6,ymm6,ymm7,1
+       vfmsub231pd ymm16,ymm6,ymm4
+       vfnmadd213pd ymm6,ymm3,ymm18
+       vmovaps   ymm18,ymm6
+       vmulpd    ymm20,ymm4,ymm1
+       vpermilpd ymm6,ymm20,5
+       vfnmadd231pd ymm5,ymm6,ymm3
+       vfmadd231pd ymm16,ymm6,ymm2
+       vperm2f128 ymm6,ymm6,ymm6,1
+       vfmadd231pd ymm5,ymm6,ymm3
+       vfnmadd231pd ymm16,ymm6,ymm2
+       vmulpd    ymm3,ymm3,ymm1
+       vpermilpd ymm6,ymm3,5
+       vfmadd231pd ymm5,ymm6,ymm4
+       vfnmadd231pd ymm18,ymm6,ymm2
+       vperm2f128 ymm6,ymm6,ymm6,1
+       vfnmadd213pd ymm4,ymm6,ymm5
+       vmovaps   ymm5,ymm4
+       vfmadd213pd ymm2,ymm6,ymm18
+       vmovaps   ymm18,ymm2
+       vbroadcastsd ymm1,xmm19
+       vbroadcastsd ymm2,qword ptr [7FFB95D22838]
+       vdivpd    ymm1,ymm2,ymm1
+       vmulpd    ymm17,ymm17,ymm1
+       vmulpd    ymm5,ymm5,ymm1
+       vmulpd    ymm16,ymm16,ymm1
+       vmulpd    ymm18,ymm18,ymm1
+       vmovups   ymm3,[7FFB95D22840]
+       vmovaps   ymm1,ymm17
+       vpermt2pd ymm1,ymm3,ymm5
+       vmovups   ymm2,[7FFB95D22860]
+       vmovaps   ymm4,ymm17
+       vpermt2pd ymm4,ymm2,ymm5
+       vpermi2pd ymm3,ymm16,ymm18
+       vmovaps   ymm5,ymm16
+       vpermt2pd ymm5,ymm2,ymm18
+       vinsertf128 ymm2,ymm1,xmm3,1
+       vmovups   [rdx],ymm2
+       vextractf128 xmm1,ymm1,1
+       vinsertf128 ymm1,ymm3,xmm1,0
+       vmovups   [rdx+20],ymm1
+       vinsertf128 ymm1,ymm4,xmm5,1
+       vmovups   [rdx+40],ymm1
+       vextractf128 xmm1,ymm4,1
+       vinsertf128 ymm1,ymm5,xmm1,0
+       vmovups   [rdx+60],ymm1
 M00_L01:
        inc       eax
        cmp       eax,186A0
        jl        near ptr M00_L00
        vzeroupper
-       vmovaps   xmm6,[rsp+70]
-       vmovaps   xmm7,[rsp+60]
-       vmovaps   xmm8,[rsp+50]
-       vmovaps   xmm9,[rsp+40]
-       vmovaps   xmm10,[rsp+30]
-       vmovaps   xmm11,[rsp+20]
-       add       rsp,88
+       vmovaps   xmm6,[rsp+30]
+       vmovaps   xmm7,[rsp+20]
+       add       rsp,48
        ret
 M00_L02:
-       vmulsd    xmm8,xmm27,xmm2
-       vmulsd    xmm9,xmm28,xmm3
-       vsubsd    xmm8,xmm8,xmm9
-       vmulsd    xmm9,xmm29,xmm4
-       vaddsd    xmm8,xmm8,xmm9
-       vxorps    xmm8,xmm8,[7FFEA6E59000]
-       vmovsd    qword ptr [rdx+8],xmm8
-       vmulsd    xmm27,xmm27,xmm1
-       vmulsd    xmm8,xmm30,xmm3
-       vsubsd    xmm27,xmm27,xmm8
-       vmulsd    xmm8,xmm31,xmm4
-       vaddsd    xmm27,xmm27,xmm8
-       vmovsd    qword ptr [rdx+28],xmm27
-       vmulsd    xmm28,xmm28,xmm1
-       vmulsd    xmm30,xmm30,xmm2
-       vsubsd    xmm27,xmm28,xmm30
-       vmulsd    xmm28,xmm4,xmm6
-       vaddsd    xmm27,xmm27,xmm28
-       vxorps    xmm27,xmm27,[7FFEA6E59010]
-       vmovsd    qword ptr [rdx+48],xmm27
-       vmulsd    xmm29,xmm29,xmm1
-       vmulsd    xmm31,xmm31,xmm2
-       vsubsd    xmm27,xmm29,xmm31
-       vmulsd    xmm28,xmm3,xmm6
-       vaddsd    xmm27,xmm27,xmm28
-       vmovsd    qword ptr [rdx+68],xmm27
-       vmulsd    xmm27,xmm17,xmm26
-       vmulsd    xmm28,xmm18,xmm25
-       vsubsd    xmm27,xmm27,xmm28
-       vmulsd    xmm28,xmm16,xmm26
-       vmulsd    xmm29,xmm18,xmm24
-       vsubsd    xmm28,xmm28,xmm29
-       vmulsd    xmm29,xmm16,xmm25
-       vmulsd    xmm30,xmm17,xmm24
-       vsubsd    xmm29,xmm29,xmm30
-       vmulsd    xmm26,xmm26,xmm5
-       vmulsd    xmm30,xmm18,xmm23
-       vsubsd    xmm30,xmm26,xmm30
-       vmulsd    xmm25,xmm25,xmm5
-       vmulsd    xmm26,xmm17,xmm23
-       vsubsd    xmm31,xmm25,xmm26
-       vmulsd    xmm24,xmm24,xmm5
-       vmulsd    xmm23,xmm16,xmm23
-       vsubsd    xmm6,xmm24,xmm23
-       vmulsd    xmm23,xmm27,xmm2
-       vmulsd    xmm24,xmm28,xmm3
-       vsubsd    xmm23,xmm23,xmm24
-       vmulsd    xmm24,xmm29,xmm4
-       vaddsd    xmm23,xmm23,xmm24
-       vmovsd    qword ptr [rdx+10],xmm23
-       vmulsd    xmm27,xmm27,xmm1
-       vmulsd    xmm23,xmm30,xmm3
-       vsubsd    xmm23,xmm27,xmm23
-       vmulsd    xmm24,xmm31,xmm4
-       vaddsd    xmm23,xmm23,xmm24
-       vxorps    xmm23,xmm23,[7FFEA6E59020]
-       vmovsd    qword ptr [rdx+30],xmm23
-       vmulsd    xmm28,xmm28,xmm1
-       vmulsd    xmm30,xmm30,xmm2
-       vsubsd    xmm23,xmm28,xmm30
-       vmulsd    xmm24,xmm4,xmm6
-       vaddsd    xmm23,xmm23,xmm24
-       vmovsd    qword ptr [rdx+50],xmm23
-       vmulsd    xmm29,xmm29,xmm1
-       vmulsd    xmm31,xmm31,xmm2
-       vsubsd    xmm23,xmm29,xmm31
-       vmulsd    xmm24,xmm3,xmm6
-       vaddsd    xmm23,xmm23,xmm24
-       vxorps    xmm23,xmm23,[7FFEA6E59030]
-       vmovsd    qword ptr [rdx+70],xmm23
-       vmulsd    xmm23,xmm17,xmm22
-       vmulsd    xmm24,xmm18,xmm21
-       vsubsd    xmm27,xmm23,xmm24
-       vmulsd    xmm23,xmm16,xmm22
-       vmulsd    xmm24,xmm18,xmm20
-       vsubsd    xmm28,xmm23,xmm24
-       vmulsd    xmm23,xmm16,xmm21
-       vmulsd    xmm24,xmm17,xmm20
-       vsubsd    xmm29,xmm23,xmm24
-       vmulsd    xmm22,xmm22,xmm5
-       vmulsd    xmm18,xmm18,xmm19
-       vsubsd    xmm30,xmm22,xmm18
-       vmulsd    xmm18,xmm21,xmm5
-       vmulsd    xmm17,xmm17,xmm19
-       vsubsd    xmm31,xmm18,xmm17
-       vmulsd    xmm5,xmm20,xmm5
-       vmulsd    xmm16,xmm16,xmm19
-       vsubsd    xmm6,xmm5,xmm16
-       vmulsd    xmm5,xmm27,xmm2
-       vmulsd    xmm16,xmm28,xmm3
-       vsubsd    xmm5,xmm5,xmm16
-       vmulsd    xmm16,xmm29,xmm4
-       vaddsd    xmm5,xmm16,xmm5
-       vxorps    xmm5,xmm5,[7FFEA6E59040]
-       vmovsd    qword ptr [rdx+18],xmm5
-       vmulsd    xmm5,xmm27,xmm1
-       vmulsd    xmm16,xmm30,xmm3
-       vsubsd    xmm5,xmm5,xmm16
-       vmulsd    xmm16,xmm31,xmm4
-       vaddsd    xmm5,xmm16,xmm5
-       vmovsd    qword ptr [rdx+38],xmm5
-       vmulsd    xmm5,xmm28,xmm1
-       vmulsd    xmm16,xmm30,xmm2
-       vsubsd    xmm5,xmm5,xmm16
-       vmulsd    xmm4,xmm4,xmm6
-       vaddsd    xmm4,xmm5,xmm4
-       vxorps    xmm4,xmm4,[7FFEA6E59050]
-       vmovsd    qword ptr [rdx+58],xmm4
-       vmulsd    xmm1,xmm29,xmm1
-       vmulsd    xmm2,xmm31,xmm2
-       vsubsd    xmm1,xmm1,xmm2
-       vmulsd    xmm2,xmm3,xmm6
-       vaddsd    xmm1,xmm1,xmm2
-       vmovsd    qword ptr [rdx+78],xmm1
-       vmovups   zmm1,[rdx]
-       vmovups   zmm2,[rdx+40]
-       vmovsd    xmm3,qword ptr [7FFEA6E59060]
-       vdivsd    xmm3,xmm3,xmm7
-       vbroadcastsd zmm4,xmm3
-       vmulpd    zmm1,zmm4,zmm1
-       vmovups   [rdx],zmm1
-       vbroadcastsd zmm1,xmm3
-       vmulpd    zmm1,zmm1,zmm2
-       vmovups   [rdx+40],zmm1
-       jmp       near ptr M00_L01
-M00_L03:
        call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
        int       3
-; Total bytes of code 1317
+; Total bytes of code 682
 ```
 
 ```assembly
@@ -626,7 +499,7 @@ M00_L01:
 ; System.Numerics.Bench.StressMat44WithQuat`1[[System.Double, System.Private.CoreLib]].Transform()
        sub       rsp,28
        xor       eax,eax
-       vbroadcastsd ymm0,qword ptr [7FF8E115C710]
+       vbroadcastsd ymm0,qword ptr [7FFB95D206F0]
 M00_L00:
        mov       rdx,[rcx+10]
        mov       r8,[rcx+8]
@@ -723,7 +596,8 @@ M00_L01:
 ; System.Numerics.Bench.StressMat44WithQuat`1[[System.Double, System.Private.CoreLib]].Affine()
        sub       rsp,28
        xor       eax,eax
-       vmovsd    xmm0,qword ptr [7FFE95618D10]
+       vbroadcastsd ymm0,qword ptr [7FFB95D204F0]
+       vmovsd    xmm1,qword ptr [7FFB95D204F0]
 M00_L00:
        mov       rdx,[rcx+10]
        mov       r8,[rcx+18]
@@ -732,79 +606,78 @@ M00_L00:
        mov       r10d,eax
        mov       r9,r10
        shl       r9,5
-       vmovups   ymm1,[r8+r9+10]
+       vmovups   ymm2,[r8+r9+10]
        mov       r8,[rcx+20]
        cmp       eax,[r8+8]
        jae       near ptr M00_L01
        lea       r9,[r10+r10*2]
        lea       r8,[r8+r9*8+10]
-       vmovsd    xmm2,qword ptr [r8]
-       vmovsd    xmm3,qword ptr [r8+8]
-       vmovsd    xmm4,qword ptr [r8+10]
+       vmovsd    xmm3,qword ptr [r8]
+       vmovsd    xmm4,qword ptr [r8+8]
+       vmovsd    xmm5,qword ptr [r8+10]
        mov       r8,[rcx+28]
        cmp       eax,[r8+8]
        jae       near ptr M00_L01
        lea       r8,[r8+r9*8+10]
-       vmovsd    xmm5,qword ptr [r8]
-       vmovsd    xmm16,qword ptr [r8+8]
-       vmovsd    xmm17,qword ptr [r8+10]
-       vpermq    ymm18,ymm1,0D2
-       vpermq    ymm19,ymm1,0C9
-       vmulpd    ymm19,ymm19,ymm1
-       vpermq    ymm20,ymm1,0FF
-       vmulpd    ymm18,ymm20,ymm18
-       vmulpd    ymm1,ymm1,ymm1
-       vaddpd    ymm20,ymm19,ymm18
-       vsubpd    ymm18,ymm19,ymm18
-       vaddpd    ymm19,ymm20,ymm20
-       vaddpd    ymm18,ymm18,ymm18
-       vpermq    ymm20,ymm1,0C9
-       vaddpd    ymm1,ymm20,ymm1
-       vaddpd    ymm1,ymm1,ymm1
-       vbroadcastsd ymm20,qword ptr [7FFE95618D10]
-       vsubpd    ymm1,ymm20,ymm1
-       vmovaps   xmm20,xmm1
-       vmovaps   xmm21,xmm18
-       vunpckhpd xmm20,xmm20,xmm20
-       vmovsd    xmm20,xmm21,xmm20
-       vinsertf32x4 ymm20,ymm18,xmm20,0
-       vmovaps   xmm21,xmm20
-       vmovaps   ymm22,ymm19
-       vunpcklpd xmm21,xmm21,xmm22
-       vinsertf32x4 ymm20,ymm20,xmm21,0
-       vextractf32x4 xmm21,ymm1,1
-       vmovaps   xmm22,xmm18
-       vunpcklpd xmm21,xmm22,xmm21
-       vinsertf32x4 ymm21,ymm18,xmm21,0
-       vmovaps   xmm22,xmm19
-       vextractf32x4 xmm23,ymm21,1
-       vunpckhpd xmm22,xmm22,xmm22
-       vmovsd    xmm22,xmm23,xmm22
-       vinsertf32x4 ymm21,ymm21,xmm22,1
-       vextractf32x4 xmm19,ymm19,1
-       vmovaps   xmm22,xmm18
-       vmovsd    xmm19,xmm22,xmm19
-       vinsertf32x4 ymm18,ymm18,xmm19,0
-       vextractf32x4 xmm19,ymm18,1
-       vmovsd    xmm1,xmm19,xmm1
-       vinsertf32x4 ymm1,ymm18,xmm1,1
-       vbroadcastsd ymm2,xmm2
+       vmovsd    xmm16,qword ptr [r8]
+       vmovsd    xmm17,qword ptr [r8+8]
+       vmovsd    xmm18,qword ptr [r8+10]
+       vpermq    ymm19,ymm2,0D2
+       vpermq    ymm20,ymm2,0C9
        vmulpd    ymm20,ymm20,ymm2
-       vbroadcastsd ymm2,xmm3
-       vmulpd    ymm21,ymm21,ymm2
-       vbroadcastsd ymm2,xmm4
-       vmulpd    ymm1,ymm2,ymm1
+       vpermq    ymm21,ymm2,0FF
+       vmulpd    ymm19,ymm21,ymm19
+       vmulpd    ymm2,ymm2,ymm2
+       vaddpd    ymm21,ymm20,ymm19
+       vsubpd    ymm19,ymm20,ymm19
+       vaddpd    ymm20,ymm21,ymm21
+       vaddpd    ymm19,ymm19,ymm19
+       vpermq    ymm21,ymm2,0C9
+       vaddpd    ymm2,ymm21,ymm2
+       vaddpd    ymm2,ymm2,ymm2
+       vsubpd    ymm2,ymm0,ymm2
+       vmovaps   xmm21,xmm2
+       vmovaps   xmm22,xmm19
+       vunpckhpd xmm21,xmm21,xmm21
+       vmovsd    xmm21,xmm22,xmm21
+       vinsertf32x4 ymm21,ymm19,xmm21,0
+       vmovaps   xmm22,xmm21
+       vmovaps   ymm23,ymm20
+       vunpcklpd xmm22,xmm22,xmm23
+       vinsertf32x4 ymm21,ymm21,xmm22,0
+       vextractf32x4 xmm22,ymm2,1
+       vmovaps   xmm23,xmm19
+       vunpcklpd xmm22,xmm23,xmm22
+       vinsertf32x4 ymm22,ymm19,xmm22,0
+       vmovaps   xmm23,xmm20
+       vextractf32x4 xmm24,ymm22,1
+       vunpckhpd xmm23,xmm23,xmm23
+       vmovsd    xmm23,xmm24,xmm23
+       vinsertf32x4 ymm22,ymm22,xmm23,1
+       vextractf32x4 xmm20,ymm20,1
+       vmovaps   xmm23,xmm19
+       vmovsd    xmm20,xmm23,xmm20
+       vinsertf32x4 ymm19,ymm19,xmm20,0
+       vextractf32x4 xmm20,ymm19,1
+       vmovsd    xmm2,xmm20,xmm2
+       vinsertf32x4 ymm2,ymm19,xmm2,1
+       vbroadcastsd ymm3,xmm3
+       vmulpd    ymm21,ymm21,ymm3
+       vbroadcastsd ymm3,xmm4
+       vmulpd    ymm22,ymm22,ymm3
+       vbroadcastsd ymm3,xmm5
+       vmulpd    ymm2,ymm3,ymm2
        cmp       eax,[rdx+8]
        jae       short M00_L01
        shl       r10,7
        lea       rdx,[rdx+r10+10]
-       vmovups   [rdx],ymm20
-       vmovups   [rdx+20],ymm21
-       vmovups   [rdx+40],ymm1
-       vmovsd    qword ptr [rdx+60],xmm5
-       vmovsd    qword ptr [rdx+68],xmm16
-       vmovsd    qword ptr [rdx+70],xmm17
-       vmovsd    qword ptr [rdx+78],xmm0
+       vmovups   [rdx],ymm21
+       vmovups   [rdx+20],ymm22
+       vmovups   [rdx+40],ymm2
+       vmovsd    qword ptr [rdx+60],xmm16
+       vmovsd    qword ptr [rdx+68],xmm17
+       vmovsd    qword ptr [rdx+70],xmm18
+       vmovsd    qword ptr [rdx+78],xmm1
        inc       eax
        cmp       eax,186A0
        jl        near ptr M00_L00
@@ -815,4 +688,58 @@ M00_L01:
        call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
        int       3
 ; Total bytes of code 495
+```
+
+```assembly
+; System.Numerics.Bench.StressMat44WithQuat`1[[System.Double, System.Private.CoreLib]].EqualEpsilon()
+       sub       rsp,28
+       mov       rax,[rcx+8]
+       vbroadcastsd zmm0,qword ptr [7FFB95CCE288]
+       vbroadcastsd zmm1,qword ptr [7FFB95CCE290]
+       xor       ecx,ecx
+M00_L00:
+       mov       rdx,rax
+       mov       r8d,[rdx+8]
+       cmp       ecx,r8d
+       jae       near ptr M00_L03
+       mov       r10,rcx
+       shl       r10,7
+       lea       rdx,[rdx+r10+10]
+       vmovups   zmm2,[rdx]
+       vmovups   zmm3,[rdx+40]
+       mov       rdx,rax
+       inc       ecx
+       cmp       ecx,r8d
+       jae       short M00_L03
+       mov       r8d,ecx
+       shl       r8,7
+       lea       rdx,[rdx+r8+10]
+       vmovups   zmm4,[rdx]
+       vmovups   zmm5,[rdx+40]
+       vsubpd    zmm2,zmm2,zmm4
+       vandpd    zmm2,zmm2,zmm0
+       vcmplepd  k1,zmm2,zmm1
+       kortestb  k1,k1
+       jae       short M00_L02
+       vsubpd    zmm2,zmm3,zmm5
+       vandpd    zmm2,zmm2,zmm0
+       vcmplepd  k1,zmm2,zmm1
+       kortestb  k1,k1
+       setb      dl
+       movzx     edx,dl
+M00_L01:
+       mov       ecx,ecx
+       cmp       ecx,1869F
+       jl        near ptr M00_L00
+       mov       eax,edx
+       vzeroupper
+       add       rsp,28
+       ret
+M00_L02:
+       xor       edx,edx
+       jmp       short M00_L01
+M00_L03:
+       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
+       int       3
+; Total bytes of code 194
 ```

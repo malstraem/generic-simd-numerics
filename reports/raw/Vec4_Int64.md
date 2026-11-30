@@ -1,7 +1,7 @@
 ## .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4 (Job: Job-IHFIKV(Runtime=.NET 11.0))
 
 ```
-BenchmarkDotNet v0.16.0-nightly.20261117.686, Windows 11 (10.0.26300.9974)
+BenchmarkDotNet v0.16.0-nightly.20261117.686, Windows 11 (10.0.26300.10075)
 AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 ```
 | Method          | Mean      | Error    | StdDev   | Code Size |
@@ -12,9 +12,9 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 | Divide          | 989.35 μs | 2.328 μs | 2.178 μs |     415 B |
 | Sum             |  36.42 μs | 0.037 μs | 0.034 μs |      82 B |
 | Dot             |  57.63 μs | 0.052 μs | 0.047 μs |     105 B |
-| LengthSquared   |  49.09 μs | 0.698 μs | 0.545 μs |      88 B |
+| LengthSquared   |  48.11 μs | 0.296 μs | 0.277 μs |      88 B |
 | DistanceSquared |  65.79 μs | 0.269 μs | 0.239 μs |     114 B |
-| Transform       | 127.45 μs | 0.299 μs | 0.280 μs |     186 B |
+| Transform       |  76.18 μs | 0.410 μs | 0.363 μs |     140 B |
 
 ```assembly
 ; System.Numerics.Bench.BaseStressVec4`1[[System.Int64, System.Private.CoreLib]].Add()
@@ -282,39 +282,31 @@ M00_L00:
 
 ```assembly
 ; System.Numerics.Bench.BaseStressVec4`1[[System.Int64, System.Private.CoreLib]].Transform()
-       mov       rax,1361F401568
+       mov       rax,20D22800BF8
        mov       rax,[rax]
-       mov       rcx,1361F401570
+       mov       rcx,20D22800C00
        mov       rcx,[rcx]
        mov       edx,10
        mov       r8d,186A0
 M00_L00:
        lea       r10,[rax+rdx]
        vmovups   ymm0,[r10]
-       vmovaps   xmm1,xmm0
-       vmovq     r10,xmm1
-       vpbroadcastq ymm2,r10
-       vpermilpd xmm1,xmm1,1
-       vperm2f128 ymm0,ymm0,ymm0,1
-       vmovq     r10,xmm1
-       vpbroadcastq ymm1,r10
-       vpmullq   ymm1,ymm1,[7FF9C99B4560]
-       vpmullq   ymm2,ymm2,[7FF9C99B4580]
+       vpermq    ymm1,ymm0,55
+       vpmullq   ymm1,ymm1,[7FFBBEDAE7C0]
+       vpermq    ymm2,ymm0,0
+       vpmullq   ymm2,ymm2,[7FFBBEDAE7E0]
        vpaddq    ymm1,ymm2,ymm1
-       vmovq     r10,xmm0
-       vpbroadcastq ymm2,r10
-       vpmullq   ymm2,ymm2,[7FF9C99B45A0]
+       vpermq    ymm2,ymm0,0AA
+       vpmullq   ymm2,ymm2,[7FFBBEDAE800]
        vpaddq    ymm1,ymm1,ymm2
-       vpermilpd xmm0,xmm0,1
-       vmovq     r10,xmm0
-       vpbroadcastq ymm0,r10
-       vpmullq   ymm0,ymm0,[7FF9C99B45C0]
+       vpermq    ymm0,ymm0,0FF
+       vpmullq   ymm0,ymm0,[7FFBBEDAE820]
        vpaddq    ymm0,ymm1,ymm0
        vmovups   [rcx+rdx],ymm0
        add       rdx,20
        dec       r8d
-       jne       near ptr M00_L00
+       jne       short M00_L00
        vzeroupper
        ret
-; Total bytes of code 186
+; Total bytes of code 140
 ```

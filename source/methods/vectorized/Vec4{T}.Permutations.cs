@@ -71,7 +71,6 @@ public partial struct Vec4<T>
     }
 
     // TODO:
-    // broadcasts for XXXX, ZZZZ, YYYY and WWWW?
     // more optimal instructions from ISA for concrete permutations
 
     #region X---

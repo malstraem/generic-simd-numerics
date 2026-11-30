@@ -1,110 +1,85 @@
 ## .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4 (Job: Job-IHFIKV(Runtime=.NET 11.0))
 
 ```
-BenchmarkDotNet v0.16.0-nightly.20261117.686, Windows 11 (10.0.26300.9974)
+BenchmarkDotNet v0.16.0-nightly.20261117.686, Windows 11 (10.0.26300.10075)
 AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 ```
 
 | Method          | Mean      | Error    | StdDev   | Code Size |
 |---------------- |----------:|---------:|---------:|----------:|
-| Add             |  76.78 μs | 0.328 μs | 0.291 μs |     104 B |
-| Subtract        |  57.36 μs | 0.137 μs | 0.114 μs |      91 B |
-| Multiply        |  59.32 μs | 0.337 μs | 0.315 μs |      93 B |
-| Divide          | 217.66 μs | 0.333 μs | 0.278 μs |      94 B |
-| Sum             |  39.26 μs | 0.148 μs | 0.131 μs |      64 B |
-| Dot             |  58.42 μs | 0.303 μs | 0.284 μs |      89 B |
-| LengthSquared   |  42.99 μs | 0.282 μs | 0.264 μs |      72 B |
-| DistanceSquared |  75.15 μs | 0.580 μs | 0.542 μs |      94 B |
+| Add             |  26.23 μs | 0.154 μs | 0.129 μs |      73 B |
+| Subtract        |  26.19 μs | 0.154 μs | 0.129 μs |      73 B |
+| Multiply        |  26.18 μs | 0.061 μs | 0.051 μs |      74 B |
+| Divide          | 223.50 μs | 0.283 μs | 0.251 μs |      94 B |
+| Sum             |  35.19 μs | 0.066 μs | 0.059 μs |      78 B |
+| Dot             |  77.19 μs | 0.091 μs | 0.076 μs |      87 B |
+| LengthSquared   |  75.38 μs | 0.239 μs | 0.212 μs |      75 B |
+| DistanceSquared |  95.25 μs | 0.253 μs | 0.224 μs |     109 B |
 
 ```assembly
 ; System.Numerics.Bench.BaseStressVec2`1[[System.Int32, System.Private.CoreLib]].Add()
-       sub       rsp,18
        xor       eax,eax
-       mov       rcx,2B8EE401560
+       mov       rcx,29F76000BF0
        mov       rcx,[rcx]
-       mov       rdx,2B8EE401568
+       mov       rdx,29F76000BF8
        mov       rdx,[rdx]
+       nop       dword ptr [rax]
 M00_L00:
        mov       r8d,eax
-       mov       r10,[rcx+r8*8+10]
-       mov       [rsp+10],r10
+       vmovsd    xmm0,qword ptr [rcx+r8*8+10]
        inc       eax
        mov       r10d,eax
-       mov       r10,[rcx+r10*8+10]
-       mov       [rsp+8],r10
-       vmovsd    xmm0,qword ptr [rsp+10]
-       vmovsd    xmm1,qword ptr [rsp+8]
+       vmovsd    xmm1,qword ptr [rcx+r10*8+10]
        vpaddd    xmm0,xmm1,xmm0
-       vmovsd    qword ptr [rsp+10],xmm0
-       mov       r10,[rsp+10]
-       mov       [rdx+r8*8+10],r10
+       vmovsd    qword ptr [rdx+r8*8+10],xmm0
        cmp       eax,1869F
        jl        short M00_L00
-       add       rsp,18
        ret
-; Total bytes of code 104
+; Total bytes of code 73
 ```
 
 ```assembly
 ; System.Numerics.Bench.BaseStressVec2`1[[System.Int32, System.Private.CoreLib]].Subtract()
-       push      rbx
        xor       eax,eax
-       mov       rcx,224FA001560
+       mov       rcx,1C8D7400BF0
        mov       rcx,[rcx]
-       mov       rdx,224FA001568
+       mov       rdx,1C8D7400BF8
        mov       rdx,[rdx]
        nop       dword ptr [rax]
 M00_L00:
        mov       r8d,eax
-       lea       r10,[rcx+r8*8+10]
-       mov       r9d,[r10]
-       mov       r10d,[r10+4]
+       vmovsd    xmm0,qword ptr [rcx+r8*8+10]
        inc       eax
-       mov       r11d,eax
-       lea       r11,[rcx+r11*8+10]
-       mov       ebx,[r11]
-       mov       r11d,[r11+4]
-       sub       r9d,ebx
-       sub       r10d,r11d
-       lea       r8,[rdx+r8*8+10]
-       mov       [r8],r9d
-       mov       [r8+4],r10d
+       mov       r10d,eax
+       vmovsd    xmm1,qword ptr [rcx+r10*8+10]
+       vpsubd    xmm0,xmm0,xmm1
+       vmovsd    qword ptr [rdx+r8*8+10],xmm0
        cmp       eax,1869F
        jl        short M00_L00
-       pop       rbx
        ret
-; Total bytes of code 91
+; Total bytes of code 73
 ```
 
 ```assembly
 ; System.Numerics.Bench.BaseStressVec2`1[[System.Int32, System.Private.CoreLib]].Multiply()
-       push      rbx
        xor       eax,eax
-       mov       rcx,239F5001560
+       mov       rcx,1C25E400BF0
        mov       rcx,[rcx]
-       mov       rdx,239F5001568
+       mov       rdx,1C25E400BF8
        mov       rdx,[rdx]
        nop       dword ptr [rax]
 M00_L00:
        mov       r8d,eax
-       lea       r10,[rcx+r8*8+10]
-       mov       r9d,[r10]
-       mov       r10d,[r10+4]
+       vmovsd    xmm0,qword ptr [rcx+r8*8+10]
        inc       eax
-       mov       r11d,eax
-       lea       r11,[rcx+r11*8+10]
-       mov       ebx,[r11]
-       mov       r11d,[r11+4]
-       imul      r9d,ebx
-       imul      r10d,r11d
-       lea       r8,[rdx+r8*8+10]
-       mov       [r8],r9d
-       mov       [r8+4],r10d
+       mov       r10d,eax
+       vmovsd    xmm1,qword ptr [rcx+r10*8+10]
+       vpmulld   xmm0,xmm1,xmm0
+       vmovsd    qword ptr [rdx+r8*8+10],xmm0
        cmp       eax,1869F
        jl        short M00_L00
-       pop       rbx
        ret
-; Total bytes of code 93
+; Total bytes of code 74
 ```
 
 ```assembly
@@ -147,32 +122,33 @@ M00_L00:
 
 ```assembly
 ; System.Numerics.Bench.BaseStressVec2`1[[System.Int32, System.Private.CoreLib]].Sum()
-       mov       rax,24752001560
+       mov       rax,16371800BF0
        mov       rax,[rax]
-       mov       rcx,24752001570
+       mov       rcx,16371800C10
        mov       rcx,[rcx]
        xor       edx,edx
        mov       r8d,186A0
 M00_L00:
-       lea       r10,[rax+rdx*2+10]
-       mov       r9d,[r10]
-       mov       r10d,[r10+4]
-       add       r10d,r9d
+       vmovsd    xmm0,qword ptr [rax+rdx*2+10]
+       vpsrldq   xmm1,xmm0,8
+       vpaddd    xmm0,xmm1,xmm0
+       vpsrldq   xmm1,xmm0,4
+       vpaddd    xmm0,xmm1,xmm0
+       vmovd     r10d,xmm0
        mov       [rcx+rdx+10],r10d
        add       rdx,4
        dec       r8d
        jne       short M00_L00
        ret
-; Total bytes of code 64
+; Total bytes of code 78
 ```
 
 ```assembly
 ; System.Numerics.Bench.BaseStressVec2`1[[System.Int32, System.Private.CoreLib]].Dot()
-       push      rbx
        xor       eax,eax
-       mov       rcx,231B3001560
+       mov       rcx,1D16CC00BF0
        mov       rcx,[rcx]
-       mov       rdx,231B3001570
+       mov       rdx,1D16CC00C10
        mov       rdx,[rdx]
        nop       dword ptr [rax]
 M00_L00:
@@ -180,52 +156,47 @@ M00_L00:
        lea       r10,[rcx+r8*8+10]
        inc       eax
        mov       r9d,eax
-       lea       r9,[rcx+r9*8+10]
-       mov       r11d,[r9]
-       mov       r9d,[r9+4]
-       mov       ebx,[r10]
-       mov       r10d,[r10+4]
-       imul      r11d,ebx
-       imul      r10d,r9d
-       add       r10d,r11d
-       mov       [rdx+r8*4+10],r10d
+       vmovsd    xmm0,qword ptr [rcx+r9*8+10]
+       vmovsd    xmm1,qword ptr [r10]
+       vpmulld   xmm0,xmm0,xmm1
+       vphaddd   xmm0,xmm0,xmm0
+       vphaddd   xmm0,xmm0,xmm0
+       vmovd     dword ptr [rdx+r8*4+10],xmm0
        cmp       eax,1869F
        jl        short M00_L00
-       pop       rbx
        ret
-; Total bytes of code 89
+; Total bytes of code 87
 ```
 
 ```assembly
 ; System.Numerics.Bench.BaseStressVec2`1[[System.Int32, System.Private.CoreLib]].LengthSquared()
-       mov       rax,20D47401560
+       mov       rax,171FF800BF0
        mov       rax,[rax]
-       mov       rcx,20D47401570
+       mov       rcx,171FF800C10
        mov       rcx,[rcx]
        xor       edx,edx
        mov       r8d,186A0
 M00_L00:
-       lea       r10,[rax+rdx*2+10]
-       mov       r9d,[r10]
-       mov       r10d,[r10+4]
-       imul      r9d,r9d
-       imul      r10d,r10d
-       add       r10d,r9d
-       mov       [rcx+rdx+10],r10d
+       vmovsd    xmm0,qword ptr [rax+rdx*2+10]
+       vmovaps   xmm1,xmm0
+       vpmulld   xmm0,xmm0,xmm1
+       vphaddd   xmm0,xmm0,xmm0
+       vphaddd   xmm0,xmm0,xmm0
+       vmovd     dword ptr [rcx+rdx+10],xmm0
        add       rdx,4
        dec       r8d
        jne       short M00_L00
        ret
-; Total bytes of code 72
+; Total bytes of code 75
 ```
 
 ```assembly
 ; System.Numerics.Bench.BaseStressVec2`1[[System.Int32, System.Private.CoreLib]].DistanceSquared()
-       push      rbx
+       push      rax
        xor       eax,eax
-       mov       rcx,23775401560
+       mov       rcx,1FF3DC00BF0
        mov       rcx,[rcx]
-       mov       rdx,23775401570
+       mov       rdx,1FF3DC00C10
        mov       rdx,[rdx]
        nop       dword ptr [rax]
 M00_L00:
@@ -233,20 +204,19 @@ M00_L00:
        lea       r10,[rcx+r8*8+10]
        inc       eax
        mov       r9d,eax
-       lea       r9,[rcx+r9*8+10]
-       mov       r11d,[r9]
-       mov       r9d,[r9+4]
-       mov       ebx,[r10]
-       mov       r10d,[r10+4]
-       sub       ebx,r11d
-       sub       r10d,r9d
-       imul      ebx,ebx
-       imul      r10d,r10d
-       add       r10d,ebx
-       mov       [rdx+r8*4+10],r10d
+       vmovsd    xmm0,qword ptr [rcx+r9*8+10]
+       vmovsd    xmm1,qword ptr [r10]
+       vpsubd    xmm0,xmm1,xmm0
+       vmovsd    qword ptr [rsp],xmm0
+       vmovsd    xmm0,qword ptr [rsp]
+       vmovaps   xmm1,xmm0
+       vpmulld   xmm0,xmm0,xmm1
+       vphaddd   xmm0,xmm0,xmm0
+       vphaddd   xmm0,xmm0,xmm0
+       vmovd     dword ptr [rdx+r8*4+10],xmm0
        cmp       eax,1869F
        jl        short M00_L00
-       pop       rbx
+       add       rsp,8
        ret
-; Total bytes of code 94
+; Total bytes of code 109
 ```

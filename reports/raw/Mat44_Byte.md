@@ -5,12 +5,13 @@ BenchmarkDotNet v0.16.0-nightly.20261117.686, Windows 11 (10.0.26300.9974)
 AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 ```
 
-| Method    | Mean        | Error     | StdDev    | Code Size |
-|---------- |------------:|----------:|----------:|----------:|
-| Add       |    59.84 μs |  0.759 μs |  0.710 μs |     103 B |
-| Subtract  |    60.13 μs |  0.445 μs |  0.394 μs |     103 B |
-| Multiply  | 5,032.39 μs | 25.846 μs | 24.176 μs |   2,804 B |
-| Transpose |    44.79 μs |  0.877 μs |  0.862 μs |      84 B |
+| Method      | Mean        | Error     | StdDev    | Code Size |
+|------------ |------------:|----------:|----------:|----------:|
+| Add         |    58.75 μs |  0.522 μs |  0.488 μs |     103 B |
+| Subtract    |    58.20 μs |  0.233 μs |  0.218 μs |     103 B |
+| Multiply    | 4,847.73 μs | 38.731 μs | 36.229 μs |   2,804 B |
+| Transpose   |    43.29 μs |  0.486 μs |  0.431 μs |      84 B |
+| Determinant |   554.00 μs |  7.549 μs |  6.692 μs |     471 B |
 
 ```assembly
 ; System.Numerics.Bench.BaseStressMat44`1[[System.Byte, System.Private.CoreLib]].Add()
@@ -671,4 +672,141 @@ M00_L01:
        call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
        int       3
 ; Total bytes of code 84
+```
+
+```assembly
+; System.Numerics.Bench.BaseStressMat44`1[[System.Byte, System.Private.CoreLib]].Determinant()
+       push      r15
+       push      r14
+       push      r13
+       push      r12
+       push      rdi
+       push      rsi
+       push      rbp
+       push      rbx
+       sub       rsp,48
+       mov       rax,[rcx+8]
+       mov       [rsp+20],rax
+       mov       rcx,1B480000BF0
+       mov       rcx,[rcx]
+       mov       [rsp+28],rcx
+       xor       edx,edx
+M00_L00:
+       mov       r8,rax
+       cmp       edx,[r8+8]
+       jae       near ptr M00_L01
+       mov       r10,rdx
+       shl       r10,4
+       lea       r8,[r8+r10+10]
+       movzx     r10d,byte ptr [r8]
+       movzx     r9d,byte ptr [r8+1]
+       mov       [rsp+44],r9d
+       movzx     r11d,byte ptr [r8+2]
+       movzx     ebx,byte ptr [r8+3]
+       movzx     esi,byte ptr [r8+4]
+       movzx     edi,byte ptr [r8+5]
+       mov       [rsp+40],edi
+       movzx     ebp,byte ptr [r8+6]
+       movzx     r14d,byte ptr [r8+7]
+       movzx     r15d,byte ptr [r8+8]
+       mov       [rsp+3C],r15d
+       movzx     r13d,byte ptr [r8+9]
+       movzx     r12d,byte ptr [r8+0A]
+       mov       [rsp+38],r12d
+       movzx     eax,byte ptr [r8+0B]
+       mov       [rsp+34],eax
+       movzx     ecx,byte ptr [r8+0C]
+       mov       [rsp+30],ecx
+       movzx     ecx,byte ptr [r8+0D]
+       movzx     r15d,byte ptr [r8+0E]
+       movzx     r8d,byte ptr [r8+0F]
+       imul      edi,r10d
+       imul      r9d,esi
+       sub       edi,r9d
+       mov       r9d,r12d
+       imul      r9d,r8d
+       mov       r12d,eax
+       imul      r12d,r15d
+       sub       r9d,r12d
+       imul      r9d,edi
+       movzx     r9d,r9b
+       mov       edi,r10d
+       imul      edi,ebp
+       mov       r12d,r11d
+       imul      r12d,esi
+       sub       edi,r12d
+       mov       r12d,r13d
+       imul      r12d,r8d
+       imul      eax,ecx
+       sub       r12d,eax
+       imul      edi,r12d
+       sub       r9d,edi
+       movzx     eax,r9b
+       imul      r10d,r14d
+       imul      esi,ebx
+       sub       r10d,esi
+       mov       r9d,r13d
+       imul      r9d,r15d
+       mov       r12d,[rsp+38]
+       mov       esi,r12d
+       imul      esi,ecx
+       sub       r9d,esi
+       imul      r10d,r9d
+       add       eax,r10d
+       movzx     eax,al
+       mov       r9d,[rsp+44]
+       mov       r10d,r9d
+       imul      r10d,ebp
+       mov       edi,[rsp+40]
+       mov       esi,r11d
+       imul      esi,edi
+       sub       r10d,esi
+       mov       esi,[rsp+3C]
+       imul      r8d,esi
+       mov       r12d,[rsp+34]
+       imul      r12d,[rsp+30]
+       sub       r8d,r12d
+       imul      r8d,r10d
+       add       eax,r8d
+       movzx     eax,al
+       imul      r9d,r14d
+       imul      edi,ebx
+       sub       r9d,edi
+       imul      r15d,esi
+       mov       r12d,[rsp+38]
+       mov       r8d,[rsp+30]
+       imul      r12d,r8d
+       sub       r15d,r12d
+       imul      r9d,r15d
+       sub       eax,r9d
+       movzx     eax,al
+       imul      r11d,r14d
+       imul      ebx,ebp
+       sub       r11d,ebx
+       imul      ecx,esi
+       imul      r8d,r13d
+       sub       ecx,r8d
+       imul      ecx,r11d
+       add       eax,ecx
+       movzx     eax,al
+       mov       rcx,[rsp+28]
+       mov       [rcx+rdx+10],al
+       inc       edx
+       cmp       edx,186A0
+       mov       rax,[rsp+20]
+       jl        near ptr M00_L00
+       add       rsp,48
+       pop       rbx
+       pop       rbp
+       pop       rsi
+       pop       rdi
+       pop       r12
+       pop       r13
+       pop       r14
+       pop       r15
+       ret
+M00_L01:
+       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
+       int       3
+; Total bytes of code 471
 ```

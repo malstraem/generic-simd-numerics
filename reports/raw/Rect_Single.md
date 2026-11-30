@@ -1,24 +1,24 @@
 ## .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4 (Job: Job-IHFIKV(Runtime=.NET 11.0))
 
 ```
-BenchmarkDotNet v0.16.0-nightly.20261117.686, Windows 11 (10.0.26300.9974)
+BenchmarkDotNet v0.16.0-nightly.20261117.686, Windows 11 (10.0.26300.10075)
 AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 ```
 
 | Method     | Mean     | Error    | StdDev   | Code Size |
 |----------- |---------:|---------:|---------:|----------:|
-| Intersects | 64.85 μs | 0.189 μs | 0.177 μs |     123 B |
-| Contains   | 65.88 μs | 0.168 μs | 0.149 μs |     118 B |
-| Area       | 27.77 μs | 0.093 μs | 0.087 μs |      74 B |
+| Intersects | 65.07 μs | 0.302 μs | 0.283 μs |     124 B |
+| Contains   | 66.30 μs | 0.414 μs | 0.387 μs |     118 B |
+| Area       | 27.93 μs | 0.120 μs | 0.112 μs |      75 B |
 
 ```assembly
 ; System.Numerics.Bench.StressRect`1[[System.Single, System.Private.CoreLib]].Intersects()
        xor       eax,eax
-       mov       rcx,16F32000BB8
+       mov       rcx,25EEF800BE0
        mov       rcx,[rcx]
-       mov       rdx,16F32000BC0
+       mov       rdx,25EEF800BE8
        mov       rdx,[rdx]
-       mov       r8,16F243D3080
+       mov       r8,25EA42D2D60
        vmovups   xmm0,[r8]
 M00_L00:
        mov       r8d,eax
@@ -30,7 +30,7 @@ M00_L00:
        shl       r9,4
        vmovups   xmm1,[rcx+r9+10]
        vmovups   xmm2,[r10]
-       vpshufd   xmm2,xmm2,4E
+       vpermilps xmm2,xmm2,4E
        vmulps    xmm2,xmm2,xmm0
        vmulps    xmm1,xmm0,xmm1
        vcmpleps  xmm1,xmm2,xmm1
@@ -41,7 +41,7 @@ M00_L00:
        cmp       eax,1869F
        jl        short M00_L00
        ret
-; Total bytes of code 123
+; Total bytes of code 124
 ```
 
 ```assembly
@@ -78,15 +78,15 @@ M00_L00:
 
 ```assembly
 ; System.Numerics.Bench.StressRect`1[[System.Single, System.Private.CoreLib]].Area()
-       mov       rax,1F79EC00BB8
+       mov       rax,18C9C800BE0
        mov       rax,[rax]
-       mov       rcx,1F79EC00BD8
+       mov       rcx,18C9C800C00
        mov       rcx,[rcx]
        xor       edx,edx
        mov       r8d,186A0
 M00_L00:
        vmovups   xmm0,[rax+rdx*4+10]
-       vpshufd   xmm1,xmm0,4E
+       vpermilps xmm1,xmm0,4E
        vsubps    xmm0,xmm1,xmm0
        vpshufd   xmm1,xmm0,0F5
        vmulps    xmm0,xmm1,xmm0
@@ -95,5 +95,5 @@ M00_L00:
        dec       r8d
        jne       short M00_L00
        ret
-; Total bytes of code 74
+; Total bytes of code 75
 ```

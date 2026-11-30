@@ -7,21 +7,22 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 
 | Method          | Mean      | Error    | StdDev   | Code Size |
 |---------------- |----------:|---------:|---------:|----------:|
-| Add             |  30.39 μs | 0.540 μs | 0.505 μs |      78 B |
-| Subtract        |  29.65 μs | 0.043 μs | 0.041 μs |      78 B |
-| Multiply        |  29.69 μs | 0.035 μs | 0.031 μs |      78 B |
-| Divide          |  56.71 μs | 0.076 μs | 0.071 μs |      78 B |
-| Abs             |  26.01 μs | 0.020 μs | 0.015 μs |      68 B |
-| Sum             |  32.23 μs | 0.074 μs | 0.070 μs |      76 B |
-| Dot             |  45.82 μs | 0.085 μs | 0.079 μs |      96 B |
-| LengthSquared   |  34.35 μs | 0.050 μs | 0.044 μs |      80 B |
-| DistanceSquared |  56.87 μs | 0.057 μs | 0.051 μs |     100 B |
-| Transform       |  65.64 μs | 0.133 μs | 0.124 μs |     129 B |
-| Length          |  91.50 μs | 0.120 μs | 0.113 μs |      84 B |
-| Distance        |  94.85 μs | 0.297 μs | 0.277 μs |     104 B |
-| Normalize       | 151.66 μs | 0.294 μs | 0.275 μs |      89 B |
-| Sin             |  546.6 μs | 0.93 μs  | 0.72 μs  |     728 B |
-| Cos             |  546.8 μs | 1.50 μs  | 1.33 μs  |     728 B |
+| Add             |  28.95 μs | 0.014 μs | 0.012 μs |      78 B |
+| Subtract        |  29.01 μs | 0.035 μs | 0.032 μs |      78 B |
+| Multiply        |  28.88 μs | 0.013 μs | 0.012 μs |      78 B |
+| Divide          |  54.96 μs | 0.073 μs | 0.068 μs |      78 B |
+| Abs             |  25.36 μs | 0.022 μs | 0.021 μs |      68 B |
+| Sum             |  31.26 μs | 0.043 μs | 0.040 μs |      76 B |
+| Dot             |  44.56 μs | 0.031 μs | 0.029 μs |      96 B |
+| LengthSquared   |  33.48 μs | 0.020 μs | 0.016 μs |      80 B |
+| DistanceSquared |  55.15 μs | 0.051 μs | 0.048 μs |     100 B |
+| Transform       |  66.51 μs | 0.140 μs | 0.109 μs |     129 B |
+| Root            |  93.48 μs | 0.060 μs | 0.050 μs |      57 B |
+| Length          |  90.29 μs | 1.646 μs | 1.374 μs |      84 B |
+| Distance        |  96.54 μs | 0.081 μs | 0.067 μs |     104 B |
+| Normalize       | 156.04 μs | 1.086 μs | 1.016 μs |      89 B |
+| Sin             | 548.54 μs | 2.687 μs | 2.639 μs |     728 B |
+| Cos             | 545.18 μs | 1.080 μs | 0.844 μs |     728 B |
 
 ```assembly
 ; System.Numerics.Bench.StressVector4.Add()
@@ -236,6 +237,54 @@ M00_L00:
 ```
 
 ```assembly
+; System.Numerics.Bench.StressVector4.Transform()
+       mov       rax,2B23D801568
+       mov       rax,[rax]
+       mov       rcx,2B23D801570
+       mov       rcx,[rcx]
+       mov       edx,10
+       mov       r8d,186A0
+M00_L00:
+       vmovups   xmm0,[rax+rdx]
+       vunpckhps xmm1,xmm0,xmm0
+       vbroadcastss xmm1,xmm1
+       vmovshdup xmm2,xmm0
+       vbroadcastss xmm2,xmm2
+       vmovaps   xmm3,xmm0
+       vbroadcastss xmm3,xmm3
+       vmulps    xmm3,xmm3,[7FF9C9983390]
+       vfmadd132ps xmm2,xmm3,[7FF9C99833A0]
+       vfmadd132ps xmm1,xmm2,[7FF9C99833B0]
+       vshufps   xmm0,xmm0,xmm0,0FF
+       vbroadcastss xmm0,xmm0
+       vfmadd132ps xmm0,xmm1,[7FF9C99833C0]
+       vmovups   [rcx+rdx],xmm0
+       add       rdx,10
+       dec       r8d
+       jne       short M00_L00
+       ret
+; Total bytes of code 129
+```
+
+```assembly
+; System.Numerics.Bench.StressVector4.Root()
+       mov       rax,29BB9800BE8
+       mov       rax,[rax]
+       mov       rcx,29BB9800BF0
+       mov       rcx,[rcx]
+       mov       edx,10
+       mov       r8d,186A0
+M00_L00:
+       vsqrtps   xmm0,[rax+rdx]
+       vmovups   [rcx+rdx],xmm0
+       add       rdx,10
+       dec       r8d
+       jne       short M00_L00
+       ret
+; Total bytes of code 57
+```
+
+```assembly
 ; System.Numerics.Bench.StressVector4.Length()
        mov       rax,1E0D7801568
        mov       rax,[rax]
@@ -311,36 +360,6 @@ M00_L00:
        jne       short M00_L00
        ret
 ; Total bytes of code 89
-```
-
-```assembly
-; System.Numerics.Bench.StressVector4.Transform()
-       mov       rax,2B23D801568
-       mov       rax,[rax]
-       mov       rcx,2B23D801570
-       mov       rcx,[rcx]
-       mov       edx,10
-       mov       r8d,186A0
-M00_L00:
-       vmovups   xmm0,[rax+rdx]
-       vunpckhps xmm1,xmm0,xmm0
-       vbroadcastss xmm1,xmm1
-       vmovshdup xmm2,xmm0
-       vbroadcastss xmm2,xmm2
-       vmovaps   xmm3,xmm0
-       vbroadcastss xmm3,xmm3
-       vmulps    xmm3,xmm3,[7FF9C9983390]
-       vfmadd132ps xmm2,xmm3,[7FF9C99833A0]
-       vfmadd132ps xmm1,xmm2,[7FF9C99833B0]
-       vshufps   xmm0,xmm0,xmm0,0FF
-       vbroadcastss xmm0,xmm0
-       vfmadd132ps xmm0,xmm1,[7FF9C99833C0]
-       vmovups   [rcx+rdx],xmm0
-       add       rdx,10
-       dec       r8d
-       jne       short M00_L00
-       ret
-; Total bytes of code 129
 ```
 
 ```assembly

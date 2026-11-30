@@ -7,12 +7,12 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 
 | Method    | Mean        | Error    | StdDev   | Code Size |
 |---------- |------------:|---------:|---------:|----------:|
-| Multiply  |   119.89 μs | 0.550 μs | 0.515 μs |     243 B |
-| Divide    |   205.16 μs | 3.477 μs | 5.310 μs |     333 B |
-| Conjugate |    70.48 μs | 0.107 μs | 0.084 μs |      79 B |
-| Inverse   |    78.85 μs | 0.393 μs | 0.348 μs |     129 B |
-| Lerp      |   167.63 μs | 0.760 μs | 0.711 μs |     210 B |
-| Slerp     | 1,177.16 μs | 1.754 μs | 1.370 μs |     454 B |
+| Multiply  |   111.90 μs | 0.041 μs | 0.034 μs |     243 B |
+| Divide    |   197.58 μs | 1.837 μs | 1.628 μs |     333 B |
+| Conjugate |    42.24 μs | 0.465 μs | 0.412 μs |      79 B |
+| Inverse   |    69.64 μs | 0.258 μs | 0.242 μs |     129 B |
+| Lerp      |   162.80 μs | 0.415 μs | 0.368 μs |     210 B |
+| Slerp     | 1,158.34 μs | 8.546 μs | 7.136 μs |     454 B |
 
 ```assembly
 ; System.Numerics.Bench.StressQuaternion.Multiply()

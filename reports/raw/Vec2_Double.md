@@ -7,55 +7,51 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 
 | Method          | Mean      | Error    | StdDev   | Code Size |
 |---------------- |----------:|---------:|---------:|----------:|
-| Add             |  67.35 μs | 0.889 μs | 0.832 μs |     109 B |
-| Subtract        |  33.50 μs | 0.214 μs | 0.190 μs |      82 B |
-| Multiply        |  33.75 μs | 0.331 μs | 0.310 μs |      82 B |
-| Divide          |  86.31 μs | 0.526 μs | 0.492 μs |      82 B |
-| Sum             |  23.36 μs | 0.298 μs | 0.278 μs |      80 B |
-| Dot             |  49.42 μs | 0.286 μs | 0.254 μs |      97 B |
-| LengthSquared   |  24.23 μs | 0.176 μs | 0.156 μs |      70 B |
-| DistanceSquared |  54.01 μs | 0.453 μs | 0.402 μs |      97 B |
-| Length          | 166.38 μs | 2.338 μs | 2.187 μs |      74 B |
-| Distance        | 171.74 μs | 3.389 μs | 3.766 μs |      98 B |
-| Normalize       | 249.76 μs | 2.040 μs | 1.809 μs |      79 B |
-| Sin             | 801.60 μs | 4.416 μs | 3.688 μs |     152 B |
-| Cos             | 937.77 μs | 6.237 μs | 5.208 μs |     152 B |
+| Add             |  32.71 μs | 0.200 μs | 0.177 μs |      82 B |
+| Subtract        |  32.46 μs | 0.159 μs | 0.133 μs |      82 B |
+| Multiply        |  32.65 μs | 0.233 μs | 0.207 μs |      82 B |
+| Divide          |  82.70 μs | 0.359 μs | 0.336 μs |      82 B |
+| Sum             |  22.62 μs | 0.184 μs | 0.172 μs |      80 B |
+| Abs             |  58.42 μs | 0.393 μs | 0.367 μs |      99 B |
+| Dot             |  48.04 μs | 0.136 μs | 0.121 μs |      97 B |
+| LengthSquared   |  23.26 μs | 0.256 μs | 0.227 μs |      70 B |
+| DistanceSquared |  51.98 μs | 0.133 μs | 0.118 μs |      97 B |
+| Root            | 162.14 μs | 0.338 μs | 0.264 μs |      91 B |
+| Length          | 158.54 μs | 0.533 μs | 0.472 μs |      74 B |
+| Distance        | 161.45 μs | 0.562 μs | 0.525 μs |      98 B |
+| Normalize       | 242.24 μs | 0.824 μs | 0.771 μs |      79 B |
+| Sin             | 693.54 μs | 1.146 μs | 1.016 μs |     851 B |
+| Cos             | 670.92 μs | 1.897 μs | 1.774 μs |     862 B |
 
 ```assembly
 ; System.Numerics.Bench.BaseStressVec2`1[[System.Double, System.Private.CoreLib]].Add()
-       mov       rax,17D64400BC8
+       mov       rax,26648400BF0
        mov       rax,[rax]
-       mov       rcx,17D64400BD0
+       mov       rcx,26648400BF8
        mov       rcx,[rcx]
        xor       edx,edx
+       nop       dword ptr [rax]
 M00_L00:
        mov       r8,rdx
        shl       r8,4
-       lea       r10,[rax+r8+10]
-       vmovsd    xmm0,qword ptr [r10]
-       vmovsd    xmm1,qword ptr [r10+8]
+       vmovups   xmm0,[rax+r8+10]
        inc       edx
        mov       r10d,edx
        shl       r10,4
-       lea       r10,[rax+r10+10]
-       vmovsd    xmm2,qword ptr [r10]
-       vmovsd    xmm3,qword ptr [r10+8]
-       vaddsd    xmm0,xmm0,xmm2
-       vaddsd    xmm1,xmm1,xmm3
-       lea       r8,[rcx+r8+10]
-       vmovsd    qword ptr [r8],xmm0
-       vmovsd    qword ptr [r8+8],xmm1
+       vmovups   xmm1,[rax+r10+10]
+       vaddpd    xmm0,xmm0,xmm1
+       vmovups   [rcx+r8+10],xmm0
        cmp       edx,1869F
        jl        short M00_L00
        ret
-; Total bytes of code 109
+; Total bytes of code 82
 ```
 
 ```assembly
 ; System.Numerics.Bench.BaseStressVec2`1[[System.Double, System.Private.CoreLib]].Subtract()
-       mov       rax,1AF98C00BC8
+       mov       rax,1C8D6C00BF0
        mov       rax,[rax]
-       mov       rcx,1AF98C00BD0
+       mov       rcx,1C8D6C00BF8
        mov       rcx,[rcx]
        xor       edx,edx
        nop       dword ptr [rax]
@@ -77,9 +73,9 @@ M00_L00:
 
 ```assembly
 ; System.Numerics.Bench.BaseStressVec2`1[[System.Double, System.Private.CoreLib]].Multiply()
-       mov       rax,2064C000BC8
+       mov       rax,26B7A400BF0
        mov       rax,[rax]
-       mov       rcx,2064C000BD0
+       mov       rcx,26B7A400BF8
        mov       rcx,[rcx]
        xor       edx,edx
        nop       dword ptr [rax]
@@ -143,6 +139,32 @@ M00_L00:
        jne       short M00_L00
        ret
 ; Total bytes of code 80
+```
+
+```assembly
+; System.Numerics.Bench.StressSignedVec2`1[[System.Double, System.Private.CoreLib]].Abs()
+       sub       rsp,18
+       mov       rax,2783D000BF0
+       mov       rax,[rax]
+       vmovddup  xmm0,qword ptr [7FFB96B7C868]
+       mov       rcx,2783D000BF8
+       mov       rcx,[rcx]
+       mov       edx,10
+       mov       r8d,186A0
+M00_L00:
+       vandpd    xmm1,xmm0,[rax+rdx]
+       vmovaps   [rsp],xmm1
+       vmovsd    xmm1,qword ptr [rsp]
+       vmovsd    xmm2,qword ptr [rsp+8]
+       lea       r10,[rcx+rdx]
+       vmovsd    qword ptr [r10],xmm1
+       vmovsd    qword ptr [r10+8],xmm2
+       add       rdx,10
+       dec       r8d
+       jne       short M00_L00
+       add       rsp,18
+       ret
+; Total bytes of code 99
 ```
 
 ```assembly
@@ -220,6 +242,31 @@ M00_L00:
        jl        short M00_L00
        ret
 ; Total bytes of code 97
+```
+
+```assembly
+; System.Numerics.Bench.StressVec2`1[[System.Double, System.Private.CoreLib]].Root()
+       sub       rsp,18
+       mov       rax,24E18400BF0
+       mov       rax,[rax]
+       mov       rcx,24E18400BF8
+       mov       rcx,[rcx]
+       mov       edx,10
+       mov       r8d,186A0
+M00_L00:
+       vsqrtpd   xmm0,[rax+rdx]
+       vmovaps   [rsp],xmm0
+       vmovsd    xmm0,qword ptr [rsp]
+       vmovsd    xmm1,qword ptr [rsp+8]
+       lea       r10,[rcx+rdx]
+       vmovsd    qword ptr [r10],xmm0
+       vmovsd    qword ptr [r10+8],xmm1
+       add       rdx,10
+       dec       r8d
+       jne       short M00_L00
+       add       rsp,18
+       ret
+; Total bytes of code 91
 ```
 
 ```assembly
@@ -302,47 +349,157 @@ M00_L00:
        push      rbp
        push      rbx
        sub       rsp,48
-       vzeroupper
-       vmovaps   [rsp+30],xmm6
-       vmovaps   [rsp+20],xmm7
-       mov       rax,1B1C9C00BC8
-       mov       rbx,[rax]
-       mov       rax,1B1C9C00BD0
-       mov       rsi,[rax]
+       mov       rdx,1CFFF400BF0
+       mov       rbx,[rdx]
+       mov       rdx,1CFFF400BF8
+       mov       rsi,[rdx]
        mov       edi,10
        mov       ebp,186A0
 M00_L00:
-       lea       rax,[rbx+rdi]
-       vmovsd    xmm0,qword ptr [rax]
-       vmovsd    xmm6,qword ptr [rax+8]
-       call      qword ptr [7FF8EBBFD728]; System.Double.Sin(Double)
-       vmovaps   xmm7,xmm0
-       vmovaps   xmm0,xmm6
-       call      qword ptr [7FF8EBBFD728]; System.Double.Sin(Double)
+       vmovups   xmm0,[rbx+rdi]
+       vmovaps   [rsp+20],xmm0
+       lea       rdx,[rsp+20]
+       lea       rcx,[rsp+30]
+       call      qword ptr [7FFB96AAEB68]; System.Runtime.Intrinsics.VectorMath.SinDouble[[System.Runtime.Intrinsics.Vector128`1[[System.Double, System.Private.CoreLib]], System.Private.CoreLib],[System.Runtime.Intrinsics.Vector128`1[[System.Int64, System.Private.CoreLib]], System.Private.CoreLib]](System.Runtime.Intrinsics.Vector128`1<Double>)
+       vmovsd    xmm0,qword ptr [rsp+30]
+       vmovsd    xmm1,qword ptr [rsp+38]
        lea       rax,[rsi+rdi]
-       vmovsd    qword ptr [rax],xmm7
-       vmovsd    qword ptr [rax+8],xmm0
+       vmovsd    qword ptr [rax],xmm0
+       vmovsd    qword ptr [rax+8],xmm1
        add       rdi,10
        dec       ebp
        jne       short M00_L00
-       vmovaps   xmm6,[rsp+30]
-       vmovaps   xmm7,[rsp+20]
        add       rsp,48
        pop       rbx
        pop       rbp
        pop       rsi
        pop       rdi
        ret
-; Total bytes of code 134
+; Total bytes of code 113
 
-; System.Double.Sin(Double)
-       sub       rsp,28
-       vzeroupper
-       call      00007FF94B1843E0
-       nop
-       add       rsp,28
+; System.Runtime.Intrinsics.VectorMath.SinDouble[[System.Runtime.Intrinsics.Vector128`1[[System.Double, System.Private.CoreLib]], System.Private.CoreLib],[System.Runtime.Intrinsics.Vector128`1[[System.Int64, System.Private.CoreLib]], System.Private.CoreLib]](System.Runtime.Intrinsics.Vector128`1<Double>)
+       sub       rsp,38
+       vmovaps   [rsp+20],xmm6
+       vmovaps   [rsp+10],xmm7
+       vmovaps   [rsp],xmm8
+       vmovups   xmm6,[rdx]
+       vandpd    xmm7,xmm6,qword bcst [7FFB96B7A548]
+       vmovddup  xmm0,qword ptr [7FFB96B7A550]
+       vpcmpgtq  xmm0,xmm0,xmm7
+       vpcmpeqd  xmm1,xmm1,xmm1
+       vptest    xmm0,xmm1
+       jb        near ptr M01_L01
+       vmovddup  xmm0,qword ptr [7FFB96B7A558]
+       vpcmpgtq  xmm0,xmm0,xmm7
+       vpcmpeqd  xmm1,xmm1,xmm1
+       vptest    xmm0,xmm1
+       jae       near ptr M01_L03
+       vmovddup  xmm0,qword ptr [7FFB96B7A560]
+       vmovaps   xmm1,xmm0
+       vfmadd231pd xmm1,xmm7,qword bcst [7FFB96B7A568]
+       vsubpd    xmm0,xmm1,xmm0
+       vmovaps   xmm2,xmm7
+       vfmadd231pd xmm2,xmm0,qword bcst [7FFB96B7A570]
+       vmulpd    xmm3,xmm0,qword bcst [7FFB96B7A578]
+       vsubpd    xmm4,xmm2,xmm3
+       vsubpd    xmm2,xmm2,xmm4
+       vsubpd    xmm3,xmm2,xmm3
+       vmovddup  xmm2,qword ptr [7FFB96B7A580]
+       vxorpd    xmm3,xmm3,xmm2
+       vfmadd231pd xmm3,xmm0,qword bcst [7FFB96B7A588]
+       vsubpd    xmm0,xmm4,xmm3
+       vsubpd    xmm4,xmm4,xmm0
+       vsubpd    xmm3,xmm4,xmm3
+       vmulpd    xmm4,xmm0,xmm0
+       vmovaps   xmm5,xmm4
+       vmulpd    xmm16,xmm0,xmm5
+       vmulpd    xmm17,xmm5,xmm5
+       vmovaps   xmm18,xmm17
+       vmovddup  xmm19,qword ptr [7FFB96B7A590]
+       vmulpd    xmm20,xmm18,xmm18
+       vmovddup  xmm21,qword ptr [7FFB96B7A598]
+       vfmadd213pd xmm21,xmm5,qword bcst [7FFB96B7A5A0]
+       vmovddup  xmm22,qword ptr [7FFB96B7A5A8]
+       vfmadd213pd xmm22,xmm5,qword bcst [7FFB96B7A5B0]
+       vfmadd213pd xmm18,xmm21,xmm22
+       vfmadd231pd xmm18,xmm20,qword bcst [7FFB96B7A5B8]
+       vmulpd    xmm18,xmm18,xmm16
+       vxorpd    xmm18,xmm18,xmm2
+       vfmadd231pd xmm18,xmm19,xmm3
+       vxorpd    xmm21,xmm2,xmm3
+       vfmadd213pd xmm5,xmm18,xmm21
+       vfmadd231pd xmm5,xmm16,qword bcst [7FFB96B7A5C0]
+       vsubpd    xmm5,xmm0,xmm5
+       vmovaps   xmm16,xmm4
+       vmulpd    xmm16,xmm19,xmm16
+       vmovddup  xmm18,qword ptr [7FFB96B7A5C8]
+       vsubpd    xmm19,xmm16,xmm18
+       vmovddup  xmm21,qword ptr [7FFB96B7A5D0]
+       vfmadd213pd xmm21,xmm4,qword bcst [7FFB96B7A5D8]
+       vmovddup  xmm22,qword ptr [7FFB96B7A5E0]
+       vfmadd213pd xmm22,xmm4,qword bcst [7FFB96B7A5E8]
+       vmovddup  xmm23,qword ptr [7FFB96B7A5F0]
+       vfmadd213pd xmm4,xmm23,qword bcst [7FFB96B7A5F8]
+       vfmadd231pd xmm4,xmm17,xmm22
+       vfmadd213pd xmm20,xmm21,xmm4
+       vmovddup  xmm4,qword ptr [7FFB96B7A600]
+       vpandd    xmm21,xmm4,xmm1
+       vxorps    xmm22,xmm22,xmm22
+       vpcmpeqq  k1,xmm22,xmm21
+       vaddpd    xmm18,xmm18,xmm19
+       vsubpd    xmm16,xmm18,xmm16
+       vfmadd213pd xmm3,xmm0,xmm16
+       vfmadd213pd xmm17,xmm20,xmm3
+       vsubpd    xmm0,xmm17,xmm19
+       vpblendmq xmm8{k1},xmm0,xmm5
+       vpsrlq    xmm0,xmm6,3F
+       vpsrlq    xmm1,xmm1,1
+       vpternlogq xmm3,xmm1,xmm0,11
+       vpternlogq xmm3,xmm1,xmm0,0F8
+       vpand     xmm0,xmm3,xmm4
+       vpcmpeqq  k1,xmm22,xmm0
+       vxorpd    xmm8{k1},xmm2,xmm8
+M01_L00:
+       vpcmpgtq  k1,xmm7,[7FFB96B7A610]
+       vpblendmq xmm0{k1},xmm6,xmm8
+       vmovups   [rcx],xmm0
+       mov       rax,rcx
+       vmovaps   xmm6,[rsp+20]
+       vmovaps   xmm7,[rsp+10]
+       vmovaps   xmm8,[rsp]
+       add       rsp,38
        ret
-; Total bytes of code 18
+M01_L01:
+       vmulpd    xmm8,xmm6,xmm6
+       vmovaps   xmm0,xmm8
+       vpcmpgtq  xmm1,xmm7,[7FFB96B7A620]
+       vptest    xmm1,xmm1
+       je        short M01_L02
+       vmulpd    xmm0,xmm8,xmm6
+       vmulpd    xmm1,xmm8,xmm8
+       vmovddup  xmm2,qword ptr [7FFB96B7A5B8]
+       vfmadd213pd xmm2,xmm8,qword bcst [7FFB96B7A598]
+       vmulpd    xmm3,xmm1,xmm1
+       vmovddup  xmm4,qword ptr [7FFB96B7A5A0]
+       vfmadd213pd xmm4,xmm8,qword bcst [7FFB96B7A5A8]
+       vmovddup  xmm5,qword ptr [7FFB96B7A5B0]
+       vfmadd213pd xmm8,xmm5,qword bcst [7FFB96B7A630]
+       vfmadd213pd xmm1,xmm4,xmm8
+       vfmadd213pd xmm2,xmm3,xmm1
+       vmovaps   xmm8,xmm2
+       vfmadd213pd xmm8,xmm0,xmm6
+       jmp       near ptr M01_L00
+M01_L02:
+       vmulpd    xmm8,xmm6,xmm0
+       vfmadd132pd xmm8,xmm6,qword bcst [7FFB96B7A630]
+       jmp       near ptr M01_L00
+M01_L03:
+       vmovaps   xmm6,[rsp+20]
+       vmovaps   xmm7,[rsp+10]
+       vmovaps   xmm8,[rsp]
+       add       rsp,38
+       jmp       qword ptr [7FFB96B57F00]; Precode of System.Runtime.Intrinsics.VectorMath.<SinDouble>g__ScalarFallback|34_0[[System.Runtime.Intrinsics.Vector128`1[[System.Double, System.Private.CoreLib]], System.Private.CoreLib],[System.Runtime.Intrinsics.Vector128`1[[System.Int64, System.Private.CoreLib]], System.Private.CoreLib]](System.Runtime.Intrinsics.Vector128`1<Double>)
+; Total bytes of code 738
 ```
 
 ```assembly
@@ -352,45 +509,156 @@ M00_L00:
        push      rbp
        push      rbx
        sub       rsp,48
-       vzeroupper
-       vmovaps   [rsp+30],xmm6
-       vmovaps   [rsp+20],xmm7
-       mov       rax,27F52C00BC8
-       mov       rbx,[rax]
-       mov       rax,27F52C00BD0
-       mov       rsi,[rax]
+       mov       rdx,17BEC800BF0
+       mov       rbx,[rdx]
+       mov       rdx,17BEC800BF8
+       mov       rsi,[rdx]
        mov       edi,10
        mov       ebp,186A0
 M00_L00:
-       lea       rax,[rbx+rdi]
-       vmovsd    xmm0,qword ptr [rax]
-       vmovsd    xmm6,qword ptr [rax+8]
-       call      qword ptr [7FF8EBC1D938]; System.Double.Cos(Double)
-       vmovaps   xmm7,xmm0
-       vmovaps   xmm0,xmm6
-       call      qword ptr [7FF8EBC1D938]; System.Double.Cos(Double)
+       vmovups   xmm0,[rbx+rdi]
+       vmovaps   [rsp+20],xmm0
+       lea       rdx,[rsp+20]
+       lea       rcx,[rsp+30]
+       call      qword ptr [7FFB96ACEA00]; System.Runtime.Intrinsics.VectorMath.CosDouble[[System.Runtime.Intrinsics.Vector128`1[[System.Double, System.Private.CoreLib]], System.Private.CoreLib],[System.Runtime.Intrinsics.Vector128`1[[System.Int64, System.Private.CoreLib]], System.Private.CoreLib]](System.Runtime.Intrinsics.Vector128`1<Double>)
+       vmovsd    xmm0,qword ptr [rsp+30]
+       vmovsd    xmm1,qword ptr [rsp+38]
        lea       rax,[rsi+rdi]
-       vmovsd    qword ptr [rax],xmm7
-       vmovsd    qword ptr [rax+8],xmm0
+       vmovsd    qword ptr [rax],xmm0
+       vmovsd    qword ptr [rax+8],xmm1
        add       rdi,10
        dec       ebp
        jne       short M00_L00
-       vmovaps   xmm6,[rsp+30]
-       vmovaps   xmm7,[rsp+20]
        add       rsp,48
        pop       rbx
        pop       rbp
        pop       rsi
        pop       rdi
        ret
-; Total bytes of code 134
+; Total bytes of code 113
 
-; System.Double.Cos(Double)
-       sub       rsp,28
-       vzeroupper
-       call      00007FF94B184320
-       nop
-       add       rsp,28
+; System.Runtime.Intrinsics.VectorMath.CosDouble[[System.Runtime.Intrinsics.Vector128`1[[System.Double, System.Private.CoreLib]], System.Private.CoreLib],[System.Runtime.Intrinsics.Vector128`1[[System.Int64, System.Private.CoreLib]], System.Private.CoreLib]](System.Runtime.Intrinsics.Vector128`1<Double>)
+       sub       rsp,38
+       vmovaps   [rsp+20],xmm6
+       vmovaps   [rsp+10],xmm7
+       vmovaps   [rsp],xmm8
+       vmovups   xmm0,[rdx]
+       vandpd    xmm6,xmm0,qword bcst [7FFB96B8A570]
+       vmovddup  xmm0,qword ptr [7FFB96B8A578]
+       vpcmpgtq  xmm0,xmm0,xmm6
+       vpcmpeqd  xmm1,xmm1,xmm1
+       vptest    xmm0,xmm1
+       jb        near ptr M01_L01
+       vmovddup  xmm0,qword ptr [7FFB96B8A580]
+       vpcmpgtq  xmm0,xmm0,xmm6
+       vpcmpeqd  xmm1,xmm1,xmm1
+       vptest    xmm0,xmm1
+       jae       near ptr M01_L03
+       vmovddup  xmm0,qword ptr [7FFB96B8A588]
+       vmovaps   xmm1,xmm0
+       vfmadd231pd xmm1,xmm6,qword bcst [7FFB96B8A590]
+       vsubpd    xmm0,xmm1,xmm0
+       vmovaps   xmm2,xmm6
+       vfmadd231pd xmm2,xmm0,qword bcst [7FFB96B8A598]
+       vmulpd    xmm3,xmm0,qword bcst [7FFB96B8A5A0]
+       vsubpd    xmm4,xmm2,xmm3
+       vsubpd    xmm2,xmm2,xmm4
+       vsubpd    xmm3,xmm2,xmm3
+       vmovddup  xmm2,qword ptr [7FFB96B8A5A8]
+       vxorpd    xmm3,xmm3,xmm2
+       vfmadd231pd xmm3,xmm0,qword bcst [7FFB96B8A5B0]
+       vsubpd    xmm0,xmm4,xmm3
+       vsubpd    xmm4,xmm4,xmm0
+       vsubpd    xmm3,xmm4,xmm3
+       vmulpd    xmm4,xmm0,xmm0
+       vmovaps   xmm5,xmm4
+       vmulpd    xmm16,xmm0,xmm5
+       vmulpd    xmm17,xmm5,xmm5
+       vmovaps   xmm18,xmm17
+       vmovddup  xmm19,qword ptr [7FFB96B8A5B8]
+       vmulpd    xmm20,xmm18,xmm18
+       vmovddup  xmm21,qword ptr [7FFB96B8A5C0]
+       vfmadd213pd xmm21,xmm5,qword bcst [7FFB96B8A5C8]
+       vmovddup  xmm22,qword ptr [7FFB96B8A5D0]
+       vfmadd213pd xmm22,xmm5,qword bcst [7FFB96B8A5D8]
+       vfmadd213pd xmm18,xmm21,xmm22
+       vfmadd231pd xmm18,xmm20,qword bcst [7FFB96B8A5E0]
+       vmulpd    xmm18,xmm18,xmm16
+       vxorpd    xmm18,xmm18,xmm2
+       vfmadd231pd xmm18,xmm19,xmm3
+       vxorpd    xmm21,xmm2,xmm3
+       vfmadd213pd xmm5,xmm18,xmm21
+       vfmadd231pd xmm5,xmm16,qword bcst [7FFB96B8A5E8]
+       vsubpd    xmm5,xmm0,xmm5
+       vmovaps   xmm16,xmm4
+       vmulpd    xmm16,xmm19,xmm16
+       vmovddup  xmm7,qword ptr [7FFB96B8A5F0]
+       vsubpd    xmm18,xmm16,xmm7
+       vmovddup  xmm19,qword ptr [7FFB96B8A5F8]
+       vfmadd213pd xmm19,xmm4,qword bcst [7FFB96B8A600]
+       vmovddup  xmm21,qword ptr [7FFB96B8A608]
+       vfmadd213pd xmm21,xmm4,qword bcst [7FFB96B8A610]
+       vmovddup  xmm22,qword ptr [7FFB96B8A618]
+       vfmadd213pd xmm4,xmm22,qword bcst [7FFB96B8A620]
+       vfmadd231pd xmm4,xmm17,xmm21
+       vfmadd213pd xmm19,xmm20,xmm4
+       vaddpd    xmm4,xmm18,xmm7
+       vsubpd    xmm4,xmm4,xmm16
+       vfmadd213pd xmm3,xmm0,xmm4
+       vfmadd213pd xmm17,xmm19,xmm3
+       vsubpd    xmm0,xmm17,xmm18
+       vmovddup  xmm3,qword ptr [7FFB96B8A628]
+       vpand     xmm4,xmm3,xmm1
+       vxorps    xmm16,xmm16,xmm16
+       vpcmpeqq  k1,xmm16,xmm4
+       vpblendmq xmm8{k1},xmm5,xmm0
+       vpaddq    xmm0,xmm3,xmm1
+       vpandq    xmm0,xmm0,qword bcst [7FFB96B8A630]
+       vpcmpeqq  k1,xmm16,xmm0
+       vxorpd    xmm0,xmm8,xmm2
+       vpblendmq xmm8{k1},xmm0,xmm8
+M01_L00:
+       vpcmpgtq  k1,xmm6,[7FFB96B8A640]
+       vpblendmq xmm0{k1},xmm7,xmm8
+       vmovups   [rcx],xmm0
+       mov       rax,rcx
+       vmovaps   xmm6,[rsp+20]
+       vmovaps   xmm7,[rsp+10]
+       vmovaps   xmm8,[rsp]
+       add       rsp,38
        ret
-; Total bytes of code 18
+M01_L01:
+       vmovups   xmm0,[rdx]
+       vmulpd    xmm8,xmm0,[rdx]
+       vmovaps   xmm0,xmm8
+       vpcmpgtq  xmm1,xmm6,[7FFB96B8A650]
+       vptest    xmm1,xmm1
+       je        short M01_L02
+       vmulpd    xmm1,xmm8,xmm8
+       vmovddup  xmm2,qword ptr [7FFB96B8A5F8]
+       vfmadd213pd xmm2,xmm8,qword bcst [7FFB96B8A600]
+       vmulpd    xmm3,xmm1,xmm1
+       vmovddup  xmm4,qword ptr [7FFB96B8A608]
+       vfmadd213pd xmm4,xmm8,qword bcst [7FFB96B8A610]
+       vmovddup  xmm5,qword ptr [7FFB96B8A618]
+       vfmadd213pd xmm8,xmm5,qword bcst [7FFB96B8A620]
+       vfmadd213pd xmm1,xmm4,xmm8
+       vfmadd213pd xmm2,xmm3,xmm1
+       vfmadd213pd xmm2,xmm0,qword bcst [7FFB96B8A660]
+       vmovddup  xmm7,qword ptr [7FFB96B8A5F0]
+       vmovaps   xmm8,xmm2
+       vfmadd213pd xmm8,xmm0,xmm7
+       jmp       near ptr M01_L00
+M01_L02:
+       vmovddup  xmm7,qword ptr [7FFB96B8A5F0]
+       vmovaps   xmm8,xmm7
+       vfmadd231pd xmm8,xmm0,qword bcst [7FFB96B8A660]
+       jmp       near ptr M01_L00
+M01_L03:
+       vmovaps   xmm6,[rsp+20]
+       vmovaps   xmm7,[rsp+10]
+       vmovaps   xmm8,[rsp]
+       add       rsp,38
+       jmp       qword ptr [7FFB96B67F00]; Precode of System.Runtime.Intrinsics.VectorMath.<CosDouble>g__ScalarFallback|0_0[[System.Runtime.Intrinsics.Vector128`1[[System.Double, System.Private.CoreLib]], System.Private.CoreLib],[System.Runtime.Intrinsics.Vector128`1[[System.Int64, System.Private.CoreLib]], System.Private.CoreLib]](System.Runtime.Intrinsics.Vector128`1<Double>)
+; Total bytes of code 749
 ```

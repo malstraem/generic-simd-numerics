@@ -1,16 +1,17 @@
 ## .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4 (Job: Job-IHFIKV(Runtime=.NET 11.0))
 
 ```
-BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.9974)
+BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.10075)
 AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 ```
 
-| Method    | Mean        | Error    | StdDev   | Code Size |
-|---------- |------------:|---------:|---------:|----------:|
-| Add       |    73.86 μs | 0.192 μs | 0.180 μs |     106 B |
-| Subtract  |    73.95 μs | 0.204 μs | 0.191 μs |     106 B |
-| Multiply  | 4,817.41 μs | 7.983 μs | 7.077 μs |   2,944 B |
-| Transpose |    61.06 μs | 0.280 μs | 0.234 μs |      86 B |
+| Method      | Mean        | Error     | StdDev    | Code Size |
+|------------ |------------:|----------:|----------:|----------:|
+| Add         |    72.89 μs |  0.103 μs |  0.092 μs |     106 B |
+| Subtract    |    72.95 μs |  0.100 μs |  0.088 μs |     106 B |
+| Multiply    | 4,840.09 μs | 32.532 μs | 30.430 μs |   2,944 B |
+| Transpose   |    60.84 μs |  0.378 μs |  0.354 μs |      86 B |
+| Determinant |   794.65 μs |  6.974 μs |  6.523 μs |     464 B |
 
 ```assembly
 ; System.Numerics.Bench.BaseStressMat44`1[[System.Int16, System.Private.CoreLib]].Add()

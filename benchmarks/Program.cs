@@ -5,7 +5,7 @@ using BenchmarkDotNet.Running;
 // todo: post process results to prettified reports
 
 var bench = BenchmarkSwitcher.FromTypes([
-    typeof(StressVector2),
+    //typeof(StressVector2),
     typeof(StressVec2<>),
     //typeof(StressVector2D<>),
 
@@ -27,7 +27,7 @@ var bench = BenchmarkSwitcher.FromTypes([
     //typeof(StressVector4DI<>),
 
     //typeof(StressMat44<>),
-    //typeof(StressMatrix4X4<>),
+    ////typeof(StressMatrix4X4<>),
 
     //typeof(StressMatrix4x4),
     //typeof(StressMat44WithQuat<>),
