@@ -73,23 +73,23 @@ public class StressMat44WithQuat<T> : BaseStressMat44<T>
         }
     }
 
-    [Benchmark]
-    public bool EqualEpsilon()
-    {
-        bool equal = false;
+    //[Benchmark]
+    //public bool EqualEpsilon()
+    //{
+    //    bool equal = false;
 
-        for (int i = 0; i < Count - 1; i++)
-            equal = Mat44.Equal(mats[i], mats[i + 1], T.CreateTruncating(0.1));
+    //    for (int i = 0; i < Count - 1; i++)
+    //        equal = Mat44.Equal(mats[i], mats[i + 1], T.CreateTruncating(0.1));
 
-        return equal;
-    }
+    //    return equal;
+    //}
 
     [Benchmark]
     public void Invert()
     {
         for (int i = 0; i < Count; i++)
-            //_ = inverts[i].TryInvert(out @out[i]);
-            _ = Mat44.TryInvert(inverts[i], out @out[i]);
+            _ = inverts[i].TryInvert(out @out[i]);
+            //_ = Mat44.TryInvert(inverts[i], out @out[i]);
     }
 
     [Benchmark]
@@ -99,12 +99,12 @@ public class StressMat44WithQuat<T> : BaseStressMat44<T>
             @out[i] = Mat44.Rotation(quats[i]);
     }
 
-    [Benchmark]
-    public void Transform()
-    {
-        for (int i = 0; i < Count; i++)
-            @out[i] = Mat44.Rotate(mats[i], quats[i]);
-    }
+    //[Benchmark]
+    //public void Transform()
+    //{
+    //    for (int i = 0; i < Count; i++)
+    //        @out[i] = Mat44.Rotate(mats[i], quats[i]);
+    //}
 
     [Benchmark]
     public void Affine()
@@ -135,38 +135,38 @@ public abstract class BaseStressMat44<T> : BaseBench<T>
             mats[i] = m;
     }
 
-    [Benchmark]
-    public void Add()
-    {
-        for (int i = 0; i < Count - 1; i++)
-            @out[i] = mats[i] + mats[i + 1];
-    }
+    //[Benchmark]
+    //public void Add()
+    //{
+    //    for (int i = 0; i < Count - 1; i++)
+    //        @out[i] = mats[i] + mats[i + 1];
+    //}
 
-    [Benchmark]
-    public void Subtract()
-    {
-        for (int i = 0; i < Count - 1; i++)
-            @out[i] = mats[i] - mats[i + 1];
-    }
+    //[Benchmark]
+    //public void Subtract()
+    //{
+    //    for (int i = 0; i < Count - 1; i++)
+    //        @out[i] = mats[i] - mats[i + 1];
+    //}
 
-    [Benchmark]
-    public void Multiply()
-    {
-        for (int i = 0; i < Count - 1; i++)
-            @out[i] = mats[i] * mats[i + 1];
-    }
+    //[Benchmark]
+    //public void Multiply()
+    //{
+    //    for (int i = 0; i < Count - 1; i++)
+    //        @out[i] = mats[i] * mats[i + 1];
+    //}
 
-    [Benchmark]
-    public void Transpose()
-    {
-        for (int i = 0; i < Count; i++)
-            @out[i] = mats[i].Transpose();
-    }
+    //[Benchmark]
+    //public void Transpose()
+    //{
+    //    for (int i = 0; i < Count; i++)
+    //        @out[i] = mats[i].Transpose();
+    //}
 
-    [Benchmark]
-    public void Determinant()
-    {
-        for (int i = 0; i < Count; i++)
-            nums[i] = mats[i].Determinant();
-    }
+    //[Benchmark]
+    //public void Determinant()
+    //{
+    //    for (int i = 0; i < Count; i++)
+    //        nums[i] = mats[i].Determinant();
+    //}
 }

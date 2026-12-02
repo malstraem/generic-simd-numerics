@@ -1,7 +1,6 @@
 namespace System.Numerics;
 
 // calls in right cases
-// check Vec2{T}.DISGUSTING_CARGO_CULT.cs for more
 internal static class ReinterpretateVec2
 {
     extension<T>(Vec2<T> v)
@@ -15,6 +14,19 @@ internal static class ReinterpretateVec2
 
             return BitCast<Vec2<T>, Vector128<T>>(v);
         }
+
+        [MethodImpl(AggressiveInlining)]
+        internal Vector128<T> As128Div()
+        {
+            if (SizeOf<T>() == 4)
+            {
+                if (typeof(T) == typeof(float))
+                    return BitCast<Vec2<T>, Vector2>(v).AsVector128Unsafe().As<float, T>();
+
+                return BitCast<Vec2<T>, Vector2>(v).AsVector128Unsafe().As<float, T>().WithElement(2, T.One).WithElement(3, T.One);
+            }
+            return BitCast<Vec2<T>, Vector128<T>>(v);
+        }
     }
 
     extension<T>(Vector128<T> xmm)
@@ -24,7 +36,7 @@ internal static class ReinterpretateVec2
         internal Vec2<T> Vec2()
         {
             if (SizeOf<T>() == 4)
-                return BitCast<double, Vec2<T>>(xmm.AsDouble().ToScalar());
+                return BitCast<Vector2, Vec2<T>>(xmm.AsSingle().AsVector2());
 
             return BitCast<Vector128<T>, Vec2<T>>(xmm);
         }

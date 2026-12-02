@@ -199,20 +199,6 @@ public static partial class Mat44
 
     /// <inheritdoc cref="Rotation{T}(Quat{T})"/>
     [MethodImpl(AggressiveInlining)]
-    private static Mat44<T> Rotation<T>(Vec4<T> w)
-        where T : unmanaged, INumber<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
-    {
-        SkipInit(out Mat44<T> m);
-
-        m = Rotation(m, w);
-
-        m.W = Vec4<T>.UnitW;
-           // Vec4<T>.UnitW currently provokes unnecessary asm
-        return m;
-    }
-
-     /// <inheritdoc cref="Rotation{T}(Quat{T})"/>
-    [MethodImpl(AggressiveInlining)]
     private static Mat44<T> Rotation<T>(Mat44<T> m, Vec4<T> w)
         where T : unmanaged, INumber<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
     {
@@ -234,6 +220,20 @@ public static partial class Mat44
         m.Y = z.Insert(1, 2, w).Insert(2, 1, x); /// 2(xy - zw)     | 1 - 2(zz + xx) | 2(yz + xw)     | 0
         m.Z = z.Insert(0, 2, x).Insert(2, 0, w); /// 2(xz + yw)     | 2(yz - xw)     | 1 - 2(xx + yy) | 0
 
+        return m;
+    }
+
+    /// <inheritdoc cref="Rotation{T}(Quat{T})"/>
+    [MethodImpl(AggressiveInlining)]
+    private static Mat44<T> Rotation<T>(Vec4<T> w)
+        where T : unmanaged, INumber<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
+    {
+        SkipInit(out Mat44<T> m);
+
+        m = Rotation(m, w);
+
+        m.W = SizeOf<T>() == 4 ? Vec4<T>.UnitW.As128().Vec4() : Vec4<T>.UnitW.As256().Vec4();
+        // Vec4<T>.UnitW currently provokes unnecessary asm
         return m;
     }
 
@@ -281,7 +281,28 @@ public static partial class Mat44
 
     /// <inheritdoc cref="Affine{T}(Quat{T}, Vec3{T}, Vec3{T})"/>
     [MethodImpl(AggressiveInlining)]
-    private static unsafe Mat44<T> Affine<T>(Vec4<T> r, Vec3<T> s, Vec3<T> t)
+    private static Mat44<T> Affine32<T>(Vec4<T> r, Vec4<T> s, Vec4<T> t)
+        where T : unmanaged, INumber<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
+    {
+        SkipInit(out Mat44<T> m);
+
+        m = Rotation(m, r);
+
+        m.X *= s.XXXX();
+        m.Y *= s.YYYY();
+        m.Z *= s.ZZZZ();
+
+        m.W = t;
+
+        return m;
+    }
+
+    // as soon as we can optimally load `Vec3<double>` into `Vector256`
+    // this path will become unified with 32
+
+    /// <inheritdoc cref="Affine{T}(Quat{T}, Vec3{T}, Vec3{T})"/>
+    [MethodImpl(AggressiveInlining)]
+    private static unsafe Mat44<T> Affine64<T>(Vec4<T> r, Vec3<T> s, Vec3<T> t)
         where T : unmanaged, INumber<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
     {
         SkipInit(out Mat44<T> m);

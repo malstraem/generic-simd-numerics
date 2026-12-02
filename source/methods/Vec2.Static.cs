@@ -148,9 +148,8 @@ public static class Vec2
     public static Vec2<T> Divide<T>(Vec2<T> a, Vec2<T> b)
         where T : unmanaged, INumber<T>
     {
-        // int div will be illegal with current reinterpretate
-        if ((typeof(T) == typeof(float) || typeof(T) == typeof(double)) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
-            return (a.As128() / b.As128()).Vec2();
+        if ((SizeOf<T>() == 4 || SizeOf<T>() == 8) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+            return (a.As128() / b.As128Div()).Vec2();
 
         return new(a.X / b.X, a.Y / b.Y);
     }

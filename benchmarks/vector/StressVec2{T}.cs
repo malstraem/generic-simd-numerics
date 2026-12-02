@@ -6,7 +6,7 @@ namespace System.Numerics.Bench;
 
 [GenericTypeArguments(typeof(float))]
 //[GenericTypeArguments(typeof(double))]
-public class StressVec2<T> : StressSignedVec2<T>
+public class StressVec2<T> : StressVec2I<T>
     where T : unmanaged, INumber<T>, ISignedNumber<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
 {
     //[Benchmark]
@@ -52,14 +52,10 @@ public class StressVec2<T> : StressSignedVec2<T>
     //}
 }
 
-[GenericTypeArguments(typeof(byte))]
-[GenericTypeArguments(typeof(short))]
+//[GenericTypeArguments(typeof(short))]
 [GenericTypeArguments(typeof(int))]
-[GenericTypeArguments(typeof(long))]
-public class StressVec2I<T> : BaseStressVec2<T>
-    where T : unmanaged, INumber<T>;
-
-public abstract class StressSignedVec2<T> : BaseStressVec2<T>
+//[GenericTypeArguments(typeof(long))]
+public class StressVec2I<T> : StressVec2UI<T>
     where T : unmanaged, INumber<T>, ISignedNumber<T>
 {
     //[Benchmark]
@@ -70,16 +66,17 @@ public abstract class StressSignedVec2<T> : BaseStressVec2<T>
     //}
 }
 
-public abstract class BaseStressVec2<T> : BaseBench<T>
+[GenericTypeArguments(typeof(byte))]
+[GenericTypeArguments(typeof(ushort))]
+[GenericTypeArguments(typeof(uint))]
+[GenericTypeArguments(typeof(ulong))]
+public class StressVec2UI<T> : BaseBench<T>
     where T : unmanaged, INumber<T>
 {
     protected static readonly Vec2<T>[] vecs = new Vec2<T>[Count],
                                         @out = new Vec2<T>[Count];
 
-    protected static readonly Vector128<T>[] vecs128 = new Vector128<T>[Count],
-                                             @out128 = new Vector128<T>[Count];
-
-    public BaseStressVec2()
+    public StressVec2UI()
     {
         var v = Vec2<T>.Gen(T.One);
 
@@ -87,12 +84,12 @@ public abstract class BaseStressVec2<T> : BaseBench<T>
             vecs[i] = v;
     }
 
-    [Benchmark]
-    public void Add()
-    {
-        for (int i = 0; i < Count - 1; i++)
-            @out[i] = vecs[i] + vecs[i + 1];
-    }
+    //[Benchmark]
+    //public void Add()
+    //{
+    //    for (int i = 0; i < Count - 1; i++)
+    //        @out[i] = vecs[i] + vecs[i + 1];
+    //}
 
     //[Benchmark]
     //public void Subtract()
@@ -108,12 +105,12 @@ public abstract class BaseStressVec2<T> : BaseBench<T>
     //        @out[i] = vecs[i] * vecs[i + 1];
     //}
 
-    //[Benchmark]
-    //public void Divide()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        @out[i] = vecs[i] / vecs[i + 1];
-    //}
+    [Benchmark]
+    public void Divide()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            @out[i] = vecs[i] / vecs[i + 1];
+    }
 
     //[Benchmark]
     //public void Sum()

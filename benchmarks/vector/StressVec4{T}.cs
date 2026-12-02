@@ -42,7 +42,7 @@ public class StressConversionVec4<T1, T2> : BaseBench<T1>
 
 [GenericTypeArguments(typeof(float))]
 [GenericTypeArguments(typeof(double))]
-public class StressVec4<T> : StressSignedVec4<T>
+public class StressVec4<T> : StressVec4I<T>
     where T : unmanaged, INumber<T>, ISignedNumber<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
 {
     [Benchmark]
@@ -88,25 +88,25 @@ public class StressVec4<T> : StressSignedVec4<T>
     //}
 }
 
-[GenericTypeArguments(typeof(byte))]
 [GenericTypeArguments(typeof(short))]
 [GenericTypeArguments(typeof(int))]
 [GenericTypeArguments(typeof(long))]
-public class StressVec4I<T> : BaseStressVec4<T>
-    where T : unmanaged, INumber<T>;
-
-public abstract class StressSignedVec4<T> : BaseStressVec4<T>
+public class StressVec4I<T> : StressVec4UI<T>
     where T : unmanaged, INumber<T>, ISignedNumber<T>
 {
-    //[Benchmark]
-    //public void Abs()
-    //{
-    //    for (int i = 0; i < Count; i++)
-    //        @out[i] = vecs[i].Abs();
-    //}
+    [Benchmark]
+    public void Abs()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = vecs[i].Abs();
+    }
 }
 
-public abstract class BaseStressVec4<T> : BaseBench<T>
+[GenericTypeArguments(typeof(byte))]
+[GenericTypeArguments(typeof(ushort))]
+[GenericTypeArguments(typeof(uint))]
+[GenericTypeArguments(typeof(ulong))]
+public class StressVec4UI<T> : BaseBench<T>
     where T : unmanaged, INumber<T>
 {
     protected static readonly Vec4<T>[] vecs = new Vec4<T>[Count],
@@ -114,7 +114,7 @@ public abstract class BaseStressVec4<T> : BaseBench<T>
 
     private static readonly Mat44<T> m = Mat44<T>.Gen(T.One);
 
-    public BaseStressVec4()
+    public StressVec4UI()
     {
         var v = Vec4<T>.Gen(T.One);
 

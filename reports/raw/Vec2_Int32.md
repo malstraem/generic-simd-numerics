@@ -10,7 +10,7 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 | Add             |  26.23 μs | 0.154 μs | 0.129 μs |      73 B |
 | Subtract        |  26.19 μs | 0.154 μs | 0.129 μs |      73 B |
 | Multiply        |  26.18 μs | 0.061 μs | 0.051 μs |      74 B |
-| Divide          | 223.50 μs | 0.283 μs | 0.251 μs |      94 B |
+| Divide          |  113.6 μs | 2.240 μs | 2.400 μs |     161 B |
 | Sum             |  35.19 μs | 0.066 μs | 0.059 μs |      78 B |
 | Dot             |  77.19 μs | 0.091 μs | 0.076 μs |      87 B |
 | LengthSquared   |  75.38 μs | 0.239 μs | 0.212 μs |      75 B |
@@ -83,41 +83,47 @@ M00_L00:
 ```
 
 ```assembly
-; System.Numerics.Bench.BaseStressVec2`1[[System.Int32, System.Private.CoreLib]].Divide()
-       push      rsi
-       push      rbx
-       xor       ecx,ecx
-       mov       rax,1A502401560
-       mov       r8,[rax]
-       mov       rax,1A502401568
-       mov       r10,[rax]
-       xchg      ax,ax
+; System.Numerics.Bench.StressVec2UI`1[[System.Int32, System.Private.CoreLib]].Divide()
+       sub       rsp,28
+       xor       eax,eax
+       mov       rcx,12F7EC00BF0
+       mov       rcx,[rcx]
+       mov       rdx,12F7EC00BF8
+       mov       rdx,[rdx]
 M00_L00:
-       mov       r9d,ecx
-       lea       rax,[r8+r9*8+10]
-       mov       edx,[rax]
-       mov       r11d,[rax+4]
-       inc       ecx
-       mov       eax,ecx
-       lea       rax,[r8+rax*8+10]
-       mov       ebx,[rax]
-       mov       esi,[rax+4]
-       mov       eax,edx
-       cdq
-       idiv      ebx
-       mov       ebx,eax
-       mov       eax,r11d
-       cdq
-       idiv      esi
-       lea       rdx,[r10+r9*8+10]
-       mov       [rdx],ebx
-       mov       [rdx+4],eax
-       cmp       ecx,1869F
+       mov       r8d,eax
+       vmovsd    xmm0,qword ptr [rcx+r8*8+10]
+       inc       eax
+       mov       r10d,eax
+       vmovsd    xmm1,qword ptr [rcx+r10*8+10]
+       mov       r10d,1
+       vpinsrd   xmm1,xmm1,r10d,2
+       vpinsrd   xmm1,xmm1,r10d,3
+       vxorpd    xmm2,xmm2,xmm2
+       vpcmpeqd  xmm2,xmm2,xmm1
+       vptest    xmm2,xmm2
+       jne       short M00_L01
+       vpcmpeqd  xmm2,xmm0,[7FFD89A4CBC0]
+       vpcmpeqd  xmm3,xmm1,[7FFD89A4CBB0]
+       vpand     xmm2,xmm2,xmm3
+       vptest    xmm2,xmm2
+       jne       short M00_L02
+       vcvtdq2pd ymm2,xmm0
+       vcvtdq2pd ymm3,xmm1
+       vdivpd    ymm0,ymm2,ymm3
+       vcvttpd2dq xmm0,ymm0
+       vmovsd    qword ptr [rdx+r8*8+10],xmm0
+       cmp       eax,1869F
        jl        short M00_L00
-       pop       rbx
-       pop       rsi
+       add       rsp,28
        ret
-; Total bytes of code 94
+M00_L01:
+       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowDivideByZeroException()
+       int       3
+M00_L02:
+       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowOverflowException()
+       int       3
+; Total bytes of code 161
 ```
 
 ```assembly

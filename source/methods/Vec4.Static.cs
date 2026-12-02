@@ -406,10 +406,10 @@ public static partial class Vec4
             if (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
                 return Vector256.Sin(v.As256()).Vec4(); it should be like this */
 
-            if (Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated && typeof(T) == typeof(float))
+            if (typeof(T) == typeof(float) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
                 return Vector128.Sin(v.As128().AsSingle()).As<float, T>().Vec4();
 
-            if (Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated && typeof(T) == typeof(double))
+            if (typeof(T) == typeof(double) && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
                 return Vector256.Sin(v.As256().AsDouble()).As<double, T>().Vec4();
 
             return new(T.Sin(v.X), T.Sin(v.Y), T.Sin(v.Z), T.Sin(v.W));
@@ -424,10 +424,10 @@ public static partial class Vec4
             if (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
                 return Vector256.Cos(v.As256()).Vec4(); it should be like this */
 
-            if (Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated && typeof(T) == typeof(float))
+            if (typeof(T) == typeof(float) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
                 return Vector128.Cos(v.As128().AsSingle()).As<float, T>().Vec4();
 
-            if (Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated && typeof(T) == typeof(double))
+            if (typeof(T) == typeof(double) && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
                 return Vector256.Cos(v.As256().AsDouble()).As<double, T>().Vec4();
 
             return new(T.Cos(v.X), T.Cos(v.Y), T.Cos(v.Z), T.Cos(v.W));

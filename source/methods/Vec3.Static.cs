@@ -5,6 +5,46 @@ namespace System.Numerics;
 public static class Vec3
 {
     [MethodImpl(AggressiveInlining)]
+    internal static Vec3<T> Add<T>(Vec3<T> a, Vec3<T> b)
+        where T : unmanaged, INumber<T>
+    {
+        if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+            return (a.As128() + b.As128()).Vec3();
+
+        if (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
+            return Add64(in a, in b);
+
+        return new(a.X + b.X, a.Y + b.Y, a.Z + b.Z);
+    }
+
+    [StructLayout(LayoutKind.Sequential, Pack = 8)]
+    private struct Parts<T> where T : unmanaged
+    {
+        public Vector128<T> XY;
+
+        public T Z;
+    }
+
+    [MethodImpl(AggressiveInlining)]
+    private static Vec3<T> Add64<T>(in Vec3<T> a, in Vec3<T> b)
+        where T : unmanaged, INumber<T>
+    {
+        var result = As256ForAdd(in a) + As256ForAdd(in b);
+        return BitCast<Parts<T>, Vec3<T>>(new Parts<T> { XY = result.GetLower(), Z = result.GetUpper().ToScalar() });
+    }
+
+    [MethodImpl(AggressiveInlining)]
+    private static Vector256<T> As256ForAdd<T>(in Vec3<T> v)
+        where T : unmanaged, INumber<T>
+    {
+        var xy = Unsafe.As<Vec2<T>, Vector128<T>>(ref Unsafe.As<Vec3<T>, Vec2<T>>(ref AsRef(in v)));
+
+        return xy.ToVector256Unsafe().WithUpper(Vector128.CreateScalar(v.Z));
+
+        //return Vector256.Create(xy, Vector128.CreateScalarUnsafe(v.Z));
+    }
+
+    [MethodImpl(AggressiveInlining)]
     public static bool LessOrEqual<T>(Vec3<T> a, Vec3<T> b)
         where T : unmanaged, INumber<T>
     {
@@ -115,18 +155,18 @@ public static class Vec3
         return new(v.X - n, v.Y - n, v.Z - n);
     }
 
-    [MethodImpl(AggressiveInlining)]
-    public static Vec3<T> Add<T>(Vec3<T> a, Vec3<T> b)
-        where T : unmanaged, INumber<T>
-    {
-        if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
-            return (a.As128() + b.As128()).Vec3();
+    //[MethodImpl(AggressiveInlining)]
+    //public static Vec3<T> Add<T>(Vec3<T> a, Vec3<T> b)
+    //    where T : unmanaged, INumber<T>
+    //{
+    //    if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+    //        return (a.As128() + b.As128()).Vec3();
 
-        if (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
-            return (a.As256() + b.As256()).Vec3();
+    //    //if (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
+    //    //    return (a.As256() + b.As256()).Vec3();
 
-        return new(a.X + b.X, a.Y + b.Y, a.Z + b.Z);
-    }
+    //    return new(a.X + b.X, a.Y + b.Y, a.Z + b.Z);
+    //}
 
     [MethodImpl(AggressiveInlining)]
     public static Vec3<T> Subtract<T>(Vec3<T> a, Vec3<T> b)
@@ -184,9 +224,8 @@ public static class Vec3
     public static Vec3<T> Divide<T>(Vec3<T> a, Vec3<T> b)
         where T : unmanaged, INumber<T>
     {
-        // int div will be illegal with current reinterpretate
-        if (typeof(T) == typeof(float) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
-            return (a.As128() / b.As128()).Vec3();
+        if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+            return (a.As128() / b.As128Div()).Vec3();
 
         //if (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
         //    return (a.As256() / b.As256One()).Vec3();
@@ -359,11 +398,11 @@ public static class Vec3
         [MethodImpl(AggressiveInlining)]
         public Vec3<T> Sin()
         {
-            if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+            if (typeof(T) == typeof(float) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
                 return Vector128.Sin(v.As128().AsSingle()).As<float, T>().Vec3();
 
-            //if (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
-            //    return Vector256.Sin(v.As256()).Vec3();
+            //if (typeof(T) == typeof(double) && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
+            //    return Vector256.Sin(v.As256().AsDouble()).As<double, T>().Vec3();
 
             return new(T.Sin(v.X), T.Sin(v.Y), T.Sin(v.Z));
         }
@@ -371,11 +410,11 @@ public static class Vec3
         [MethodImpl(AggressiveInlining)]
         public Vec3<T> Cos()
         {
-            if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+            if (typeof(T) == typeof(float) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
                 return Vector128.Cos(v.As128().AsSingle()).As<float, T>().Vec3();
 
-            //if (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
-            //    return Vector256.Cos(v.As256()).Vec3();
+            //if (typeof(T) == typeof(double) && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
+            //    return Vector256.Cos(v.As256().AsDouble()).As<double, T>().Vec3();
 
             return new(T.Cos(v.X), T.Cos(v.Y), T.Cos(v.Z));
         }
@@ -421,8 +460,8 @@ public static class Vec3
             [MethodImpl(AggressiveInlining)]
             get
             {
-                //if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
-                //    return Vector128<T>.Tau.Vec3();
+                if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+                    return Vector128<T>.Tau.Vec3();
 
                 //if (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
                 //    return Vector256<T>.Tau.Vec3();
@@ -455,11 +494,11 @@ public static class Vec3
             [MethodImpl(AggressiveInlining)]
             get
             {
-                //if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
-                //    return Vector128<T>.PositiveInfinity.Vec3();
+                if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+                    return Vector128<T>.PositiveInfinity.Vec3();
 
-                if (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
-                    return Vector256<T>.PositiveInfinity.Vec3();
+                //if (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
+                //    return Vector256<T>.PositiveInfinity.Vec3();
 
                 return new(T.PositiveInfinity);
             }
@@ -470,11 +509,11 @@ public static class Vec3
             [MethodImpl(AggressiveInlining)]
             get
             {
-                //if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
-                //    return Vector128<T>.NegativeInfinity.Vec3();
+                if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+                    return Vector128<T>.NegativeInfinity.Vec3();
 
-                if (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
-                    return Vector256<T>.NegativeInfinity.Vec3();
+                //if (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
+                //    return Vector256<T>.NegativeInfinity.Vec3();
 
                 return new(T.NegativeInfinity);
             }

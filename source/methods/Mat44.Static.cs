@@ -408,11 +408,12 @@ public static partial class Mat44
     public static Mat44<T> Affine<T>(Quat<T> rotation, Vec3<T> scale, Vec3<T> translation)
         where T : unmanaged, IFloatingPoint<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
     {
-        if ((SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
-         || (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated))
-        {
-            return Affine(rotation.Vec4(), scale, translation);
-        }
+        if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+            return Affine32(rotation.Vec4(), scale.Vec4(), translation.Vec4(T.One));
+
+        if (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
+            return Affine64(rotation.Vec4(), scale, translation); // we need to optimal way to load Vec3<double> to 256 + insert to cast to Vec4
+
         var q = rotation; var s = scale; var t = translation;
 
         T d = T.One + T.One, xx = q.X * q.X, yy = q.Y * q.Y, zz = q.Z * q.Z,

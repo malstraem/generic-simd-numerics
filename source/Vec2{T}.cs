@@ -54,8 +54,8 @@ public partial struct Vec2<T>(T x, T y) :
     [MethodImpl(AggressiveInlining)]
     public static Vec2<T> operator /(Vec2<T> v, T n) => Vec2.Divide(v, n);
 
-    //[MethodImpl(AggressiveInlining)]
-    //public static Vec2<T> operator +(Vec2<T> a, Vec2<T> b) => Vec2.Add(a, b);
+    [MethodImpl(AggressiveInlining)]
+    public static Vec2<T> operator +(Vec2<T> a, Vec2<T> b) => Vec2.Add(a, b);
 
     [MethodImpl(AggressiveInlining)]
     public static Vec2<T> operator -(Vec2<T> a, Vec2<T> b) => Vec2.Subtract(a, b);
