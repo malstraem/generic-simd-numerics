@@ -1,30 +1,32 @@
 ## .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4 (Job: Job-IHFIKV(Runtime=.NET 11.0))
 
 ```
-BenchmarkDotNet v0.16.0-nightly.20261117.686, Windows 11 (10.0.26300.9974)
+BenchmarkDotNet v0.16.0-nightly.20261117.686, Windows 11 (10.0.26300.10075)
 AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 ```
 
 | Method     | Mean      | Error    | StdDev   | Code Size |
 |----------- |----------:|---------:|---------:|----------:|
-| Intersects | 130.70 μs | 0.767 μs | 0.680 μs |     237 B |
+| Overlaps   | 137.66 μs | 0.311 μs | 0.291 μs |     193 B |
 | Contains   | 134.25 μs | 0.222 μs | 0.197 μs |     192 B |
 | Area       |  26.10 μs | 0.220 μs | 0.195 μs |      71 B |
 
 ```assembly
-; System.Numerics.Bench.StressRectangle`1[[System.Single, System.Private.CoreLib]].Intersects()
+; System.Numerics.Bench.StressRectangle`1[[System.Single, System.Private.CoreLib]].Overlaps()
        xor       eax,eax
-       mov       rcx,240BC400BB8
+       mov       rcx,192F4800BE0
        mov       rcx,[rcx]
-       mov       rdx,240BC400BC0
+       mov       rdx,192F4800BE8
        mov       rdx,[rdx]
        jmp       short M00_L02
 M00_L00:
-       mov       r10d,1
+       vucomiss  xmm3,xmm5
+       setae     r9b
+       movzx     r9d,r9b
 M00_L01:
-       mov       [r9+r8+10],r10b
+       mov       [r10+r8+10],r9b
        cmp       eax,1869F
-       jge       near ptr M00_L05
+       jge       near ptr M00_L04
 M00_L02:
        mov       r8d,eax
        mov       r10,r8
@@ -44,41 +46,21 @@ M00_L02:
        vmovss    xmm17,dword ptr [r10+0C]
        vaddss    xmm2,xmm0,xmm2
        vaddss    xmm3,xmm1,xmm3
-       vucomiss  xmm4,xmm0
-       jb        short M00_L06
-       vucomiss  xmm5,xmm1
-       jb        short M00_L06
+       vaddss    xmm16,xmm16,xmm4
+       vaddss    xmm17,xmm17,xmm5
+       mov       r10,rdx
+       vucomiss  xmm16,xmm0
+       jb        short M00_L03
+       vucomiss  xmm17,xmm1
+       jb        short M00_L03
        vucomiss  xmm2,xmm4
-       jb        short M00_L06
-       vucomiss  xmm3,xmm5
-       setae     r10b
-       movzx     r10d,r10b
+       jae       near ptr M00_L00
 M00_L03:
-       mov       r9,rdx
-       test      r10d,r10d
-       jne       near ptr M00_L00
-       vaddss    xmm2,xmm16,xmm4
-       vaddss    xmm3,xmm17,xmm5
-       vucomiss  xmm0,xmm4
-       jb        short M00_L07
-       vucomiss  xmm1,xmm5
-       jb        short M00_L07
-       vucomiss  xmm2,xmm0
-       jb        short M00_L07
-       vucomiss  xmm3,xmm1
-       setae     r10b
-       movzx     r10d,r10b
-M00_L04:
+       xor       r9d,r9d
        jmp       near ptr M00_L01
-M00_L05:
+M00_L04:
        ret
-M00_L06:
-       xor       r10d,r10d
-       jmp       short M00_L03
-M00_L07:
-       xor       r10d,r10d
-       jmp       short M00_L04
-; Total bytes of code 237
+; Total bytes of code 193
 ```
 
 ```assembly

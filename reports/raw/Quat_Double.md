@@ -11,7 +11,7 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 | Divide    |   214.03 μs | 1.166 μs | 1.034 μs |     257 B |
 | Conjugate |    62.70 μs | 0.404 μs | 0.359 μs |      88 B |
 | Inverse   |    91.99 μs | 0.609 μs | 0.569 μs |     128 B |
-| Lerp      |   253.03 μs | 1.768 μs | 1.654 μs |     226 B |
+| Lerp      |   252.65 μs | 0.586 μs | 0.458 μs |     223 B |
 | Slerp     | 1,315.73 μs | 8.761 μs | 7.316 μs |     511 B |
 
 ```assembly
@@ -198,11 +198,10 @@ M00_L01:
 
 ```assembly
 ; System.Numerics.Bench.StressQuat`1[[System.Double, System.Private.CoreLib]].Lerp()
-       push      rsi
        push      rbx
-       sub       rsp,28
+       sub       rsp,20
        mov       rax,[rcx+10]
-       vbroadcastsd ymm0,qword ptr [7FFB9B73ECC8]
+       vbroadcastsd ymm0,qword ptr [7FF8AF74EB60]
        xor       edx,edx
 M00_L00:
        mov       r8,rax
@@ -213,14 +212,13 @@ M00_L00:
        jae       near ptr M00_L01
        mov       rbx,rdx
        shl       rbx,5
-       lea       r9,[r9+rbx+10]
-       lea       esi,[rdx+1]
-       cmp       esi,r11d
+       vmovups   ymm1,[r9+rbx+10]
+       lea       r9d,[rdx+1]
+       cmp       r9d,r11d
        jae       near ptr M00_L01
-       mov       r11d,esi
+       mov       r11d,r9d
        shl       r11,5
-       vmovups   ymm1,[r10+r11+10]
-       vmovups   ymm2,[r9]
+       vmovups   ymm2,[r10+r11+10]
        vmulpd    ymm3,ymm1,ymm2
        vpermilpd ymm4,ymm3,55
        vaddpd    ymm3,ymm4,ymm3
@@ -230,32 +228,31 @@ M00_L00:
        vbroadcastsd ymm3,xmm3
        vxorps    ymm5,ymm5,ymm5
        vpcmpnltq k1,ymm3,ymm5
-       vxorpd    ymm3,ymm0,ymm1
-       vpblendmq ymm1{k1},ymm3,ymm1
-       vfmadd213pd ymm2,ymm4,ymm1
-       vmulpd    ymm1,ymm2,ymm2
-       vpermilpd ymm3,ymm1,55
-       vaddpd    ymm1,ymm3,ymm1
-       vextractf128 xmm3,ymm1,1
-       vaddpd    xmm1,xmm3,xmm1
+       vxorpd    ymm3,ymm0,ymm2
+       vpblendmq ymm2{k1},ymm3,ymm2
+       vfmadd213pd ymm1,ymm4,ymm2
+       vmulpd    ymm2,ymm1,ymm1
+       vpermilpd ymm3,ymm2,55
+       vaddpd    ymm2,ymm3,ymm2
+       vextractf128 xmm3,ymm2,1
+       vaddpd    xmm2,xmm3,xmm2
+       vsqrtsd   xmm2,xmm2,xmm2
+       vbroadcastsd ymm2,xmm2
+       vdivpd    ymm1,ymm1,ymm2
        cmp       edx,[r8+8]
        jae       short M00_L01
-       vsqrtsd   xmm1,xmm1,xmm1
-       vbroadcastsd ymm1,xmm1
-       vdivpd    ymm1,ymm2,ymm1
        vmovups   [r8+rbx+10],ymm1
-       mov       edx,esi
+       mov       edx,r9d
        cmp       edx,1869F
        jl        near ptr M00_L00
        vzeroupper
-       add       rsp,28
+       add       rsp,20
        pop       rbx
-       pop       rsi
        ret
 M00_L01:
        call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
        int       3
-; Total bytes of code 226
+; Total bytes of code 223
 ```
 
 ```assembly

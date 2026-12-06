@@ -6,7 +6,7 @@ namespace System.Numerics.Bench;
 
 [GenericTypeArguments(typeof(float))]
 [GenericTypeArguments(typeof(double))]
-public class StressVector3D<T> : BaseStressVector3D<T>
+public class StressVector3D<T> : StressVector3DUI<T>
     where T : unmanaged, INumber<T>
 {
     [Benchmark]
@@ -38,20 +38,31 @@ public class StressVector3D<T> : BaseStressVector3D<T>
     }
 }
 
-[GenericTypeArguments(typeof(byte))]
 [GenericTypeArguments(typeof(short))]
 [GenericTypeArguments(typeof(int))]
 [GenericTypeArguments(typeof(long))]
-public class StressVector3DI<T> : BaseStressVector3D<T>
-    where T : unmanaged, INumber<T>;
+public class StressVector3DI<T> : StressVector3DUI<T>
+    where T : unmanaged, INumber<T>
+{
+    [Benchmark]
+    public void Abs()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = Vector3D.Abs(vecs[i]);
+    }
+}
 
-public abstract class BaseStressVector3D<T> : BaseBench<T>
+[GenericTypeArguments(typeof(byte))]
+[GenericTypeArguments(typeof(ushort))]
+[GenericTypeArguments(typeof(uint))]
+[GenericTypeArguments(typeof(ulong))]
+public class StressVector3DUI<T> : BaseBench<T>
     where T : unmanaged, INumber<T>
 {
     protected static readonly Vector3D<T>[] vecs = new Vector3D<T>[Count],
                                             @out = new Vector3D<T>[Count];
 
-    public BaseStressVector3D()
+    public StressVector3DUI()
     {
         var v = Vec3<T>.Gen(T.One).Silk();
 
@@ -85,13 +96,6 @@ public abstract class BaseStressVector3D<T> : BaseBench<T>
     {
         for (int i = 0; i < Count - 1; i++)
             @out[i] = vecs[i] / vecs[i + 1];
-    }
-
-    [Benchmark]
-    public void Abs()
-    {
-        for (int i = 0; i < Count; i++)
-            @out[i] = Vector3D.Abs(vecs[i]);
     }
 
     [Benchmark]

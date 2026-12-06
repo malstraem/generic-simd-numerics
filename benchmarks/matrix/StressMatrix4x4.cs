@@ -4,15 +4,14 @@ namespace System.Numerics.Bench;
 
 public class StressMatrix4x4 : BaseBench<float>
 {
-    private readonly Matrix4x4[] mats = new Matrix4x4[Count],
-                                 @out = new Matrix4x4[Count],
-                                 inverts = new Matrix4x4[Count];
-
     private readonly Quaternion[] quats = new Quaternion[Count];
 
     private readonly Vector3[] scales = new Vector3[Count],
                                positions = new Vector3[Count];
 
+    private readonly Matrix4x4[] mats = new Matrix4x4[Count],
+                                 @out = new Matrix4x4[Count],
+                                 inverts = new Matrix4x4[Count];
     public StressMatrix4x4()
     {
         var m = Mat44<float>.Gen(1f).System();

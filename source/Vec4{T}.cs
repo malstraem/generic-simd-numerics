@@ -67,7 +67,6 @@ public partial struct Vec4<T> :
 
     static Vec4<T> IMultiplicativeIdentity<Vec4<T>, Vec4<T>>.MultiplicativeIdentity => One;
 
-    #region Operators
     [MethodImpl(AggressiveInlining)]
     public static bool operator ==(Vec4<T> a, Vec4<T> b) => Vec4.Equal(a, b);
 
@@ -109,41 +108,11 @@ public partial struct Vec4<T> :
 
     [MethodImpl(AggressiveInlining)]
     public static Vec4<T> operator /(Vec4<T> a, Vec4<T> b) => Vec4.Divide(a, b);
-    #endregion
 
     [MethodImpl(AggressiveInlining)]
-    public readonly T Sum() => Vec4.Sum(this);
-
-    [MethodImpl(AggressiveInlining)]
-    public readonly T Dot(Vec4<T> v) => Vec4.Dot(this, v);
-
-    [MethodImpl(AggressiveInlining)]
-    public readonly Vec4<T> Min(Vec4<T> v) => Vec4.Min(this, v);
-
-    [MethodImpl(AggressiveInlining)]
-    public readonly Vec4<T> Max(Vec4<T> v) => Vec4.Max(this, v);
-
-    [MethodImpl(AggressiveInlining)]
-    public readonly Vec4<T> Clamp(Vec4<T> min, Vec4<T> max) => Vec4.Clamp(this, min, max);
-
-    [MethodImpl(AggressiveInlining)]
-    public readonly Vec4<T> Cross(Vec4<T> v) => Vec4.Cross(this, v);
-
-    [MethodImpl(AggressiveInlining)]
-    public readonly Vec4<T> Lerp(Vec4<T> v, T am) => Vec4.Lerp(this, v, am);
-
-    [MethodImpl(AggressiveInlining)]
-    public readonly Vec4<T> Transform(Mat44<T> m) => Vec4.Transform(this, m);
-
-    [MethodImpl(AggressiveInlining)]
-    public readonly T LengthSquared() => Vec4.LengthSquared(this);
-
-    [MethodImpl(AggressiveInlining)]
-    public readonly T DistanceSquared(Vec4<T> v) => Vec4.DistanceSquared(this, v);
-
-    public readonly Vec4<TOther> As<TOther>()
-        where TOther : unmanaged, INumber<TOther>
-            => Vec4.As<T, TOther>(this);
+    public readonly Vec4<T2> As<T2>()
+        where T2 : unmanaged, INumber<T2>
+            => Vec4.As<T, T2>(this);
 
     public readonly bool Equals(Vec4<T> other) => this == other;
 

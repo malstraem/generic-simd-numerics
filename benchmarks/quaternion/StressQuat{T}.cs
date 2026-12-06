@@ -9,7 +9,6 @@ public class StressQuat<T> : BaseBench<T>
 {
     private readonly Quat<T>[] quats = new Quat<T>[Count],
                                @out = new Quat<T>[Count];
-
     public StressQuat()
     {
         // force spherical slerp way

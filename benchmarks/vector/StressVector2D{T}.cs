@@ -6,7 +6,7 @@ namespace System.Numerics.Bench;
 
 [GenericTypeArguments(typeof(float))]
 [GenericTypeArguments(typeof(double))]
-public class StressVector2D<T> : BaseStressVector2D<T>
+public class StressVector2D<T> : StressVector2DUI<T>
     where T : unmanaged, INumber<T>
 {
     [Benchmark]
@@ -16,42 +16,53 @@ public class StressVector2D<T> : BaseStressVector2D<T>
             @out[i] = Vector2D.SquareRoot(vecs[i]);
     }
 
-    //[Benchmark]
-    //public void Length()
-    //{
-    //    for (int i = 0; i < Count; i++)
-    //        nums[i] = vecs[i].Length;
-    //}
+    [Benchmark]
+    public void Length()
+    {
+        for (int i = 0; i < Count; i++)
+            nums[i] = vecs[i].Length;
+    }
 
-    //[Benchmark]
-    //public void Distance()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        nums[i] = Vector2D.Distance(vecs[i], vecs[i + 1]);
-    //}
+    [Benchmark]
+    public void Distance()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            nums[i] = Vector2D.Distance(vecs[i], vecs[i + 1]);
+    }
 
-    //[Benchmark]
-    //public void Normalize()
-    //{
-    //    for (int i = 0; i < Count; i++)
-    //        @out[i] = Vector2D.Normalize(vecs[i]);
-    //}
+    [Benchmark]
+    public void Normalize()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = Vector2D.Normalize(vecs[i]);
+    }
 }
 
-[GenericTypeArguments(typeof(byte))]
 [GenericTypeArguments(typeof(short))]
 [GenericTypeArguments(typeof(int))]
 [GenericTypeArguments(typeof(long))]
-public class StressVector2DI<T> : BaseStressVector2D<T>
-    where T : unmanaged, INumber<T>;
+public class StressVector2DI<T> : StressVector2DUI<T>
+    where T : unmanaged, INumber<T>, ISignedNumber<T>
+{
+    [Benchmark]
+    public void Abs()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = Vector2D.Abs(vecs[i]);
+    }
+}
 
-public abstract class BaseStressVector2D<T> : BaseBench<T>
+[GenericTypeArguments(typeof(byte))]
+[GenericTypeArguments(typeof(ushort))]
+[GenericTypeArguments(typeof(uint))]
+[GenericTypeArguments(typeof(ulong))]
+public class StressVector2DUI<T> : BaseBench<T>
     where T : unmanaged, INumber<T>
 {
     protected static readonly Vector2D<T>[] vecs = new Vector2D<T>[Count],
                                             @out = new Vector2D<T>[Count];
 
-    public BaseStressVector2D()
+    public StressVector2DUI()
     {
         var v = Vec2<T>.Gen(T.One).Silk();
 
@@ -59,59 +70,52 @@ public abstract class BaseStressVector2D<T> : BaseBench<T>
             vecs[i] = v;
     }
 
-    //[Benchmark]
-    //public void Add()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        @out[i] = vecs[i] + vecs[i + 1];
-    //}
+    [Benchmark]
+    public void Add()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            @out[i] = vecs[i] + vecs[i + 1];
+    }
 
-    //[Benchmark]
-    //public void Subtract()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        @out[i] = vecs[i] - vecs[i + 1];
-    //}
+    [Benchmark]
+    public void Subtract()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            @out[i] = vecs[i] - vecs[i + 1];
+    }
 
-    //[Benchmark]
-    //public void Multiply()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        @out[i] = vecs[i] * vecs[i + 1];
-    //}
+    [Benchmark]
+    public void Multiply()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            @out[i] = vecs[i] * vecs[i + 1];
+    }
 
-    //[Benchmark]
-    //public void Divide()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        @out[i] = vecs[i] / vecs[i + 1];
-    //}
+    [Benchmark]
+    public void Divide()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            @out[i] = vecs[i] / vecs[i + 1];
+    }
 
-    //[Benchmark]
-    //public void Abs()
-    //{
-    //    for (int i = 0; i < Count; i++)
-    //        @out[i] = Vector2D.Abs(vecs[i]);
-    //}
+    [Benchmark]
+    public void Dot()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            nums[i] = Vector2D.Dot(vecs[i], vecs[i + 1]);
+    }
 
-    //[Benchmark]
-    //public void Dot()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        nums[i] = Vector2D.Dot(vecs[i], vecs[i + 1]);
-    //}
+    [Benchmark]
+    public void LengthSquared()
+    {
+        for (int i = 0; i < Count; i++)
+            nums[i] = vecs[i].LengthSquared;
+    }
 
-    //[Benchmark]
-    //public void LengthSquared()
-    //{
-    //    for (int i = 0; i < Count; i++)
-    //        nums[i] = vecs[i].LengthSquared;
-    //}
-
-    //[Benchmark]
-    //public void DistanceSquared()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        nums[i] = Vector2D.DistanceSquared(vecs[i], vecs[i + 1]);
-    //}
+    [Benchmark]
+    public void DistanceSquared()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            nums[i] = Vector2D.DistanceSquared(vecs[i], vecs[i + 1]);
+    }
 }

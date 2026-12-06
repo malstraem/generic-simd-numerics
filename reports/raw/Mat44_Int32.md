@@ -1,7 +1,7 @@
 ## .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4 (Job: Job-IHFIKV(Runtime=.NET 11.0))
 
 ```
-BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.10075)
+BenchmarkDotNet v0.16.0-nightly.20261127.698, Windows 11 (10.0.26300.10075)
 AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 ```
 
@@ -14,7 +14,7 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 | Determinant | 171.2 μs | 1.04 μs | 0.97 μs |     244 B |
 
 ```assembly
-; System.Numerics.Bench.BaseStressMat44`1[[System.Int32, System.Private.CoreLib]].Add()
+; System.Numerics.Bench.StressMat44I`1[[System.Int32, System.Private.CoreLib]].Add()
        push      rbx
        sub       rsp,20
        mov       rax,[rcx+10]
@@ -25,34 +25,34 @@ M00_L00:
        mov       r9,r10
        mov       r11d,[r9+8]
        cmp       edx,r11d
-       jae       short 0000000000003070
+       jae       short M00_L01
        mov       rbx,rdx
        shl       rbx,6
        vmovups   zmm0,[r9+rbx+10]
        lea       r9d,[rdx+1]
        cmp       r9d,r11d
-       jae       short 0000000000003070
+       jae       short M00_L01
        mov       r11d,r9d
        shl       r11,6
        vpaddd    zmm0,zmm0,[r10+r11+10]
        cmp       edx,[r8+8]
-       jae       short 0000000000003070
+       jae       short M00_L01
        vmovups   [r8+rbx+10],zmm0
        mov       edx,r9d
        cmp       edx,1869F
-       jl        short 000000000000300B
+       jl        short M00_L00
        vzeroupper
        add       rsp,20
        pop       rbx
        ret
 M00_L01:
-       call      0000000000001620
+       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
        int       3
 ; Total bytes of code 118
 ```
 
 ```assembly
-; System.Numerics.Bench.BaseStressMat44`1[[System.Int32, System.Private.CoreLib]].Subtract()
+; System.Numerics.Bench.StressMat44I`1[[System.Int32, System.Private.CoreLib]].Subtract()
        push      rbx
        sub       rsp,20
        mov       rax,[rcx+10]
@@ -63,34 +63,34 @@ M00_L00:
        mov       r9,r10
        mov       r11d,[r9+8]
        cmp       edx,r11d
-       jae       short 0000000000003330
+       jae       short M00_L01
        mov       rbx,rdx
        shl       rbx,6
        vmovups   zmm0,[r9+rbx+10]
        lea       r9d,[rdx+1]
        cmp       r9d,r11d
-       jae       short 0000000000003330
+       jae       short M00_L01
        mov       r11d,r9d
        shl       r11,6
        vpsubd    zmm0,zmm0,[r10+r11+10]
        cmp       edx,[r8+8]
-       jae       short 0000000000003330
+       jae       short M00_L01
        vmovups   [r8+rbx+10],zmm0
        mov       edx,r9d
        cmp       edx,1869F
-       jl        short 00000000000032CB
+       jl        short M00_L00
        vzeroupper
        add       rsp,20
        pop       rbx
        ret
 M00_L01:
-       call      0000000000001620
+       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
        int       3
 ; Total bytes of code 118
 ```
 
 ```assembly
-; System.Numerics.Bench.BaseStressMat44`1[[System.Int32, System.Private.CoreLib]].Multiply()
+; System.Numerics.Bench.StressMat44I`1[[System.Int32, System.Private.CoreLib]].Multiply()
        sub       rsp,28
        xor       eax,eax
 M00_L00:
@@ -180,10 +180,10 @@ M00_L01:
 ```
 
 ```assembly
-; System.Numerics.Bench.BaseStressMat44`1[[System.Int32, System.Private.CoreLib]].Transpose()
+; System.Numerics.Bench.StressMat44I`1[[System.Int32, System.Private.CoreLib]].Transpose()
        sub       rsp,28
        mov       rax,[rcx+10]
-       vmovups   zmm0,[7FFEC1486840]
+       vmovups   zmm0,[7FF7D576E080]
        xor       edx,edx
 M00_L00:
        mov       r8,rax
@@ -192,7 +192,7 @@ M00_L00:
        jae       short M00_L01
        mov       r9,rdx
        shl       r9,6
-       vpermps   zmm1,zmm0,[r10+r9+10]
+       vpermd    zmm1,zmm0,[r10+r9+10]
        cmp       edx,[r8+8]
        jae       short M00_L01
        vmovups   [r8+r9+10],zmm1
@@ -209,11 +209,11 @@ M00_L01:
 ```
 
 ```assembly
-; System.Numerics.Bench.BaseStressMat44`1[[System.Int32, System.Private.CoreLib]].Determinant()
+; System.Numerics.Bench.StressMat44I`1[[System.Int32, System.Private.CoreLib]].Determinant()
        sub       rsp,28
        xor       eax,eax
        mov       rcx,[rcx+8]
-       mov       rdx,2C799800BF0
+       mov       rdx,1D005400BF0
        mov       rdx,[rdx]
 M00_L00:
        mov       r8,rcx

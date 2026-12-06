@@ -1,7 +1,5 @@
 using BenchmarkDotNet.Attributes;
 
-using Silk.NET.Maths;
-
 namespace System.Numerics.Bench;
 
 public class StressVector3 : BaseBench<float>

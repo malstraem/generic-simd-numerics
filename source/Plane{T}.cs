@@ -16,9 +16,6 @@ public partial struct Plane<T>(Vec3<T> normal, T distance) : IEquatable<Plane<T>
     [MethodImpl(AggressiveInlining)]
     public static bool operator !=(Plane<T> a, Plane<T> b) => Planes.NotEqual(a, b);
 
-    [MethodImpl(AggressiveInlining)]
-    public readonly T Dot(Vec4<T> v) => Planes.Dot(this, v);
-
     public readonly bool Equals(Plane<T> other) => this == other;
 
     public override readonly bool Equals(object? obj) => (obj is Plane<T> other) && this == other;

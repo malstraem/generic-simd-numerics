@@ -48,15 +48,9 @@ public partial struct Mat44<T>(Vec4<T> x, Vec4<T> y, Vec4<T> z, Vec4<T> w) :
     public static Mat44<T> operator *(Mat44<T> a, Mat44<T> b) => Mat44.Multiply(a, b);
     #endregion
 
-    [MethodImpl(AggressiveInlining)]
-    public readonly Mat44<T> Transpose() => Mat44.Transpose(this);
-
-    [MethodImpl(AggressiveInlining)]
-    public readonly T Determinant() => Mat44.Determinant(this);
-
-    public readonly Mat44<TOther> As<TOther>()
-        where TOther : unmanaged, INumber<TOther>
-            => Mat44.As<T, TOther>(this);
+    public readonly Mat44<T2> As<T2>()
+        where T2 : unmanaged, INumber<T2>
+            => Mat44.As<T, T2>(this);
 
     public readonly bool Equals(Mat44<T> other) => this == other;
 

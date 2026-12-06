@@ -1,7 +1,7 @@
 ## .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4 (Job: Job-IHFIKV(Runtime=.NET 11.0))
 
 ```
-BenchmarkDotNet v0.16.0-nightly.20261117.686, Windows 11 (10.0.26300.9974)
+BenchmarkDotNet v0.16.0-nightly.20261127.698, Windows 11 (10.0.26300.10075)
 AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 ```
 
@@ -14,7 +14,7 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 | Determinant |   554.00 μs |  7.549 μs |  6.692 μs |     471 B |
 
 ```assembly
-; System.Numerics.Bench.BaseStressMat44`1[[System.Byte, System.Private.CoreLib]].Add()
+; System.Numerics.Bench.StressMat44I`1[[System.Byte, System.Private.CoreLib]].Add()
        push      rbx
        sub       rsp,20
        mov       rax,[rcx+10]
@@ -51,7 +51,7 @@ M00_L01:
 ```
 
 ```assembly
-; System.Numerics.Bench.BaseStressMat44`1[[System.Byte, System.Private.CoreLib]].Subtract()
+; System.Numerics.Bench.StressMat44I`1[[System.Byte, System.Private.CoreLib]].Subtract()
        push      rbx
        sub       rsp,20
        mov       rax,[rcx+10]
@@ -88,7 +88,7 @@ M00_L01:
 ```
 
 ```assembly
-; System.Numerics.Bench.BaseStressMat44`1[[System.Byte, System.Private.CoreLib]].Multiply()
+; System.Numerics.Bench.StressMat44I`1[[System.Byte, System.Private.CoreLib]].Multiply()
        push      r15
        push      r14
        push      r13
@@ -149,7 +149,7 @@ M00_L00:
        shl       r8,4
        lea       r8,[r10+r8+10]
        movzx     r10d,byte ptr [r8]
-       mov       [rsp+7C],r10d
+       mov       [rsp+50],r10d
        movzx     r9d,byte ptr [r8+1]
        movzx     ecx,byte ptr [r8+2]
        movzx     r12d,byte ptr [r8+3]
@@ -159,15 +159,15 @@ M00_L00:
        movzx     ebp,byte ptr [r8+7]
        movzx     edi,byte ptr [r8+8]
        movzx     esi,byte ptr [r8+9]
-       mov       [rsp+78],esi
+       mov       [rsp+4C],esi
        movzx     esi,byte ptr [r8+0A]
-       mov       [rsp+74],esi
+       mov       [rsp+48],esi
        movzx     esi,byte ptr [r8+0B]
-       mov       [rsp+70],esi
+       mov       [rsp+44],esi
        movzx     esi,byte ptr [r8+0C]
-       mov       [rsp+6C],esi
+       mov       [rsp+40],esi
        movzx     esi,byte ptr [r8+0D]
-       mov       [rsp+68],esi
+       mov       [rsp+3C],esi
        movzx     esi,byte ptr [r8+0E]
        movzx     r8d,byte ptr [r8+0F]
        imul      r10d,r11d
@@ -227,15 +227,15 @@ M00_L00:
        mov       r10d,edi
        imul      r10d,r11d
        movzx     r10d,r10b
-       mov       ebx,[rsp+78]
+       mov       ebx,[rsp+4C]
        imul      ebx,r11d
        movzx     ebx,bl
-       mov       r11d,[rsp+74]
+       mov       r11d,[rsp+48]
        imul      r11d,[rsp+0B4]
        movzx     r11d,r11b
        mov       [rsp+188],bl
        mov       [rsp+184],r11b
-       mov       r11d,[rsp+70]
+       mov       r11d,[rsp+44]
        mov       ebx,r11d
        imul      ebx,[rsp+0B4]
        movzx     ebx,bl
@@ -257,12 +257,12 @@ M00_L00:
        add       r11d,ebx
        movzx     r11d,r11b
        mov       [rsp+170],r11b
-       mov       ebx,[rsp+6C]
+       mov       ebx,[rsp+40]
        mov       r11d,[rsp+0B0]
        mov       r10d,ebx
        imul      r10d,r11d
        movzx     r10d,r10b
-       mov       ebx,[rsp+68]
+       mov       ebx,[rsp+3C]
        imul      ebx,r11d
        movzx     ebx,bl
        imul      r11d,esi
@@ -287,13 +287,13 @@ M00_L00:
        movzx     r11d,byte ptr [rsp+168]
        add       r11d,ebx
        movzx     r11d,r11b
-       mov       [rsp+64],r10d
+       mov       [rsp+7C],r10d
        movzx     ebx,byte ptr [rsp+164]
-       mov       [rsp+60],ebx
+       mov       [rsp+78],ebx
        movzx     ebx,byte ptr [rsp+160]
-       mov       [rsp+5C],ebx
-       mov       [rsp+58],r11d
-       mov       r11d,[rsp+7C]
+       mov       [rsp+74],ebx
+       mov       [rsp+70],r11d
+       mov       r11d,[rsp+50]
        mov       ebx,[rsp+0AC]
        mov       r10d,r11d
        imul      r10d,ebx
@@ -345,15 +345,15 @@ M00_L00:
        mov       r10d,edi
        imul      r10d,ebx
        movzx     r10d,r10b
-       mov       r11d,[rsp+78]
+       mov       r11d,[rsp+4C]
        imul      r11d,ebx
        movzx     r11d,r11b
-       mov       ebx,[rsp+74]
+       mov       ebx,[rsp+48]
        imul      ebx,[rsp+0A4]
        movzx     ebx,bl
        mov       [rsp+134],r11b
        mov       [rsp+130],bl
-       mov       ebx,[rsp+70]
+       mov       ebx,[rsp+44]
        mov       r11d,ebx
        imul      r11d,[rsp+0A4]
        movzx     r11d,r11b
@@ -375,12 +375,12 @@ M00_L00:
        add       r11d,ebx
        movzx     r11d,r11b
        mov       [rsp+11C],r11b
-       mov       ebx,[rsp+6C]
+       mov       ebx,[rsp+40]
        mov       r11d,[rsp+0A0]
        mov       r10d,ebx
        imul      r10d,r11d
        movzx     r10d,r10b
-       mov       ebx,[rsp+68]
+       mov       ebx,[rsp+3C]
        imul      ebx,r11d
        movzx     ebx,bl
        imul      r11d,esi
@@ -405,13 +405,13 @@ M00_L00:
        movzx     r11d,byte ptr [rsp+114]
        add       r11d,ebx
        movzx     r11d,r11b
-       mov       [rsp+54],r10d
+       mov       [rsp+6C],r10d
        movzx     ebx,byte ptr [rsp+110]
-       mov       [rsp+50],ebx
+       mov       [rsp+68],ebx
        movzx     ebx,byte ptr [rsp+10C]
-       mov       [rsp+4C],ebx
-       mov       [rsp+48],r11d
-       mov       r11d,[rsp+7C]
+       mov       [rsp+64],ebx
+       mov       [rsp+60],r11d
+       mov       r11d,[rsp+50]
        mov       ebx,[rsp+9C]
        mov       r10d,r11d
        imul      r10d,ebx
@@ -463,15 +463,15 @@ M00_L00:
        mov       r10d,edi
        imul      r10d,ebx
        movzx     r10d,r10b
-       mov       r11d,[rsp+78]
+       mov       r11d,[rsp+4C]
        imul      r11d,ebx
        movzx     r11d,r11b
-       mov       ebx,[rsp+74]
+       mov       ebx,[rsp+48]
        imul      ebx,[rsp+94]
        movzx     ebx,bl
        mov       [rsp+0E0],r11b
        mov       [rsp+0DC],bl
-       mov       ebx,[rsp+70]
+       mov       ebx,[rsp+44]
        mov       r11d,ebx
        imul      r11d,[rsp+94]
        movzx     r11d,r11b
@@ -493,12 +493,12 @@ M00_L00:
        add       r11d,ebx
        movzx     r11d,r11b
        mov       [rsp+0C8],r11b
-       mov       ebx,[rsp+6C]
+       mov       ebx,[rsp+40]
        mov       r11d,[rsp+90]
        mov       r10d,ebx
        imul      r10d,r11d
        movzx     r10d,r10b
-       mov       ebx,[rsp+68]
+       mov       ebx,[rsp+3C]
        imul      ebx,r11d
        movzx     ebx,bl
        imul      r11d,esi
@@ -524,11 +524,11 @@ M00_L00:
        add       r11d,ebx
        movzx     r11d,r11b
        movzx     ebx,byte ptr [rsp+0BC]
-       mov       [rsp+44],ebx
+       mov       [rsp+5C],ebx
        movzx     ebx,byte ptr [rsp+0B8]
-       mov       [rsp+40],ebx
-       mov       [rsp+3C],r11d
-       mov       r11d,[rsp+7C]
+       mov       [rsp+58],ebx
+       mov       [rsp+54],r11d
+       mov       r11d,[rsp+50]
        mov       ebx,[rsp+8C]
        imul      r11d,ebx
        movzx     r11d,r11b
@@ -558,13 +558,13 @@ M00_L00:
        mov       ebp,[rsp+84]
        imul      edi,ebp
        movzx     edi,dil
-       mov       r14d,[rsp+78]
+       mov       r14d,[rsp+4C]
        imul      r14d,ebp
        movzx     r14d,r14b
-       mov       r15d,[rsp+74]
+       mov       r15d,[rsp+48]
        imul      r15d,ebp
        movzx     r15d,r15b
-       mov       r13d,[rsp+70]
+       mov       r13d,[rsp+44]
        imul      ebp,r13d
        movzx     ebp,bpl
        add       r11d,edi
@@ -575,11 +575,11 @@ M00_L00:
        movzx     ecx,cl
        add       ebx,ebp
        movzx     ebx,bl
-       mov       edi,[rsp+6C]
+       mov       edi,[rsp+40]
        mov       ebp,[rsp+80]
        imul      edi,ebp
        movzx     edi,dil
-       mov       r14d,[rsp+68]
+       mov       r14d,[rsp+3C]
        imul      r14d,ebp
        movzx     r14d,r14b
        imul      esi,ebp
@@ -598,28 +598,28 @@ M00_L00:
        jae       near ptr M00_L01
        mov       rax,[rsp+30]
        lea       rax,[rdx+rax+10]
-       mov       edx,[rsp+64]
+       mov       edx,[rsp+7C]
        mov       [rax],dl
-       mov       ebx,[rsp+60]
+       mov       ebx,[rsp+78]
        mov       [rax+1],bl
-       mov       ebx,[rsp+5C]
+       mov       ebx,[rsp+74]
        mov       [rax+2],bl
-       mov       edx,[rsp+58]
+       mov       edx,[rsp+70]
        mov       [rax+3],dl
-       mov       edx,[rsp+54]
+       mov       edx,[rsp+6C]
        mov       [rax+4],dl
-       mov       ebx,[rsp+50]
+       mov       ebx,[rsp+68]
        mov       [rax+5],bl
-       mov       ebx,[rsp+4C]
+       mov       ebx,[rsp+64]
        mov       [rax+6],bl
-       mov       edx,[rsp+48]
+       mov       edx,[rsp+60]
        mov       [rax+7],dl
        mov       [rax+8],r10b
-       mov       ebx,[rsp+44]
+       mov       ebx,[rsp+5C]
        mov       [rax+9],bl
-       mov       ebx,[rsp+40]
+       mov       ebx,[rsp+58]
        mov       [rax+0A],bl
-       mov       edx,[rsp+3C]
+       mov       edx,[rsp+54]
        mov       [rax+0B],dl
        mov       [rax+0C],r11b
        mov       [rax+0D],r9b
@@ -646,10 +646,10 @@ M00_L01:
 ```
 
 ```assembly
-; System.Numerics.Bench.BaseStressMat44`1[[System.Byte, System.Private.CoreLib]].Transpose()
+; System.Numerics.Bench.StressMat44I`1[[System.Byte, System.Private.CoreLib]].Transpose()
        sub       rsp,28
        mov       rax,[rcx+10]
-       vmovups   xmm0,[7FFEC3E86160]
+       vmovups   xmm0,[7FF7D576D220]
        xor       edx,edx
 M00_L00:
        mov       r8,rax
@@ -675,7 +675,7 @@ M00_L01:
 ```
 
 ```assembly
-; System.Numerics.Bench.BaseStressMat44`1[[System.Byte, System.Private.CoreLib]].Determinant()
+; System.Numerics.Bench.StressMat44I`1[[System.Byte, System.Private.CoreLib]].Determinant()
        push      r15
        push      r14
        push      r13
@@ -687,7 +687,7 @@ M00_L01:
        sub       rsp,48
        mov       rax,[rcx+8]
        mov       [rsp+20],rax
-       mov       rcx,1B480000BF0
+       mov       rcx,25DFB800BF0
        mov       rcx,[rcx]
        mov       [rsp+28],rcx
        xor       edx,edx

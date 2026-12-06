@@ -11,7 +11,6 @@ public class StressQuaternion<T> : BaseBench<T>
 {
     private readonly Quaternion<T>[] quats = new Quaternion<T>[Count],
                                      @out = new Quaternion<T>[Count];
-
     public StressQuaternion()
     {
         // force spherical slerp way

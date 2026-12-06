@@ -44,7 +44,7 @@ public class StressConversionVector4D<T1, T2> : BaseBench<T1>
 
 [GenericTypeArguments(typeof(float))]
 [GenericTypeArguments(typeof(double))]
-public class StressVector4D<T> : BaseStressVector4D<T>
+public class StressVector4D<T> : StressVector4DUI<T>
     where T : unmanaged, INumber<T>
 {
     [Benchmark]
@@ -54,36 +54,47 @@ public class StressVector4D<T> : BaseStressVector4D<T>
             @out[i] = Vector4D.SquareRoot(vecs[i]);
     }
 
-    //[Benchmark]
-    //public void Length()
-    //{
-    //    for (int i = 0; i < Count; i++)
-    //        nums[i] = vecs[i].Length;
-    //}
+    [Benchmark]
+    public void Length()
+    {
+        for (int i = 0; i < Count; i++)
+            nums[i] = vecs[i].Length;
+    }
 
-    //[Benchmark]
-    //public void Distance()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        nums[i] = Vector4D.Distance(vecs[i], vecs[i + 1]);
-    //}
+    [Benchmark]
+    public void Distance()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            nums[i] = Vector4D.Distance(vecs[i], vecs[i + 1]);
+    }
 
-    //[Benchmark]
-    //public void Normalize()
-    //{
-    //    for (int i = 0; i < Count; i++)
-    //        @out[i] = Vector4D.Normalize(vecs[i]);
-    //}
+    [Benchmark]
+    public void Normalize()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = Vector4D.Normalize(vecs[i]);
+    }
 }
 
-[GenericTypeArguments(typeof(byte))]
 [GenericTypeArguments(typeof(short))]
 [GenericTypeArguments(typeof(int))]
 [GenericTypeArguments(typeof(long))]
-public class StressVector4DI<T> : BaseStressVector4D<T>
-    where T : unmanaged, INumber<T>;
+public class StressVector4DI<T> : StressVector4DUI<T>
+    where T : unmanaged, INumber<T>
+{
+    [Benchmark]
+    public void Abs()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = Vector4D.Abs(vecs[i]);
+    }
+}
 
-public abstract class BaseStressVector4D<T> : BaseBench<T>
+[GenericTypeArguments(typeof(byte))]
+[GenericTypeArguments(typeof(ushort))]
+[GenericTypeArguments(typeof(uint))]
+[GenericTypeArguments(typeof(ulong))]
+public class StressVector4DUI<T> : BaseBench<T>
     where T : unmanaged, INumber<T>
 {
     protected static readonly Vector4D<T>[] vecs = new Vector4D<T>[Count],
@@ -91,7 +102,7 @@ public abstract class BaseStressVector4D<T> : BaseBench<T>
 
     private static readonly Matrix4X4<T> m = Mat44<T>.Gen(T.One).Silk();
 
-    public BaseStressVector4D()
+    public StressVector4DUI()
     {
         var v = Vec4<T>.Gen(T.One).Silk();
 
@@ -99,66 +110,59 @@ public abstract class BaseStressVector4D<T> : BaseBench<T>
             vecs[i] = v;
     }
 
-    //[Benchmark]
-    //public void Add()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        @out[i] = vecs[i] + vecs[i + 1];
-    //}
+    [Benchmark]
+    public void Add()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            @out[i] = vecs[i] + vecs[i + 1];
+    }
 
-    //[Benchmark]
-    //public void Subtract()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        @out[i] = vecs[i] - vecs[i + 1];
-    //}
+    [Benchmark]
+    public void Subtract()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            @out[i] = vecs[i] - vecs[i + 1];
+    }
 
-    //[Benchmark]
-    //public void Multiply()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        @out[i] = vecs[i] * vecs[i + 1];
-    //}
+    [Benchmark]
+    public void Multiply()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            @out[i] = vecs[i] * vecs[i + 1];
+    }
 
-    //[Benchmark]
-    //public void Divide()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        @out[i] = vecs[i] / vecs[i + 1];
-    //}
+    [Benchmark]
+    public void Divide()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            @out[i] = vecs[i] / vecs[i + 1];
+    }
 
-    //[Benchmark]
-    //public void Abs()
-    //{
-    //    for (int i = 0; i < Count; i++)
-    //        @out[i] = Vector4D.Abs(vecs[i]);
-    //}
+    [Benchmark]
+    public void Dot()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            nums[i] = Vector4D.Dot(vecs[i], vecs[i + 1]);
+    }
 
-    //[Benchmark]
-    //public void Dot()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        nums[i] = Vector4D.Dot(vecs[i], vecs[i + 1]);
-    //}
+    [Benchmark]
+    public void LengthSquared()
+    {
+        for (int i = 0; i < Count; i++)
+            nums[i] = vecs[i].LengthSquared;
+    }
 
-    //[Benchmark]
-    //public void LengthSquared()
-    //{
-    //    for (int i = 0; i < Count; i++)
-    //        nums[i] = vecs[i].LengthSquared;
-    //}
+    [Benchmark]
+    public void DistanceSquared()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            nums[i] = Vector4D.DistanceSquared(vecs[i], vecs[i + 1]);
+    }
 
-    //[Benchmark]
-    //public void DistanceSquared()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        nums[i] = Vector4D.DistanceSquared(vecs[i], vecs[i + 1]);
-    //}
-
-    //[Benchmark]
-    //public void Transform()
-    //{
-    //    for (int i = 0; i < Count; i++)
-    //        @out[i] = Vector4D.Transform(vecs[i], m);
-    //}
+    [Benchmark]
+    public void Transform()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = Vector4D.Transform(vecs[i], m);
+    }
 }

@@ -35,7 +35,7 @@ public partial struct Quat<T>
 
             return Vector128.AndNot(
                 conjugate.As128() / v,
-                Vector128.LessThanOrEqual(v, Vector128.Create(eps))).Quat();
+                Vector128.LessThanOrEqual(v, Vector128.Create(eps))).Vec4().Quat();
         }
         else
         {
@@ -43,7 +43,7 @@ public partial struct Quat<T>
 
             return Vector256.AndNot(
                 conjugate.As256() / v,
-                Vector256.LessThanOrEqual(v, Vector256.Create(eps))).Quat();
+                Vector256.LessThanOrEqual(v, Vector256.Create(eps))).Vec4().Quat();
         }
     }
 

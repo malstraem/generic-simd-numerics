@@ -9,10 +9,12 @@ namespace System.Numerics;
 internal static class Vectorize
 {
     [MethodImpl(AggressiveInlining)]
-    internal static bool Is128<T>([ConstantExpected] int size)
-        => SizeOf<T>() == size & Vector128<T>.IsSupported & Vector128.IsHardwareAccelerated;
+    internal static unsafe bool Is128<T>([ConstantExpected] int size)
+        where T : unmanaged
+            => sizeof(T) == size & Vector128<T>.IsSupported & Vector128.IsHardwareAccelerated;
 
     [MethodImpl(AggressiveInlining)]
-    internal static bool Is256<T>([ConstantExpected] int size)
-        => SizeOf<T>() == size & Vector256<T>.IsSupported & Vector256.IsHardwareAccelerated;
+    internal static unsafe bool Is256<T>([ConstantExpected] int size)
+        where T : unmanaged
+            => sizeof(T) == size & Vector256<T>.IsSupported & Vector256.IsHardwareAccelerated;
 }

@@ -1,25 +1,25 @@
 ## .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4 (Job: Job-IHFIKV(Runtime=.NET 11.0))
 
 ```
-BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.10075)
+BenchmarkDotNet v0.16.0-nightly.20261127.698, Windows 11 (10.0.26300.10075)
 AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 ```
 
 | Method       | Mean     | Error   | StdDev   | Code Size |
 |------------- |---------:|--------:|---------:|----------:|
-| Add          | 285.8 μs | 5.55 μs |  9.58 μs |     144 B |
-| Subtract     | 292.1 μs | 5.33 μs |  4.45 μs |     144 B |
-| Multiply     | 340.6 μs | 6.47 μs | 14.06 μs |     370 B |
-| Transpose    | 277.0 μs | 6.08 μs | 17.82 μs |     173 B |
+| Add          | 279.3 μs | 1.38 μs |  1.36 μs |     144 B |
+| Subtract     | 276.9 μs | 0.80 μs |  0.71 μs |     144 B |
+| Multiply     | 324.6 μs | 0.78 μs |  0.73 μs |     370 B |
+| Transpose    | 270.5 μs | 1.10 μs |  1.03 μs |     173 B |
 | Determinant  | 186.9 μs | 0.99 μs |  0.93 μs |     242 B |
 | Invert       | 695.1 μs | 2.93 μs |  2.29 μs |     682 B |
-| Rotation     | 273.8 μs | 0.55 μs |  0.51 μs |     398 B |
+| Rotation     | 271.1 μs | 0.68 μs |  0.64 μs |     322 B |
 | Transform    | 490.8 μs | 4.20 μs |  3.28 μs |     491 B |
 | Affine       | 332.4 μs | 4.26 μs |  3.56 μs |     495 B |
 | EqualEpsilon | 153.4 μs | 1.37 μs |  1.22 μs |     194 B |
 
 ```assembly
-; System.Numerics.Bench.BaseStressMat44`1[[System.Double, System.Private.CoreLib]].Add()
+; System.Numerics.Bench.StressMat44I`1[[System.Double, System.Private.CoreLib]].Add()
        sub       rsp,28
        xor       eax,eax
 M00_L00:
@@ -62,7 +62,7 @@ M00_L01:
 ```
 
 ```assembly
-; System.Numerics.Bench.BaseStressMat44`1[[System.Double, System.Private.CoreLib]].Subtract()
+; System.Numerics.Bench.StressMat44I`1[[System.Double, System.Private.CoreLib]].Subtract()
        sub       rsp,28
        xor       eax,eax
 M00_L00:
@@ -105,7 +105,7 @@ M00_L01:
 ```
 
 ```assembly
-; System.Numerics.Bench.BaseStressMat44`1[[System.Double, System.Private.CoreLib]].Multiply()
+; System.Numerics.Bench.StressMat44I`1[[System.Double, System.Private.CoreLib]].Multiply()
        sub       rsp,28
        xor       eax,eax
 M00_L00:
@@ -184,12 +184,12 @@ M00_L01:
 ```
 
 ```assembly
-; System.Numerics.Bench.BaseStressMat44`1[[System.Double, System.Private.CoreLib]].Transpose()
+; System.Numerics.Bench.StressMat44I`1[[System.Double, System.Private.CoreLib]].Transpose()
        sub       rsp,28
-       vmovups   zmm0,[7FFE955C7740]
-       vmovups   zmm1,[7FFE955C7780]
-       vmovups   zmm2,[7FFE955C77C0]
-       vmovups   zmm3,[7FFE955C7800]
+       vmovups   zmm0,[7FF7D577E980]
+       vmovups   zmm1,[7FF7D577E9C0]
+       vmovups   zmm2,[7FF7D577EA00]
+       vmovups   zmm3,[7FF7D577EA40]
        xor       eax,eax
 M00_L00:
        mov       rdx,[rcx+10]
@@ -203,15 +203,15 @@ M00_L00:
        vmovups   zmm5,[r8+40]
        vpermq    zmm4,zmm0,zmm4
        vpermq    zmm5,zmm0,zmm5
-       cmp       eax,[rdx+8]
-       jae       short M00_L01
-       lea       rdx,[rdx+r10+10]
        vmovaps   zmm16,zmm4
        vpermt2pd zmm16,zmm1,zmm5
        vpermq    zmm16,zmm2,zmm16
-       vmovups   [rdx],zmm16
        vpermt2pd zmm4,zmm3,zmm5
        vpermq    zmm4,zmm2,zmm4
+       cmp       eax,[rdx+8]
+       jae       short M00_L01
+       lea       rdx,[rdx+r10+10]
+       vmovups   [rdx],zmm16
        vmovups   [rdx+40],zmm4
        inc       eax
        cmp       eax,186A0
@@ -226,12 +226,12 @@ M00_L01:
 ```
 
 ```assembly
-; System.Numerics.Bench.BaseStressMat44`1[[System.Double, System.Private.CoreLib]].Determinant()
+; System.Numerics.Bench.StressMat44I`1[[System.Double, System.Private.CoreLib]].Determinant()
        sub       rsp,38
        vmovaps   [rsp+20],xmm6
        xor       eax,eax
        mov       rcx,[rcx+8]
-       mov       rdx,1EA16400C20
+       mov       rdx,1DE52000C20
        mov       rdx,[rdx]
 M00_L00:
        mov       r8,rcx
@@ -414,25 +414,18 @@ M00_L02:
 
 ```assembly
 ; System.Numerics.Bench.StressMat44WithQuat`1[[System.Double, System.Private.CoreLib]].Rotation()
-       sub       rsp,0A8
+       sub       rsp,28
        xor       eax,eax
-       mov       [rsp+28],rax
-       vxorps    xmm4,xmm4,xmm4
-       vmovdqu32 [rsp+30],zmm4
-       vmovdqu32 [rsp+60],zmm4
-       mov       [rsp+0A0],rax
-       xor       eax,eax
-       vbroadcastsd ymm0,qword ptr [7FF8E112C250]
-       mov       rdx,247242D8580
+       vbroadcastsd ymm0,qword ptr [7FF89B0B00E8]
 M00_L00:
-       mov       r8,[rcx+10]
-       mov       r10,[rcx+18]
-       cmp       eax,[r10+8]
+       mov       rdx,[rcx+10]
+       mov       r8,[rcx+18]
+       cmp       eax,[r8+8]
        jae       near ptr M00_L01
-       mov       r9d,eax
-       mov       r11,r9
-       shl       r11,5
-       vmovups   ymm1,[r10+r11+10]
+       mov       r10d,eax
+       mov       r9,r10
+       shl       r9,5
+       vmovups   ymm1,[r8+r9+10]
        vpermq    ymm2,ymm1,0D2
        vpermq    ymm3,ymm1,0C9
        vmulpd    ymm3,ymm3,ymm1
@@ -472,27 +465,25 @@ M00_L00:
        vextractf128 xmm3,ymm2,1
        vmovsd    xmm1,xmm3,xmm1
        vinsertf128 ymm1,ymm2,xmm1,1
-       vmovdqu   ymm2,ymmword ptr [rdx]
-       vmovdqu   ymmword ptr [rsp+88],ymm2
-       vmovups   ymm2,[rsp+88]
-       cmp       eax,[r8+8]
+       cmp       eax,[rdx+8]
        jae       short M00_L01
-       shl       r9,7
-       lea       r8,[r8+r9+10]
-       vmovups   [r8],ymm4
-       vmovups   [r8+20],ymm5
-       vmovups   [r8+40],ymm1
-       vmovups   [r8+60],ymm2
+       shl       r10,7
+       lea       rdx,[rdx+r10+10]
+       vmovups   [rdx],ymm4
+       vmovups   [rdx+20],ymm5
+       vmovups   [rdx+40],ymm1
+       vmovups   ymm1,[7FF89B0B0100]
+       vmovups   [rdx+60],ymm1
        inc       eax
        cmp       eax,186A0
        jl        near ptr M00_L00
        vzeroupper
-       add       rsp,0A8
+       add       rsp,28
        ret
 M00_L01:
        call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
        int       3
-; Total bytes of code 398
+; Total bytes of code 322
 ```
 
 ```assembly

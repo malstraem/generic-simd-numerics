@@ -25,7 +25,6 @@ public struct Vec3<T>(T x, T y, T z) :
 
     static Vec3<T> IMultiplicativeIdentity<Vec3<T>, Vec3<T>>.MultiplicativeIdentity => One;
 
-    #region Operators
     [MethodImpl(AggressiveInlining)]
     public static bool operator ==(Vec3<T> a, Vec3<T> b) => Vec3.Equal(a, b);
 
@@ -67,38 +66,11 @@ public struct Vec3<T>(T x, T y, T z) :
 
     [MethodImpl(AggressiveInlining)]
     public static Vec3<T> operator /(Vec3<T> a, Vec3<T> b) => Vec3.Divide(a, b);
-    #endregion
 
     [MethodImpl(AggressiveInlining)]
-    public readonly T Sum() => Vec3.Sum(this);
-
-    [MethodImpl(AggressiveInlining)]
-    public readonly T Dot(Vec3<T> v) => Vec3.Dot(this, v);
-
-    [MethodImpl(AggressiveInlining)]
-    public readonly Vec3<T> Min(Vec3<T> v) => Vec3.Min(this, v);
-
-    [MethodImpl(AggressiveInlining)]
-    public readonly Vec3<T> Max(Vec3<T> v) => Vec3.Max(this, v);
-
-    [MethodImpl(AggressiveInlining)]
-    public readonly Vec3<T> Clamp(Vec3<T> min, Vec3<T> max) => Vec3.Clamp(this, min, max);
-
-    [MethodImpl(AggressiveInlining)]
-    public readonly Vec3<T> Lerp(Vec3<T> v, T am) => Vec3.Lerp(this, v, am);
-
-    [MethodImpl(AggressiveInlining)]
-    public readonly Vec3<T> Cross(Vec3<T> v) => Vec3.Cross(this, v);
-
-    [MethodImpl(AggressiveInlining)]
-    public readonly T LengthSquared() => Vec3.LengthSquared(this);
-
-    [MethodImpl(AggressiveInlining)]
-    public readonly T DistanceSquared(Vec3<T> v) => Vec3.DistanceSquared(this, v);
-
-    public readonly Vec3<TOther> As<TOther>()
-        where TOther : unmanaged, INumber<TOther>
-            => Vec3.As<T, TOther>(this);
+    public readonly Vec3<T2> As<T2>()
+        where T2 : unmanaged, INumber<T2>
+            => Vec3.As<T, T2>(this);
 
     public readonly bool Equals(Vec3<T> other) => this == other;
 

@@ -42,7 +42,7 @@ public class StressConversionMat44<T1, T2> : BaseBench<T1>
 
 [GenericTypeArguments(typeof(float))]
 [GenericTypeArguments(typeof(double))]
-public class StressMat44WithQuat<T> : BaseStressMat44<T>
+public class StressMat44WithQuat<T> : StressMat44I<T>
     where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>
 {
     private readonly Quat<T>[] quats = new Quat<T>[Count];
@@ -73,23 +73,22 @@ public class StressMat44WithQuat<T> : BaseStressMat44<T>
         }
     }
 
-    //[Benchmark]
-    //public bool EqualEpsilon()
-    //{
-    //    bool equal = false;
+    [Benchmark]
+    public bool EqualEpsilon()
+    {
+        bool equal = false;
 
-    //    for (int i = 0; i < Count - 1; i++)
-    //        equal = Mat44.Equal(mats[i], mats[i + 1], T.CreateTruncating(0.1));
+        for (int i = 0; i < Count - 1; i++)
+            equal = Mat44.Equal(mats[i], mats[i + 1], T.CreateTruncating(0.1));
 
-    //    return equal;
-    //}
+        return equal;
+    }
 
     [Benchmark]
     public void Invert()
     {
         for (int i = 0; i < Count; i++)
             _ = inverts[i].TryInvert(out @out[i]);
-            //_ = Mat44.TryInvert(inverts[i], out @out[i]);
     }
 
     [Benchmark]
@@ -99,12 +98,12 @@ public class StressMat44WithQuat<T> : BaseStressMat44<T>
             @out[i] = Mat44.Rotation(quats[i]);
     }
 
-    //[Benchmark]
-    //public void Transform()
-    //{
-    //    for (int i = 0; i < Count; i++)
-    //        @out[i] = Mat44.Rotate(mats[i], quats[i]);
-    //}
+    [Benchmark]
+    public void Transform()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = Mat44.Rotate(mats[i], quats[i]);
+    }
 
     [Benchmark]
     public void Affine()
@@ -118,16 +117,13 @@ public class StressMat44WithQuat<T> : BaseStressMat44<T>
 [GenericTypeArguments(typeof(short))]
 [GenericTypeArguments(typeof(int))]
 [GenericTypeArguments(typeof(long))]
-public class StressMat44<T> : BaseStressMat44<T>
-    where T : unmanaged, INumber<T>;
-
-public abstract class BaseStressMat44<T> : BaseBench<T>
+public class StressMat44I<T> : BaseBench<T>
     where T : unmanaged, INumber<T>
 {
     protected readonly Mat44<T>[] mats = new Mat44<T>[Count],
                                   @out = new Mat44<T>[Count];
 
-    public BaseStressMat44()
+    public StressMat44I()
     {
         var m = Mat44<T>.Gen(T.One);
 
@@ -135,38 +131,38 @@ public abstract class BaseStressMat44<T> : BaseBench<T>
             mats[i] = m;
     }
 
-    //[Benchmark]
-    //public void Add()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        @out[i] = mats[i] + mats[i + 1];
-    //}
+    [Benchmark]
+    public void Add()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            @out[i] = mats[i] + mats[i + 1];
+    }
 
-    //[Benchmark]
-    //public void Subtract()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        @out[i] = mats[i] - mats[i + 1];
-    //}
+    [Benchmark]
+    public void Subtract()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            @out[i] = mats[i] - mats[i + 1];
+    }
 
-    //[Benchmark]
-    //public void Multiply()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        @out[i] = mats[i] * mats[i + 1];
-    //}
+    [Benchmark]
+    public void Multiply()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            @out[i] = mats[i] * mats[i + 1];
+    }
 
-    //[Benchmark]
-    //public void Transpose()
-    //{
-    //    for (int i = 0; i < Count; i++)
-    //        @out[i] = mats[i].Transpose();
-    //}
+    [Benchmark]
+    public void Transpose()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = mats[i].Transpose();
+    }
 
-    //[Benchmark]
-    //public void Determinant()
-    //{
-    //    for (int i = 0; i < Count; i++)
-    //        nums[i] = mats[i].Determinant();
-    //}
+    [Benchmark]
+    public void Determinant()
+    {
+        for (int i = 0; i < Count; i++)
+            nums[i] = mats[i].Determinant();
+    }
 }

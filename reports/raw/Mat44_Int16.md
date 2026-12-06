@@ -1,7 +1,7 @@
 ## .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4 (Job: Job-IHFIKV(Runtime=.NET 11.0))
 
 ```
-BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.10075)
+BenchmarkDotNet v0.16.0-nightly.20261127.698, Windows 11 (10.0.26300.10075)
 AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 ```
 
@@ -14,7 +14,7 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 | Determinant |   794.65 μs |  6.974 μs |  6.523 μs |     464 B |
 
 ```assembly
-; System.Numerics.Bench.BaseStressMat44`1[[System.Int16, System.Private.CoreLib]].Add()
+; System.Numerics.Bench.StressMat44I`1[[System.Int16, System.Private.CoreLib]].Add()
        push      rbx
        sub       rsp,20
        mov       rax,[rcx+10]
@@ -25,34 +25,34 @@ M00_L00:
        mov       r9,r10
        mov       r11d,[r9+8]
        cmp       edx,r11d
-       jae       short 00000000000033A4
+       jae       short M00_L01
        mov       rbx,rdx
        shl       rbx,5
        vmovups   ymm0,[r9+rbx+10]
        lea       r9d,[rdx+1]
        cmp       r9d,r11d
-       jae       short 00000000000033A4
+       jae       short M00_L01
        mov       r11d,r9d
        shl       r11,5
        vpaddw    ymm0,ymm0,[r10+r11+10]
        cmp       edx,[r8+8]
-       jae       short 00000000000033A4
+       jae       short M00_L01
        vmovups   [r8+rbx+10],ymm0
        mov       edx,r9d
        cmp       edx,1869F
-       jl        short 000000000000334B
+       jl        short M00_L00
        vzeroupper
        add       rsp,20
        pop       rbx
        ret
 M00_L01:
-       call      0000000000001620
+       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
        int       3
 ; Total bytes of code 106
 ```
 
 ```assembly
-; System.Numerics.Bench.BaseStressMat44`1[[System.Int16, System.Private.CoreLib]].Subtract()
+; System.Numerics.Bench.StressMat44I`1[[System.Int16, System.Private.CoreLib]].Subtract()
        push      rbx
        sub       rsp,20
        mov       rax,[rcx+10]
@@ -63,34 +63,34 @@ M00_L00:
        mov       r9,r10
        mov       r11d,[r9+8]
        cmp       edx,r11d
-       jae       short 00000000000030E4
+       jae       short M00_L01
        mov       rbx,rdx
        shl       rbx,5
        vmovups   ymm0,[r9+rbx+10]
        lea       r9d,[rdx+1]
        cmp       r9d,r11d
-       jae       short 00000000000030E4
+       jae       short M00_L01
        mov       r11d,r9d
        shl       r11,5
        vpsubw    ymm0,ymm0,[r10+r11+10]
        cmp       edx,[r8+8]
-       jae       short 00000000000030E4
+       jae       short M00_L01
        vmovups   [r8+rbx+10],ymm0
        mov       edx,r9d
        cmp       edx,1869F
-       jl        short 000000000000308B
+       jl        short M00_L00
        vzeroupper
        add       rsp,20
        pop       rbx
        ret
 M00_L01:
-       call      0000000000001620
+       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
        int       3
 ; Total bytes of code 106
 ```
 
 ```assembly
-; System.Numerics.Bench.BaseStressMat44`1[[System.Int16, System.Private.CoreLib]].Multiply()
+; System.Numerics.Bench.StressMat44I`1[[System.Int16, System.Private.CoreLib]].Multiply()
        push      r15
        push      r14
        push      r13
@@ -108,7 +108,7 @@ M00_L00:
        mov       [rsp+20],r8
        mov       r10,r8
        cmp       eax,[r10+8]
-       jae       near ptr 000000000000603A
+       jae       near ptr M00_L01
        mov       r9,rax
        shl       r9,5
        mov       [rsp+30],r9
@@ -147,11 +147,11 @@ M00_L00:
        lea       r8d,[rax+1]
        mov       [rsp+2C],r8d
        cmp       r8d,[r10+8]
-       jae       near ptr 000000000000603A
+       jae       near ptr M00_L01
        shl       r8,5
        lea       r8,[r10+r8+10]
        movsx     r10,word ptr [r8]
-       mov       [rsp+7C],r10d
+       mov       [rsp+50],r10d
        movsx     r9,word ptr [r8+2]
        movsx     rcx,word ptr [r8+4]
        movsx     r12,word ptr [r8+6]
@@ -161,15 +161,15 @@ M00_L00:
        movsx     rbp,word ptr [r8+0E]
        movsx     rdi,word ptr [r8+10]
        movsx     rsi,word ptr [r8+12]
-       mov       [rsp+78],esi
+       mov       [rsp+4C],esi
        movsx     rsi,word ptr [r8+14]
-       mov       [rsp+74],esi
+       mov       [rsp+48],esi
        movsx     rsi,word ptr [r8+16]
-       mov       [rsp+70],esi
+       mov       [rsp+44],esi
        movsx     rsi,word ptr [r8+18]
-       mov       [rsp+6C],esi
+       mov       [rsp+40],esi
        movsx     rsi,word ptr [r8+1A]
-       mov       [rsp+68],esi
+       mov       [rsp+3C],esi
        movsx     rsi,word ptr [r8+1C]
        movsx     r8,word ptr [r8+1E]
        imul      r10d,r11d
@@ -229,15 +229,15 @@ M00_L00:
        mov       r10d,edi
        imul      r10d,r11d
        movsx     r10,r10w
-       mov       ebx,[rsp+78]
+       mov       ebx,[rsp+4C]
        imul      ebx,r11d
        movsx     rbx,bx
-       mov       r11d,[rsp+74]
+       mov       r11d,[rsp+48]
        imul      r11d,[rsp+0B4]
        movsx     r11,r11w
        mov       [rsp+188],bx
        mov       [rsp+184],r11w
-       mov       r11d,[rsp+70]
+       mov       r11d,[rsp+44]
        mov       ebx,r11d
        imul      ebx,[rsp+0B4]
        movsx     rbx,bx
@@ -259,12 +259,12 @@ M00_L00:
        add       r11d,ebx
        movsx     r11,r11w
        mov       [rsp+170],r11w
-       mov       ebx,[rsp+6C]
+       mov       ebx,[rsp+40]
        mov       r11d,[rsp+0B0]
        mov       r10d,ebx
        imul      r10d,r11d
        movsx     r10,r10w
-       mov       ebx,[rsp+68]
+       mov       ebx,[rsp+3C]
        imul      ebx,r11d
        movsx     rbx,bx
        imul      r11d,esi
@@ -289,13 +289,13 @@ M00_L00:
        movsx     r11,word ptr [rsp+168]
        add       r11d,ebx
        movsx     r11,r11w
-       mov       [rsp+64],r10d
+       mov       [rsp+7C],r10d
        movsx     rbx,word ptr [rsp+164]
-       mov       [rsp+60],ebx
+       mov       [rsp+78],ebx
        movsx     rbx,word ptr [rsp+160]
-       mov       [rsp+5C],ebx
-       mov       [rsp+58],r11d
-       mov       r11d,[rsp+7C]
+       mov       [rsp+74],ebx
+       mov       [rsp+70],r11d
+       mov       r11d,[rsp+50]
        mov       ebx,[rsp+0AC]
        mov       r10d,r11d
        imul      r10d,ebx
@@ -347,15 +347,15 @@ M00_L00:
        mov       r10d,edi
        imul      r10d,ebx
        movsx     r10,r10w
-       mov       r11d,[rsp+78]
+       mov       r11d,[rsp+4C]
        imul      r11d,ebx
        movsx     r11,r11w
-       mov       ebx,[rsp+74]
+       mov       ebx,[rsp+48]
        imul      ebx,[rsp+0A4]
        movsx     rbx,bx
        mov       [rsp+134],r11w
        mov       [rsp+130],bx
-       mov       ebx,[rsp+70]
+       mov       ebx,[rsp+44]
        mov       r11d,ebx
        imul      r11d,[rsp+0A4]
        movsx     r11,r11w
@@ -377,12 +377,12 @@ M00_L00:
        add       r11d,ebx
        movsx     r11,r11w
        mov       [rsp+11C],r11w
-       mov       ebx,[rsp+6C]
+       mov       ebx,[rsp+40]
        mov       r11d,[rsp+0A0]
        mov       r10d,ebx
        imul      r10d,r11d
        movsx     r10,r10w
-       mov       ebx,[rsp+68]
+       mov       ebx,[rsp+3C]
        imul      ebx,r11d
        movsx     rbx,bx
        imul      r11d,esi
@@ -407,13 +407,13 @@ M00_L00:
        movsx     r11,word ptr [rsp+114]
        add       r11d,ebx
        movsx     r11,r11w
-       mov       [rsp+54],r10d
+       mov       [rsp+6C],r10d
        movsx     rbx,word ptr [rsp+110]
-       mov       [rsp+50],ebx
+       mov       [rsp+68],ebx
        movsx     rbx,word ptr [rsp+10C]
-       mov       [rsp+4C],ebx
-       mov       [rsp+48],r11d
-       mov       r11d,[rsp+7C]
+       mov       [rsp+64],ebx
+       mov       [rsp+60],r11d
+       mov       r11d,[rsp+50]
        mov       ebx,[rsp+9C]
        mov       r10d,r11d
        imul      r10d,ebx
@@ -465,15 +465,15 @@ M00_L00:
        mov       r10d,edi
        imul      r10d,ebx
        movsx     r10,r10w
-       mov       r11d,[rsp+78]
+       mov       r11d,[rsp+4C]
        imul      r11d,ebx
        movsx     r11,r11w
-       mov       ebx,[rsp+74]
+       mov       ebx,[rsp+48]
        imul      ebx,[rsp+94]
        movsx     rbx,bx
        mov       [rsp+0E0],r11w
        mov       [rsp+0DC],bx
-       mov       ebx,[rsp+70]
+       mov       ebx,[rsp+44]
        mov       r11d,ebx
        imul      r11d,[rsp+94]
        movsx     r11,r11w
@@ -495,12 +495,12 @@ M00_L00:
        add       r11d,ebx
        movsx     r11,r11w
        mov       [rsp+0C8],r11w
-       mov       ebx,[rsp+6C]
+       mov       ebx,[rsp+40]
        mov       r11d,[rsp+90]
        mov       r10d,ebx
        imul      r10d,r11d
        movsx     r10,r10w
-       mov       ebx,[rsp+68]
+       mov       ebx,[rsp+3C]
        imul      ebx,r11d
        movsx     rbx,bx
        imul      r11d,esi
@@ -526,11 +526,11 @@ M00_L00:
        add       r11d,ebx
        movsx     r11,r11w
        movsx     rbx,word ptr [rsp+0BC]
-       mov       [rsp+44],ebx
+       mov       [rsp+5C],ebx
        movsx     rbx,word ptr [rsp+0B8]
-       mov       [rsp+40],ebx
-       mov       [rsp+3C],r11d
-       mov       r11d,[rsp+7C]
+       mov       [rsp+58],ebx
+       mov       [rsp+54],r11d
+       mov       r11d,[rsp+50]
        mov       ebx,[rsp+8C]
        imul      r11d,ebx
        movsx     r11,r11w
@@ -560,13 +560,13 @@ M00_L00:
        mov       ebp,[rsp+84]
        imul      edi,ebp
        movsx     rdi,di
-       mov       r14d,[rsp+78]
+       mov       r14d,[rsp+4C]
        imul      r14d,ebp
        movsx     r14,r14w
-       mov       r15d,[rsp+74]
+       mov       r15d,[rsp+48]
        imul      r15d,ebp
        movsx     r15,r15w
-       mov       r13d,[rsp+70]
+       mov       r13d,[rsp+44]
        imul      ebp,r13d
        movsx     rbp,bp
        add       r11d,edi
@@ -577,11 +577,11 @@ M00_L00:
        movsx     rcx,cx
        add       ebx,ebp
        movsx     rbx,bx
-       mov       edi,[rsp+6C]
+       mov       edi,[rsp+40]
        mov       ebp,[rsp+80]
        imul      edi,ebp
        movsx     rdi,di
-       mov       r14d,[rsp+68]
+       mov       r14d,[rsp+3C]
        imul      r14d,ebp
        movsx     r14,r14w
        imul      esi,ebp
@@ -597,31 +597,31 @@ M00_L00:
        add       r8d,ebx
        movsx     r8,r8w
        cmp       eax,[rdx+8]
-       jae       near ptr 000000000000603A
+       jae       near ptr M00_L01
        mov       rax,[rsp+30]
        lea       rax,[rdx+rax+10]
-       mov       edx,[rsp+64]
+       mov       edx,[rsp+7C]
        mov       [rax],dx
-       mov       ebx,[rsp+60]
+       mov       ebx,[rsp+78]
        mov       [rax+2],bx
-       mov       ebx,[rsp+5C]
+       mov       ebx,[rsp+74]
        mov       [rax+4],bx
-       mov       edx,[rsp+58]
+       mov       edx,[rsp+70]
        mov       [rax+6],dx
-       mov       edx,[rsp+54]
+       mov       edx,[rsp+6C]
        mov       [rax+8],dx
-       mov       ebx,[rsp+50]
+       mov       ebx,[rsp+68]
        mov       [rax+0A],bx
-       mov       ebx,[rsp+4C]
+       mov       ebx,[rsp+64]
        mov       [rax+0C],bx
-       mov       edx,[rsp+48]
+       mov       edx,[rsp+60]
        mov       [rax+0E],dx
        mov       [rax+10],r10w
-       mov       ebx,[rsp+44]
+       mov       ebx,[rsp+5C]
        mov       [rax+12],bx
-       mov       ebx,[rsp+40]
+       mov       ebx,[rsp+58]
        mov       [rax+14],bx
-       mov       edx,[rsp+3C]
+       mov       edx,[rsp+54]
        mov       [rax+16],dx
        mov       [rax+18],r11w
        mov       [rax+1A],r9w
@@ -630,7 +630,7 @@ M00_L00:
        mov       eax,[rsp+2C]
        cmp       eax,1869F
        mov       rcx,[rsp+210]
-       jl        near ptr 00000000000054D5
+       jl        near ptr M00_L00
        add       rsp,1C8
        pop       rbx
        pop       rbp
@@ -642,16 +642,16 @@ M00_L00:
        pop       r15
        ret
 M00_L01:
-       call      0000000000001620
+       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
        int       3
 ; Total bytes of code 2944
 ```
 
 ```assembly
-; System.Numerics.Bench.BaseStressMat44`1[[System.Int16, System.Private.CoreLib]].Transpose()
+; System.Numerics.Bench.StressMat44I`1[[System.Int16, System.Private.CoreLib]].Transpose()
        sub       rsp,28
        mov       rax,[rcx+10]
-       vmovups   ymm0,[7FFEC40A6440]
+       vmovups   ymm0,[7FF7D576DD60]
        xor       edx,edx
 M00_L00:
        mov       r8,rax

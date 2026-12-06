@@ -52,40 +52,40 @@ public class StressVec4<T> : StressVec4I<T>
             @out[i] = vecs[i].SquareRoot();
     }
 
-    //[Benchmark]
-    //public void Length()
-    //{
-    //    for (int i = 0; i < Count; i++)
-    //        nums[i] = vecs[i].Length();
-    //}
+    [Benchmark]
+    public void Length()
+    {
+        for (int i = 0; i < Count; i++)
+            nums[i] = vecs[i].Length();
+    }
 
-    //[Benchmark]
-    //public void Distance()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        nums[i] = vecs[i].Distance(vecs[i + 1]);
-    //}
+    [Benchmark]
+    public void Distance()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            nums[i] = vecs[i].Distance(vecs[i + 1]);
+    }
 
-    //[Benchmark]
-    //public void Normalize()
-    //{
-    //    for (int i = 0; i < Count; i++)
-    //        @out[i] = vecs[i].Normalize();
-    //}
+    [Benchmark]
+    public void Normalize()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = vecs[i].Normalize();
+    }
 
-    //[Benchmark]
-    //public void Sin()
-    //{
-    //    for (int i = 0; i < Count; i++)
-    //        @out[i] = vecs[i].Sin();
-    //}
+    [Benchmark]
+    public void Sin()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = vecs[i].Sin();
+    }
 
-    //[Benchmark]
-    //public void Cos()
-    //{
-    //    for (int i = 0; i < Count; i++)
-    //        @out[i] = vecs[i].Cos();
-    //}
+    [Benchmark]
+    public void Cos()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = vecs[i].Cos();
+    }
 }
 
 [GenericTypeArguments(typeof(short))]
@@ -122,66 +122,66 @@ public class StressVec4UI<T> : BaseBench<T>
             vecs[i] = v;
     }
 
-    //[Benchmark]
-    //public void Add()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        @out[i] = vecs[i] + vecs[i + 1];
-    //}
+    [Benchmark]
+    public void Add()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            @out[i] = vecs[i] + vecs[i + 1];
+    }
 
-    //[Benchmark]
-    //public void Subtract()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        @out[i] = vecs[i] - vecs[i + 1];
-    //}
+    [Benchmark]
+    public void Subtract()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            @out[i] = vecs[i] - vecs[i + 1];
+    }
 
-    //[Benchmark]
-    //public void Multiply()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        @out[i] = vecs[i] * vecs[i + 1];
-    //}
+    [Benchmark]
+    public void Multiply()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            @out[i] = vecs[i] * vecs[i + 1];
+    }
 
-    //[Benchmark]
-    //public void Divide()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        @out[i] = vecs[i] / vecs[i + 1];
-    //}
+    [Benchmark]
+    public void Divide()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            @out[i] = vecs[i] / vecs[i + 1];
+    }
 
-    //[Benchmark]
-    //public void Sum()
-    //{
-    //    for (int i = 0; i < Count; i++)
-    //        nums[i] = vecs[i].Sum();
-    //}
+    [Benchmark]
+    public void Sum()
+    {
+        for (int i = 0; i < Count; i++)
+            nums[i] = vecs[i].Sum();
+    }
 
-    //[Benchmark]
-    //public void Dot()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        nums[i] = vecs[i].Dot(vecs[i + 1]);
-    //}
+    [Benchmark]
+    public void Dot()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            nums[i] = vecs[i].Dot(vecs[i + 1]);
+    }
 
-    //[Benchmark]
-    //public void LengthSquared()
-    //{
-    //    for (int i = 0; i < Count; i++)
-    //        nums[i] = vecs[i].LengthSquared();
-    //}
+    [Benchmark]
+    public void LengthSquared()
+    {
+        for (int i = 0; i < Count; i++)
+            nums[i] = vecs[i].LengthSquared();
+    }
 
-    //[Benchmark]
-    //public void DistanceSquared()
-    //{
-    //    for (int i = 0; i < Count - 1; i++)
-    //        nums[i] = vecs[i].DistanceSquared(vecs[i + 1]);
-    //}
+    [Benchmark]
+    public void DistanceSquared()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            nums[i] = vecs[i].DistanceSquared(vecs[i + 1]);
+    }
 
-    //[Benchmark]
-    //public void Transform()
-    //{
-    //    for (int i = 0; i < Count; i++)
-    //        @out[i] = vecs[i].Transform(m);
-    //}
+    [Benchmark]
+    public void Transform()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = vecs[i].Transform(m);
+    }
 }

@@ -158,10 +158,10 @@ public abstract class Mat44WithQuaternion<T> : Mat44Base<T>
     }
 
     [Test, DisplayName("invert")]
-    [Skip(@"vectorized calculations are different, run to see, also check comparasison for f32")]
+    [Skip("vectorized calculations are different, run to see, also check comparasison for f32")]
     public async Task Invert()
     {
-        bool result = Mat44.TryInvert(a, out var inverted);
+        bool result = a.TryInvert(out var inverted);
 
         bool expectedResult;
 
@@ -184,7 +184,7 @@ public abstract class Mat44WithQuaternion<T> : Mat44Base<T>
     }
 
     [Test, DisplayName("translation")]
-    public async Task FromTranslation()
+    public async Task Translation()
     {
         var t = Position;
 

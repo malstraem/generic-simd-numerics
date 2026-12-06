@@ -13,7 +13,7 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 | Transpose |   379.8 μs |  3.17 μs |  2.96 μs |     281 B |
 
 ```assembly
-; System.Numerics.Bench.BaseStressMatrix4X4`1[[System.Byte, System.Private.CoreLib]].Add()
+; System.Numerics.Bench.StressMatrix4X4I`1[[System.Byte, System.Private.CoreLib]].Add()
        push      r15
        push      r14
        push      r13
@@ -29,7 +29,7 @@ M00_L00:
        mov       r8,[rcx+8]
        mov       r10,r8
        cmp       eax,[r10+8]
-       jae       near ptr 0000000000003474
+       jae       near ptr M00_L01
        mov       r9,rax
        shl       r9,4
        lea       r10,[r10+r9+10]
@@ -63,7 +63,7 @@ M00_L00:
        mov       [rsp+4C],r10d
        lea       r10d,[rax+1]
        cmp       r10d,[r8+8]
-       jae       near ptr 0000000000003474
+       jae       near ptr M00_L01
        mov       r12d,r10d
        shl       r12,4
        lea       r8,[r8+r12+10]
@@ -155,7 +155,7 @@ M00_L00:
        add       r8d,r12d
        movzx     r8d,r8b
        cmp       eax,[rdx+8]
-       jae       near ptr 0000000000003474
+       jae       near ptr M00_L01
        lea       rax,[rdx+r9+10]
        mov       [rax],r11b
        mov       [rax+1],bl
@@ -182,7 +182,7 @@ M00_L00:
        mov       [rax+0F],r8b
        mov       eax,r10d
        cmp       eax,1869F
-       jl        near ptr 0000000000003195
+       jl        near ptr M00_L00
        add       rsp,98
        pop       rbx
        pop       rbp
@@ -194,13 +194,13 @@ M00_L00:
        pop       r15
        ret
 M00_L01:
-       call      0000000000001620
+       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
        int       3
 ; Total bytes of code 762
 ```
 
 ```assembly
-; System.Numerics.Bench.BaseStressMatrix4X4`1[[System.Byte, System.Private.CoreLib]].Subtract()
+; System.Numerics.Bench.StressMatrix4X4I`1[[System.Byte, System.Private.CoreLib]].Subtract()
        push      r15
        push      r14
        push      r13
@@ -216,7 +216,7 @@ M00_L00:
        mov       r8,[rcx+8]
        mov       r10,r8
        cmp       eax,[r10+8]
-       jae       near ptr 0000000000003634
+       jae       near ptr M00_L01
        mov       r9,rax
        shl       r9,4
        lea       r10,[r10+r9+10]
@@ -250,7 +250,7 @@ M00_L00:
        mov       [rsp+4C],r10d
        lea       r10d,[rax+1]
        cmp       r10d,[r8+8]
-       jae       near ptr 0000000000003634
+       jae       near ptr M00_L01
        mov       r12d,r10d
        shl       r12,4
        lea       r8,[r8+r12+10]
@@ -342,7 +342,7 @@ M00_L00:
        sub       r12d,r8d
        movzx     r8d,r12b
        cmp       eax,[rdx+8]
-       jae       near ptr 0000000000003634
+       jae       near ptr M00_L01
        lea       rax,[rdx+r9+10]
        mov       [rax],r11b
        mov       [rax+1],bl
@@ -369,7 +369,7 @@ M00_L00:
        mov       [rax+0F],r8b
        mov       eax,r10d
        cmp       eax,1869F
-       jl        near ptr 0000000000003355
+       jl        near ptr M00_L00
        add       rsp,98
        pop       rbx
        pop       rbp
@@ -381,13 +381,13 @@ M00_L00:
        pop       r15
        ret
 M00_L01:
-       call      0000000000001620
+       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
        int       3
 ; Total bytes of code 762
 ```
 
 ```assembly
-; System.Numerics.Bench.BaseStressMatrix4X4`1[[System.Byte, System.Private.CoreLib]].Multiply()
+; System.Numerics.Bench.StressMatrix4X4I`1[[System.Byte, System.Private.CoreLib]].Multiply()
        push      r15
        push      r14
        push      r13
@@ -405,7 +405,7 @@ M00_L00:
        mov       rcx,[rbx+8]
        mov       rdx,rcx
        cmp       esi,[rdx+8]
-       jae       near ptr 000000000000566D
+       jae       near ptr M00_L01
        mov       r8,rsi
        shl       r8,4
        lea       rdx,[rdx+r8+10]
@@ -441,7 +441,7 @@ M00_L00:
        mov       [rsp+60],edx
        lea       r13d,[rsi+1]
        cmp       r13d,[rcx+8]
-       jae       near ptr 000000000000566D
+       jae       near ptr M00_L01
        lea       r13d,[rsi+1]
        shl       r13,4
        lea       rcx,[rcx+r13+10]
@@ -663,35 +663,35 @@ M00_L00:
        mov       edx,r9d
        mov       r8d,[rsp+0D0]
        mov       r9d,[rsp+0CC]
-       call      qword ptr [7BA0]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]]..ctor(Byte, Byte, Byte, Byte)
+       call      qword ptr [7FF7D56EEE68]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]]..ctor(Byte, Byte, Byte, Byte)
        mov       ecx,[rsp+0C0]
        mov       [rsp+200],ecx
        mov       ecx,[rsp+50]
        mov       edx,[rsp+84]
-       call      qword ptr [4708]; Silk.NET.Maths.Scalar.Multiply[[System.Byte, System.Private.CoreLib]](Byte, Byte)
+       call      qword ptr [7FF7D56EEB20]; Silk.NET.Maths.Scalar.Multiply[[System.Byte, System.Private.CoreLib]](Byte, Byte)
        mov       r13d,eax
        mov       ecx,[rsp+4C]
        mov       edx,[rsp+84]
-       call      qword ptr [4708]; Silk.NET.Maths.Scalar.Multiply[[System.Byte, System.Private.CoreLib]](Byte, Byte)
+       call      qword ptr [7FF7D56EEB20]; Silk.NET.Maths.Scalar.Multiply[[System.Byte, System.Private.CoreLib]](Byte, Byte)
        mov       [rsp+0BC],eax
        mov       ecx,[rsp+48]
        mov       edx,[rsp+84]
-       call      qword ptr [4708]; Silk.NET.Maths.Scalar.Multiply[[System.Byte, System.Private.CoreLib]](Byte, Byte)
+       call      qword ptr [7FF7D56EEB20]; Silk.NET.Maths.Scalar.Multiply[[System.Byte, System.Private.CoreLib]](Byte, Byte)
        mov       [rsp+0B8],eax
        xor       ecx,ecx
        mov       [rsp+0B0],ecx
        mov       ecx,[rsp+44]
        mov       edx,[rsp+84]
-       call      qword ptr [4708]; Silk.NET.Maths.Scalar.Multiply[[System.Byte, System.Private.CoreLib]](Byte, Byte)
+       call      qword ptr [7FF7D56EEB20]; Silk.NET.Maths.Scalar.Multiply[[System.Byte, System.Private.CoreLib]](Byte, Byte)
        mov       [rsp+20],eax
        lea       rcx,[rsp+0B0]
        mov       edx,r13d
        mov       r8d,[rsp+0BC]
        mov       r9d,[rsp+0B8]
-       call      qword ptr [7BA0]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]]..ctor(Byte, Byte, Byte, Byte)
+       call      qword ptr [7FF7D56EEE68]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]]..ctor(Byte, Byte, Byte, Byte)
        mov       ecx,[rsp+200]
        mov       edx,[rsp+0B0]
-       call      qword ptr [4588]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Addition(Silk.NET.Maths.Vector4D`1<Byte>, Silk.NET.Maths.Vector4D`1<Byte>)
+       call      qword ptr [7FF7D56EE9A0]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Addition(Silk.NET.Maths.Vector4D`1<Byte>, Silk.NET.Maths.Vector4D`1<Byte>)
        mov       [rsp+1F8],eax
        mov       r13d,[rsp+3C]
        mov       ecx,r13d
@@ -707,11 +707,11 @@ M00_L00:
        shl       edx,18
        or        ecx,edx
        mov       edx,[rsp+80]
-       call      qword ptr [7F78]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Multiply(Silk.NET.Maths.Vector4D`1<Byte>, Byte)
+       call      qword ptr [7FF7D56EEE80]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Multiply(Silk.NET.Maths.Vector4D`1<Byte>, Byte)
        mov       [rsp+1F0],eax
        mov       ecx,[rsp+1F8]
        mov       edx,[rsp+1F0]
-       call      qword ptr [4588]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Addition(Silk.NET.Maths.Vector4D`1<Byte>, Silk.NET.Maths.Vector4D`1<Byte>)
+       call      qword ptr [7FF7D56EE9A0]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Addition(Silk.NET.Maths.Vector4D`1<Byte>, Silk.NET.Maths.Vector4D`1<Byte>)
        mov       [rsp+1E8],eax
        mov       ecx,r15d
        shl       ecx,8
@@ -725,7 +725,7 @@ M00_L00:
        shl       edx,18
        or        ecx,edx
        mov       edx,[rsp+7C]
-       call      qword ptr [7F78]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Multiply(Silk.NET.Maths.Vector4D`1<Byte>, Byte)
+       call      qword ptr [7FF7D56EEE80]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Multiply(Silk.NET.Maths.Vector4D`1<Byte>, Byte)
        mov       [rsp+1E0],eax
        mov       ecx,r14d
        shl       ecx,8
@@ -738,11 +738,11 @@ M00_L00:
        shl       edx,18
        or        ecx,edx
        mov       edx,[rsp+78]
-       call      qword ptr [7F78]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Multiply(Silk.NET.Maths.Vector4D`1<Byte>, Byte)
+       call      qword ptr [7FF7D56EEE80]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Multiply(Silk.NET.Maths.Vector4D`1<Byte>, Byte)
        mov       [rsp+1D8],eax
        mov       ecx,[rsp+1E0]
        mov       edx,[rsp+1D8]
-       call      qword ptr [4588]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Addition(Silk.NET.Maths.Vector4D`1<Byte>, Silk.NET.Maths.Vector4D`1<Byte>)
+       call      qword ptr [7FF7D56EE9A0]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Addition(Silk.NET.Maths.Vector4D`1<Byte>, Silk.NET.Maths.Vector4D`1<Byte>)
        mov       [rsp+1D0],eax
        mov       ecx,[rsp+4C]
        mov       edx,ecx
@@ -759,38 +759,38 @@ M00_L00:
        mov       ecx,r10d
        or        ecx,edx
        mov       edx,[rsp+74]
-       call      qword ptr [7F78]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Multiply(Silk.NET.Maths.Vector4D`1<Byte>, Byte)
+       call      qword ptr [7FF7D56EEE80]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Multiply(Silk.NET.Maths.Vector4D`1<Byte>, Byte)
        mov       [rsp+1C8],eax
        mov       ecx,[rsp+1D0]
        mov       edx,[rsp+1C8]
-       call      qword ptr [4588]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Addition(Silk.NET.Maths.Vector4D`1<Byte>, Silk.NET.Maths.Vector4D`1<Byte>)
+       call      qword ptr [7FF7D56EE9A0]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Addition(Silk.NET.Maths.Vector4D`1<Byte>, Silk.NET.Maths.Vector4D`1<Byte>)
        mov       [rsp+1C0],eax
        mov       ecx,[rsp+40]
        mov       edx,[rsp+70]
-       call      qword ptr [4708]; Silk.NET.Maths.Scalar.Multiply[[System.Byte, System.Private.CoreLib]](Byte, Byte)
+       call      qword ptr [7FF7D56EEB20]; Silk.NET.Maths.Scalar.Multiply[[System.Byte, System.Private.CoreLib]](Byte, Byte)
        mov       [rsp+0AC],eax
        mov       ecx,r13d
        mov       edx,[rsp+70]
-       call      qword ptr [4708]; Silk.NET.Maths.Scalar.Multiply[[System.Byte, System.Private.CoreLib]](Byte, Byte)
+       call      qword ptr [7FF7D56EEB20]; Silk.NET.Maths.Scalar.Multiply[[System.Byte, System.Private.CoreLib]](Byte, Byte)
        mov       [rsp+0A8],eax
        mov       ecx,[rsp+38]
        mov       edx,[rsp+70]
-       call      qword ptr [4708]; Silk.NET.Maths.Scalar.Multiply[[System.Byte, System.Private.CoreLib]](Byte, Byte)
+       call      qword ptr [7FF7D56EEB20]; Silk.NET.Maths.Scalar.Multiply[[System.Byte, System.Private.CoreLib]](Byte, Byte)
        mov       [rsp+0A4],eax
        xor       ecx,ecx
        mov       [rsp+98],ecx
        mov       ecx,[rsp+34]
        mov       edx,[rsp+70]
-       call      qword ptr [4708]; Silk.NET.Maths.Scalar.Multiply[[System.Byte, System.Private.CoreLib]](Byte, Byte)
+       call      qword ptr [7FF7D56EEB20]; Silk.NET.Maths.Scalar.Multiply[[System.Byte, System.Private.CoreLib]](Byte, Byte)
        mov       [rsp+20],eax
        lea       rcx,[rsp+98]
        mov       edx,[rsp+0AC]
        mov       r8d,[rsp+0A8]
        mov       r9d,[rsp+0A4]
-       call      qword ptr [7BA0]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]]..ctor(Byte, Byte, Byte, Byte)
+       call      qword ptr [7FF7D56EEE68]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]]..ctor(Byte, Byte, Byte, Byte)
        mov       ecx,[rsp+1C0]
        mov       edx,[rsp+98]
-       call      qword ptr [4588]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Addition(Silk.NET.Maths.Vector4D`1<Byte>, Silk.NET.Maths.Vector4D`1<Byte>)
+       call      qword ptr [7FF7D56EE9A0]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Addition(Silk.NET.Maths.Vector4D`1<Byte>, Silk.NET.Maths.Vector4D`1<Byte>)
        mov       [rsp+1B8],eax
        shl       r15d,8
        mov       ecx,[rsp+5C]
@@ -801,7 +801,7 @@ M00_L00:
        shl       ebx,18
        or        ecx,ebx
        mov       edx,[rsp+6C]
-       call      qword ptr [7F78]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Multiply(Silk.NET.Maths.Vector4D`1<Byte>, Byte)
+       call      qword ptr [7FF7D56EEE80]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Multiply(Silk.NET.Maths.Vector4D`1<Byte>, Byte)
        mov       [rsp+1B0],eax
        shl       r14d,8
        or        r14d,r12d
@@ -812,11 +812,11 @@ M00_L00:
        shl       ebx,18
        or        ecx,ebx
        mov       edx,[rsp+68]
-       call      qword ptr [7F78]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Multiply(Silk.NET.Maths.Vector4D`1<Byte>, Byte)
+       call      qword ptr [7FF7D56EEE80]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Multiply(Silk.NET.Maths.Vector4D`1<Byte>, Byte)
        mov       [rsp+1A8],eax
        mov       ecx,[rsp+1B0]
        mov       edx,[rsp+1A8]
-       call      qword ptr [4588]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Addition(Silk.NET.Maths.Vector4D`1<Byte>, Silk.NET.Maths.Vector4D`1<Byte>)
+       call      qword ptr [7FF7D56EE9A0]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Addition(Silk.NET.Maths.Vector4D`1<Byte>, Silk.NET.Maths.Vector4D`1<Byte>)
        mov       [rsp+1A0],eax
        mov       ebx,[rsp+4C]
        shl       ebx,8
@@ -830,11 +830,11 @@ M00_L00:
        shl       ebx,18
        or        ecx,ebx
        mov       edx,[rsp+64]
-       call      qword ptr [7F78]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Multiply(Silk.NET.Maths.Vector4D`1<Byte>, Byte)
+       call      qword ptr [7FF7D56EEE80]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Multiply(Silk.NET.Maths.Vector4D`1<Byte>, Byte)
        mov       [rsp+198],eax
        mov       ecx,[rsp+1A0]
        mov       edx,[rsp+198]
-       call      qword ptr [4588]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Addition(Silk.NET.Maths.Vector4D`1<Byte>, Silk.NET.Maths.Vector4D`1<Byte>)
+       call      qword ptr [7FF7D56EE9A0]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Addition(Silk.NET.Maths.Vector4D`1<Byte>, Silk.NET.Maths.Vector4D`1<Byte>)
        mov       [rsp+190],eax
        shl       r13d,8
        mov       ebx,[rsp+40]
@@ -847,13 +847,13 @@ M00_L00:
        shl       ebx,18
        or        ecx,ebx
        mov       edx,[rsp+60]
-       call      qword ptr [7F78]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Multiply(Silk.NET.Maths.Vector4D`1<Byte>, Byte)
+       call      qword ptr [7FF7D56EEE80]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Multiply(Silk.NET.Maths.Vector4D`1<Byte>, Byte)
        mov       [rsp+188],eax
        vxorps    xmm0,xmm0,xmm0
        vmovups   [rsp+178],xmm0
        mov       ecx,[rsp+190]
        mov       edx,[rsp+188]
-       call      qword ptr [4588]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Addition(Silk.NET.Maths.Vector4D`1<Byte>, Silk.NET.Maths.Vector4D`1<Byte>)
+       call      qword ptr [7FF7D56EE9A0]; Silk.NET.Maths.Vector4D`1[[System.Byte, System.Private.CoreLib]].op_Addition(Silk.NET.Maths.Vector4D`1<Byte>, Silk.NET.Maths.Vector4D`1<Byte>)
        mov       [rsp+20],eax
        mov       ebx,[rsp+0F8]
        shl       ebx,8
@@ -869,9 +869,9 @@ M00_L00:
        lea       rcx,[rsp+178]
        mov       r8d,[rsp+1E8]
        mov       r9d,[rsp+1B8]
-       call      qword ptr [46F0]; Silk.NET.Maths.Matrix4X4`1[[System.Byte, System.Private.CoreLib]]..ctor(Silk.NET.Maths.Vector4D`1<Byte>, Silk.NET.Maths.Vector4D`1<Byte>, Silk.NET.Maths.Vector4D`1<Byte>, Silk.NET.Maths.Vector4D`1<Byte>)
+       call      qword ptr [7FF7D56EEB08]; Silk.NET.Maths.Matrix4X4`1[[System.Byte, System.Private.CoreLib]]..ctor(Silk.NET.Maths.Vector4D`1<Byte>, Silk.NET.Maths.Vector4D`1<Byte>, Silk.NET.Maths.Vector4D`1<Byte>, Silk.NET.Maths.Vector4D`1<Byte>)
        cmp       esi,[rdi+8]
-       jae       short 000000000000566D
+       jae       short M00_L01
        mov       rax,rsi
        shl       rax,4
        vmovups   xmm0,[rsp+178]
@@ -879,7 +879,7 @@ M00_L00:
        inc       esi
        cmp       esi,1869F
        mov       rbx,[rsp+250]
-       jl        near ptr 0000000000004C98
+       jl        near ptr M00_L00
        add       rsp,208
        pop       rbx
        pop       rbp
@@ -891,7 +891,7 @@ M00_L00:
        pop       r15
        ret
 M00_L01:
-       call      0000000000001620
+       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
        int       3
 ; Total bytes of code 2547
 
@@ -990,7 +990,7 @@ M00_L01:
 ```
 
 ```assembly
-; System.Numerics.Bench.BaseStressMatrix4X4`1[[System.Byte, System.Private.CoreLib]].Transpose()
+; System.Numerics.Bench.StressMatrix4X4I`1[[System.Byte, System.Private.CoreLib]].Transpose()
        push      r15
        push      r14
        push      r13
@@ -1071,4 +1071,163 @@ M00_L01:
        call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
        int       3
 ; Total bytes of code 281
+```
+
+```assembly
+; System.Numerics.Bench.StressMatrix4X4I`1[[System.Byte, System.Private.CoreLib]].Determinant()
+       push      rdi
+       push      rsi
+       push      rbx
+       sub       rsp,20
+       mov       rbx,rcx
+       mov       rcx,1F53FC00BF0
+       mov       rsi,[rcx]
+       xor       edi,edi
+M00_L00:
+       mov       rcx,[rbx+8]
+       cmp       edi,[rcx+8]
+       jae       short M00_L01
+       mov       rax,rdi
+       shl       rax,4
+       lea       rcx,[rcx+rax+10]
+       call      qword ptr [7FF7D56EE958]; Silk.NET.Maths.Matrix4X4`1[[System.Byte, System.Private.CoreLib]].GetDeterminant()
+       mov       [rsi+rdi+10],al
+       inc       edi
+       cmp       edi,186A0
+       jl        short M00_L00
+       add       rsp,20
+       pop       rbx
+       pop       rsi
+       pop       rdi
+       ret
+M00_L01:
+       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
+       int       3
+; Total bytes of code 80
+
+; Silk.NET.Maths.Matrix4X4`1[[System.Byte, System.Private.CoreLib]].GetDeterminant()
+       push      r15
+       push      r14
+       push      r13
+       push      r12
+       push      rdi
+       push      rsi
+       push      rbp
+       push      rbx
+       sub       rsp,18
+       movzx     eax,byte ptr [rcx]
+       movzx     edx,byte ptr [rcx+1]
+       mov       [rsp+14],edx
+       movzx     r8d,byte ptr [rcx+2]
+       mov       [rsp+10],r8d
+       movzx     r10d,byte ptr [rcx+3]
+       mov       [rsp+0C],r10d
+       movzx     r9d,byte ptr [rcx+4]
+       movzx     r11d,byte ptr [rcx+5]
+       movzx     ebx,byte ptr [rcx+6]
+       movzx     esi,byte ptr [rcx+7]
+       movzx     edi,byte ptr [rcx+8]
+       movzx     ebp,byte ptr [rcx+9]
+       movzx     r14d,byte ptr [rcx+0A]
+       movzx     r15d,byte ptr [rcx+0B]
+       movzx     r13d,byte ptr [rcx+0C]
+       movzx     r12d,byte ptr [rcx+0D]
+       movzx     r10d,byte ptr [rcx+0E]
+       movzx     ecx,byte ptr [rcx+0F]
+       mov       r8d,r14d
+       imul      r8d,ecx
+       movzx     r8d,r8b
+       mov       edx,r15d
+       imul      edx,r10d
+       sub       r8d,edx
+       movzx     edx,r8b
+       mov       [rsp+8],edx
+       mov       r8d,ebp
+       imul      r8d,ecx
+       movzx     r8d,r8b
+       mov       edx,r15d
+       imul      edx,r12d
+       sub       r8d,edx
+       movzx     edx,r8b
+       mov       [rsp+4],edx
+       mov       r8d,ebp
+       imul      r8d,r10d
+       movzx     r8d,r8b
+       mov       edx,r14d
+       imul      edx,r12d
+       sub       r8d,edx
+       movzx     edx,r8b
+       imul      ecx,edi
+       movzx     ecx,cl
+       imul      r15d,r13d
+       sub       ecx,r15d
+       movzx     ecx,cl
+       imul      r10d,edi
+       movzx     r8d,r10b
+       imul      r14d,r13d
+       sub       r8d,r14d
+       movzx     r8d,r8b
+       imul      edi,r12d
+       movzx     r10d,dil
+       imul      ebp,r13d
+       sub       r10d,ebp
+       movzx     r10d,r10b
+       mov       edi,[rsp+8]
+       mov       ebp,r11d
+       imul      ebp,edi
+       movzx     ebp,bpl
+       mov       r14d,[rsp+4]
+       mov       r15d,ebx
+       imul      r15d,r14d
+       sub       ebp,r15d
+       movzx     ebp,bpl
+       mov       r15d,esi
+       imul      r15d,edx
+       add       ebp,r15d
+       imul      eax,ebp
+       movzx     eax,al
+       imul      edi,r9d
+       movzx     edi,dil
+       mov       ebp,ebx
+       imul      ebp,ecx
+       sub       edi,ebp
+       movzx     edi,dil
+       mov       ebp,esi
+       imul      ebp,r8d
+       add       edi,ebp
+       imul      edi,[rsp+14]
+       sub       eax,edi
+       movzx     eax,al
+       imul      r14d,r9d
+       movzx     edi,r14b
+       imul      ecx,r11d
+       sub       edi,ecx
+       movzx     ecx,dil
+       imul      esi,r10d
+       add       ecx,esi
+       imul      ecx,[rsp+10]
+       movzx     ecx,cl
+       imul      edx,r9d
+       movzx     edx,dl
+       imul      r8d,r11d
+       sub       edx,r8d
+       movzx     edx,dl
+       imul      r10d,ebx
+       add       edx,r10d
+       imul      edx,[rsp+0C]
+       sub       ecx,edx
+       movzx     ecx,cl
+       add       eax,ecx
+       movzx     eax,al
+       add       rsp,18
+       pop       rbx
+       pop       rbp
+       pop       rsi
+       pop       rdi
+       pop       r12
+       pop       r13
+       pop       r14
+       pop       r15
+       ret
+; Total bytes of code 416
 ```

@@ -2,27 +2,27 @@ namespace System.Numerics;
 
 public partial struct Rect<T>
 {
-    private static Vec4<T> inverse = new(-T.One, -T.One, T.One, T.One);
+    private static Vec4<T> inv = new(T.One, T.One, -T.One, -T.One);
 
     [MethodImpl(AggressiveInlining)]
-    internal static T Area(Vec4<T> rect)
+    internal static T Area(Vec4<T> r)
     {
-        var size = rect.ZWXY() - rect;
+        var s = r.ZWXY() - r;
 
-        size *= size.YYWW();
+        s *= s.YYYY();
 
-        return SizeOf<T>() == 4 ? size.As128()[0] : size.As256()[0];
+        return SizeOf<T>() == 4 ? s.As128()[0] : s.As256()[0];
     }
 
     [MethodImpl(AggressiveInlining)]
-    internal static bool Contains(Vec4<T> a, Vec4<T> b) => b * inverse <= a * inverse;
+    internal static bool Contains(Vec4<T> a, Vec4<T> b) => a * inv <= b * inv;
 
     [MethodImpl(AggressiveInlining)]
-    internal static bool Intersects(Vec4<T> a, Vec4<T> b) => a.ZWXY() * inverse <= b * inverse;
+    internal static bool ContainsExclusive(Vec4<T> a, Vec4<T> b) => a * inv < b * inv;
 
     [MethodImpl(AggressiveInlining)]
-    internal static bool ContainsExclusive(Vec4<T> a, Vec4<T> b) => b * inverse < a * inverse;
+    internal static bool Overlaps(Vec4<T> a, Vec4<T> b) => a * inv <= b.ZWXY() * inv;
 
     [MethodImpl(AggressiveInlining)]
-    internal static bool IntersectsExclusive(Vec4<T> a, Vec4<T> b) => a.ZWXY() * inverse < b * inverse;
+    internal static bool OverlapsExclusive(Vec4<T> a, Vec4<T> b) => a * inv < b.ZWXY() * inv;
 }
