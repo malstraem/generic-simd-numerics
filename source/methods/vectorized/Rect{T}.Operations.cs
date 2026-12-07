@@ -25,4 +25,68 @@ public partial struct Rect<T>
 
     [MethodImpl(AggressiveInlining)]
     internal static bool OverlapsExclusive(Vec4<T> a, Vec4<T> b) => a * inv < b.ZWXY() * inv;
+
+    [MethodImpl(AggressiveInlining)]
+    internal static bool Intersects(Vec4<T> a, Vec4<T> b)
+    {
+        if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+        {
+            Vector128<T>
+            l = (a * inv).As128(),
+            r = (b.ZWXY() * inv).As128();
+
+            var overlap = Vector128.LessThanOrEqual(l, r);
+
+            r = (b * inv).As128();
+
+            var xmm = Vector128.LessThan(l, r);
+            xmm = Vector128.Xor(xmm, xmm.Vec4().ZWXY().As128());
+
+            xmm = Vector128.BitwiseOr(Vector128.Equals(l, r), xmm);
+
+            return Vector128.AllWhereAllBitsSet(Vector128.BitwiseAnd(xmm, overlap));
+        }
+        Vector256<T>
+        l1 = (a * inv).As256(),
+        r1 = (b.ZWXY() * inv).As256();
+
+        var overlap1 = Vector256.LessThanOrEqual(l1, r1);
+
+        r1 = (b * inv).As256();
+
+        var noContains1 = Vector256.LessThan(l1, r1);
+        noContains1 = Vector256.Xor(noContains1, noContains1.Vec4().ZWXY().As256());
+
+        noContains1 = Vector256.BitwiseOr(Vector256.Equals(l1, r1), noContains1);
+
+        return Vector256.AllWhereAllBitsSet(Vector256.BitwiseAnd(noContains1, overlap1));
+    }
+
+    [MethodImpl(AggressiveInlining)]
+    internal static bool IntersectsExclusive(Vec4<T> a, Vec4<T> b)
+    {
+        if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+        {
+            var vec = (a * inv).As128();
+
+            var overlap = (b.ZWXY() * inv).As128();
+            overlap = Vector128.LessThan(vec, overlap);
+
+            var noContains = (b * inv).As128();
+            noContains = Vector128.LessThan(vec, noContains);
+            noContains = Vector128.Xor(noContains, noContains.Vec4().ZWXY().As128());
+
+            return Vector128.AllWhereAllBitsSet(Vector128.BitwiseAnd(noContains, overlap));
+        }
+        var vec1 = (a * inv).As256();
+
+        var overlap1 = (b.ZWXY() * inv).As256();
+        overlap1 = Vector256.LessThan(vec1, overlap1);
+
+        var noContains1 = (b * inv).As256();
+        noContains1 = Vector256.LessThan(vec1, noContains1);
+        noContains1 = Vector256.Xor(noContains1, noContains1.Vec4().ZWXY().As256());
+
+        return Vector256.AllWhereAllBitsSet(Vector256.BitwiseAnd(noContains1, overlap1));
+    }
 }

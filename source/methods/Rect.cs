@@ -78,9 +78,25 @@ public static class Rect
         }
 
         [MethodImpl(AggressiveInlining)]
-        public bool Intersects(Rect<T> b) => Overlaps(a, b) && !Contains(a, b) && !Contains(b, a);
+        public bool Intersects(Rect<T> b)
+        {
+            if ((SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated && typeof(T) != typeof(uint))
+             || (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated && typeof(T) != typeof(ulong)))
+            {
+                return Rect<T>.Intersects(a.Vec4(), b.Vec4());
+            }
+            return Overlaps(a, b) && !ContainsExclusive(a, b) && !ContainsExclusive(b, a);
+        }
 
         [MethodImpl(AggressiveInlining)]
-        public bool IntersectsExclusive(Rect<T> b) => OverlapsExclusive(a, b) && !Contains(a, b) && !Contains(b, a);
+        public bool IntersectsExclusive(Rect<T> b)
+        {
+            if ((SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated && typeof(T) != typeof(uint))
+             || (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated && typeof(T) != typeof(ulong)))
+            {
+                return Rect<T>.IntersectsExclusive(a.Vec4(), b.Vec4());
+            }
+            return OverlapsExclusive(a, b) && !Contains(a, b) && !Contains(b, a);
+        }
     }
 }

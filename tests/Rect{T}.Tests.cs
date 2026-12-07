@@ -34,7 +34,7 @@ public class RectBase<T>
        b = new(new(T.CreateChecked(7)), new(T.CreateChecked(10)));
 
     // checks commutative behavior with exclusive version
-    private static async Task Commutative(
+    private static async Task Commutative(Func<bool, bool, bool, bool> predicate,
         Rect<T> a, Rect<T> b,
         Func<Rect<T>, Rect<T>, bool> f,
         Func<Rect<T>, Rect<T>, bool> ex,
@@ -49,7 +49,7 @@ public class RectBase<T>
 
         await Assert.That(resultExclusive).IsEqualTo(ex(b, a));
 
-        await Assert.That(edge ^ a == b ^ (result == resultExclusive)).IsTrue();
+        await Assert.That(predicate(edge, result, resultExclusive)).IsTrue();
     }
 
     [Test, DisplayName("overlaps")]
@@ -62,23 +62,25 @@ public class RectBase<T>
 
         b = (b.Vec4() + sY).Rect();
 
-        await Commutative(a, b, f, ex);
+        await Commutative(Predicate, a, b, f, ex);
 
         b = (b.Vec4() - sX * T.CreateChecked(2)).Rect();
 
-        await Commutative(a, b, f, ex);
+        await Commutative(Predicate, a, b, f, ex);
 
         b = (b.Vec4() - sY * T.CreateChecked(3)).Rect();
 
-        await Commutative(a, b, f, ex);
+        await Commutative(Predicate, a, b, f, ex);
 
         b = (b.Vec4() - sX * T.CreateChecked(4)).Rect();
 
-        await Commutative(a, b, f, ex, expected: false, edge: false);
+        await Commutative(Predicate, a, b, f, ex, expected: false, edge: false);
 
         b = new(new(T.CreateChecked(6)), new(T.CreateChecked(7)));
 
-        await Commutative(a, b, f, ex, edge: false);
+        await Commutative(Predicate, a, b, f, ex, edge: false);
+
+        bool Predicate(bool edge, bool inclusive, bool exclusive) => edge ^ a == b ^ (inclusive == exclusive);
     }
 
     [Test, DisplayName("intersects")]
@@ -91,23 +93,25 @@ public class RectBase<T>
 
         b = (b.Vec4() + sY).Rect();
 
-        await Commutative(a, b, f, ex);
+        await Commutative(Predicate, a, b, f, ex);
 
         b = (b.Vec4() - sX * T.CreateChecked(2)).Rect();
 
-        await Commutative(a, b, f, ex);
+        await Commutative(Predicate, a, b, f, ex);
 
         b = (b.Vec4() - sY * T.CreateChecked(3)).Rect();
 
-        await Commutative(a, b, f, ex, expected: false);
+        await Commutative(Predicate, a, b, f, ex);
 
         b = (b.Vec4() - sX * T.CreateChecked(4)).Rect();
 
-        await Commutative(a, b, f, ex, expected: false, edge: false);
+        await Commutative(Predicate, a, b, f, ex, expected: false, edge: false);
 
         b = new(new(T.CreateChecked(6)), new(T.CreateChecked(7)));
 
-        await Commutative(a, b, f, ex, expected: false, edge: false);
+        await Commutative(Predicate, a, b, f, ex, expected: false, edge: false);
+
+        static bool Predicate(bool edge, bool inclusive, bool exclusive) => edge ^ (inclusive == exclusive);
     }
 
     [Test, DisplayName("contains")]
