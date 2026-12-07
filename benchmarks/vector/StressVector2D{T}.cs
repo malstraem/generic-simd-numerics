@@ -4,6 +4,44 @@ using Silk.NET.Maths;
 
 namespace System.Numerics.Bench;
 
+[GenericTypeArguments(typeof(int), typeof(float))]
+[GenericTypeArguments(typeof(int), typeof(double))]
+[GenericTypeArguments(typeof(float), typeof(double))]
+public class StressConversionVec2D<T1, T2> : BaseBench<T1>
+    where T1 : unmanaged, INumber<T1>
+    where T2 : unmanaged, INumber<T2>
+{
+    private static readonly Vector2D<T1>[] vecs = new Vector2D<T1>[Count];
+
+    private static readonly Vector2D<T2>[] converted = new Vector2D<T2>[Count];
+
+    public StressConversionVec2D()
+    {
+        var t1 = Vec2<T1>.Gen(T1.One).Silk();
+        var t2 = t1.As<T2>();
+
+        for (int i = 0; i < Count; i++)
+        {
+            vecs[i] = t1;
+            converted[i] = t2;
+        }
+    }
+
+    [Benchmark]
+    public void Convert()
+    {
+        for (int i = 0; i < Count; i++)
+            converted[i] = vecs[i].As<T2>();
+    }
+
+    [Benchmark]
+    public void Back()
+    {
+        for (int i = 0; i < Count; i++)
+            vecs[i] = converted[i].As<T1>();
+    }
+}
+
 [GenericTypeArguments(typeof(float))]
 [GenericTypeArguments(typeof(double))]
 public class StressVector2D<T> : StressVector2DI<T>
@@ -52,15 +90,14 @@ public class StressVector2DI<T> : StressVector2DUI<T>
     }
 }
 
-[GenericTypeArguments(typeof(byte))]
-[GenericTypeArguments(typeof(ushort))]
-[GenericTypeArguments(typeof(uint))]
-[GenericTypeArguments(typeof(ulong))]
+//[GenericTypeArguments(typeof(byte))]
+//[GenericTypeArguments(typeof(ushort))]
+//[GenericTypeArguments(typeof(uint))]
+//[GenericTypeArguments(typeof(ulong))]
 public class StressVector2DUI<T> : BaseBench<T>
     where T : unmanaged, INumber<T>
 {
-    protected static readonly Vector2D<T>[] vecs = new Vector2D<T>[Count],
-                                            @out = new Vector2D<T>[Count];
+    protected static readonly Vector2D<T>[] vecs = new Vector2D<T>[Count], @out = new Vector2D<T>[Count];
 
     public StressVector2DUI()
     {

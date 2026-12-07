@@ -7,8 +7,8 @@ namespace System.Numerics.Bench;
 public class StressQuat<T> : BaseBench<T>
     where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>
 {
-    private readonly Quat<T>[] quats = new Quat<T>[Count],
-                               @out = new Quat<T>[Count];
+    private static readonly Quat<T>[] quats = new Quat<T>[Count], @out = new Quat<T>[Count];
+
     public StressQuat()
     {
         // force spherical slerp way

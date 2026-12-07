@@ -4,14 +4,12 @@ namespace System.Numerics.Bench;
 
 public class StressMatrix4x4 : BaseBench<float>
 {
-    private readonly Quaternion[] quats = new Quaternion[Count];
+    private static readonly Quaternion[] quats = new Quaternion[Count];
 
-    private readonly Vector3[] scales = new Vector3[Count],
-                               positions = new Vector3[Count];
+    private static readonly Vector3[] scales = new Vector3[Count], posits = new Vector3[Count];
 
-    private readonly Matrix4x4[] mats = new Matrix4x4[Count],
-                                 @out = new Matrix4x4[Count],
-                                 inverts = new Matrix4x4[Count];
+    private static readonly Matrix4x4[] mats = new Matrix4x4[Count], @out = new Matrix4x4[Count], invs = new Matrix4x4[Count];
+
     public StressMatrix4x4()
     {
         var m = Mat44<float>.Gen(1f).System();
@@ -30,8 +28,8 @@ public class StressMatrix4x4 : BaseBench<float>
             mats[i] = m;
             quats[i] = q;
             scales[i] = v;
-            positions[i] = v;
-            inverts[i] = invert;
+            posits[i] = v;
+            invs[i] = invert;
         }
     }
 
@@ -74,7 +72,7 @@ public class StressMatrix4x4 : BaseBench<float>
     public void Invert()
     {
         for (int i = 0; i < Count; i++)
-            _ = Matrix4x4.Invert(inverts[i], out @out[i]);
+            _ = Matrix4x4.Invert(invs[i], out @out[i]);
     }
 
     [Benchmark]
@@ -95,6 +93,6 @@ public class StressMatrix4x4 : BaseBench<float>
     public void Affine()
     {
         for (int i = 0; i < Count; i++)
-            @out[i] = Matrix4x4.CreateFromQuaternion(quats[i]) * Matrix4x4.CreateScale(scales[i]) * Matrix4x4.CreateTranslation(positions[i]);
+            @out[i] = Matrix4x4.CreateFromQuaternion(quats[i]) * Matrix4x4.CreateScale(scales[i]) * Matrix4x4.CreateTranslation(posits[i]);
     }
 }

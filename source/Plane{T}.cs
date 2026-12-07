@@ -16,6 +16,11 @@ public partial struct Plane<T>(Vec3<T> normal, T distance) : IEquatable<Plane<T>
     [MethodImpl(AggressiveInlining)]
     public static bool operator !=(Plane<T> a, Plane<T> b) => Planes.NotEqual(a, b);
 
+    [MethodImpl(AggressiveInlining)]
+    public readonly Plane<T2> As<T2>()
+        where T2 : unmanaged, IFloatingPoint<T2>, IRootFunctions<T2>, ITrigonometricFunctions<T2>
+            => Planes.As<T, T2>(this);
+
     public readonly bool Equals(Plane<T> other) => this == other;
 
     public override readonly bool Equals(object? obj) => (obj is Plane<T> other) && this == other;

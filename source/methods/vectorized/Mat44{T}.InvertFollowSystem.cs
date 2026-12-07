@@ -51,8 +51,8 @@ public static partial class Mat44
         w = xzt.ZipUpper(ywt);
 
         Vec4<T>
-        v0 = z.XXYY(), v1 = w.ZWZW(),
-        v2 = x.XXYY(), v3 = y.ZWZW(),
+        v0 = z.XXYY, v1 = w.ZWZW,
+        v2 = x.XXYY, v3 = y.ZWZW,
 
         v4 = z.UnzipEven(x),
         v5 = w.UnzipOdd(y),
@@ -65,8 +65,8 @@ public static partial class Mat44
 
         c0, c1, c2, c3, c4, c5, c6, c7;
 
-        v0 = z.ZWZW(); v1 = w.XXYY();
-        v2 = x.ZWZW(); v3 = y.XXYY();
+        v0 = z.ZWZW; v1 = w.XXYY;
+        v2 = x.ZWZW; v3 = y.XXYY;
 
         v4 = z.UnzipOdd(x);
         v5 = w.UnzipEven(y);
@@ -82,8 +82,8 @@ public static partial class Mat44
         v5 = Permute(v7, d1, 2, 0, 3, 0);
         v7 = Permute(v7, d1, 1, 2, 1, 2);
 
-        v0 = y.YZXY(); v2 = x.ZXYX();
-        v4 = w.YZXY(); v6 = z.ZXYX();
+        v0 = y.YZXY; v2 = x.ZXYX;
+        v4 = w.YZXY; v6 = z.ZXYX;
 
         c0 = v0 * v1; c2 = v2 * v3;
         c4 = v4 * v5; c6 = v6 * v7;
@@ -95,21 +95,21 @@ public static partial class Mat44
         v5 = Permute(d1, v7, 3, 0, 1, 2);
         v7 = Permute(d1, v7, 2, 1, 2, 0);
 
-        v0 = y.ZWYZ(); v2 = x.WZWY();
-        v4 = w.ZWYZ(); v6 = z.WZWY();
+        v0 = y.ZWYZ; v2 = x.WZWY;
+        v4 = w.ZWYZ; v6 = z.WZWY;
 
         c0 = v0.Estimate(-v1, c0);
         c2 = v2.Estimate(-v3, c2);
         c4 = v4.Estimate(-v5, c4);
         c6 = v6.Estimate(-v7, c6);
 
-        v1 = Permute(d0, d2, 2, 2, 0, 1).XWZX();
-        v3 = Permute(d0, d2, 0, 3, 0, 1).WXYZ();
-        v5 = Permute(d1, d2, 2, 2, 2, 3).XWZX();
-        v7 = Permute(d1, d2, 0, 3, 2, 3).WXYZ();
+        v1 = Permute(d0, d2, 2, 2, 0, 1).XWZX;
+        v3 = Permute(d0, d2, 0, 3, 0, 1).WXYZ;
+        v5 = Permute(d1, d2, 2, 2, 2, 3).XWZX;
+        v7 = Permute(d1, d2, 0, 3, 2, 3).WXYZ;
 
-        v0 = y.WXWX(); v2 = x.YWXZ();
-        v4 = w.WXWX(); v6 = z.YWXZ();
+        v0 = y.WXWX; v2 = x.YWXZ;
+        v4 = w.WXWX; v6 = z.YWXZ;
 
         v0 *= v1; v2 *= v3;
         v4 *= v5; v6 *= v7;
@@ -119,10 +119,10 @@ public static partial class Mat44
         c5 = c4 - v4; c4 += v4;
         c7 = c6 + v6; c6 -= v6;
 
-        c0 = Permute(c0, c1, 0, 2, 1, 3).XZYW();
-        c2 = Permute(c2, c3, 0, 2, 1, 3).XZYW();
-        c4 = Permute(c4, c5, 0, 2, 1, 3).XZYW();
-        c6 = Permute(c6, c7, 0, 2, 1, 3).XZYW();
+        c0 = Permute(c0, c1, 0, 2, 1, 3).XZYW;
+        c2 = Permute(c2, c3, 0, 2, 1, 3).XZYW;
+        c4 = Permute(c4, c5, 0, 2, 1, 3).XZYW;
+        c6 = Permute(c6, c7, 0, 2, 1, 3).XZYW;
 
         T det = x.Dot(c0);
 

@@ -11,9 +11,9 @@ public class StressConversionVector4D<T1, T2> : BaseBench<T1>
     where T1 : unmanaged, INumber<T1>
     where T2 : unmanaged, INumber<T2>
 {
-    private readonly Vector4D<T1>[] vecs = new Vector4D<T1>[Count];
+    private static readonly Vector4D<T1>[] vecs = new Vector4D<T1>[Count];
 
-    private readonly Vector4D<T2>[] converted = new Vector4D<T2>[Count];
+    private static readonly Vector4D<T2>[] converted = new Vector4D<T2>[Count];
 
     public StressConversionVector4D()
     {
@@ -90,17 +90,16 @@ public class StressVector4DI<T> : StressVector4DUI<T>
     }
 }
 
-[GenericTypeArguments(typeof(byte))]
-[GenericTypeArguments(typeof(ushort))]
-[GenericTypeArguments(typeof(uint))]
-[GenericTypeArguments(typeof(ulong))]
+//[GenericTypeArguments(typeof(byte))]
+//[GenericTypeArguments(typeof(ushort))]
+//[GenericTypeArguments(typeof(uint))]
+//[GenericTypeArguments(typeof(ulong))]
 public class StressVector4DUI<T> : BaseBench<T>
     where T : unmanaged, INumber<T>
 {
-    protected static readonly Vector4D<T>[] vecs = new Vector4D<T>[Count],
-                                            @out = new Vector4D<T>[Count];
-
     private static readonly Matrix4X4<T> m = Mat44<T>.Gen(T.One).Silk();
+
+    protected static readonly Vector4D<T>[] vecs = new Vector4D<T>[Count], @out = new Vector4D<T>[Count];
 
     public StressVector4DUI()
     {

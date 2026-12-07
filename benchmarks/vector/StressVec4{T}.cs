@@ -9,9 +9,9 @@ public class StressConversionVec4<T1, T2> : BaseBench<T1>
     where T1 : unmanaged, INumber<T1>
     where T2 : unmanaged, INumber<T2>
 {
-    private readonly Vec4<T1>[] vecs = new Vec4<T1>[Count];
+    private static readonly Vec4<T1>[] vecs = new Vec4<T1>[Count];
 
-    private readonly Vec4<T2>[] converted = new Vec4<T2>[Count];
+    private static readonly Vec4<T2>[] converted = new Vec4<T2>[Count];
 
     public StressConversionVec4()
     {
@@ -102,17 +102,16 @@ public class StressVec4I<T> : StressVec4UI<T>
     }
 }
 
-[GenericTypeArguments(typeof(byte))]
-[GenericTypeArguments(typeof(ushort))]
-[GenericTypeArguments(typeof(uint))]
-[GenericTypeArguments(typeof(ulong))]
+//[GenericTypeArguments(typeof(byte))]
+//[GenericTypeArguments(typeof(ushort))]
+//[GenericTypeArguments(typeof(uint))]
+//[GenericTypeArguments(typeof(ulong))]
 public class StressVec4UI<T> : BaseBench<T>
     where T : unmanaged, INumber<T>
 {
-    protected static readonly Vec4<T>[] vecs = new Vec4<T>[Count],
-                                        @out = new Vec4<T>[Count];
-
     private static readonly Mat44<T> m = Mat44<T>.Gen(T.One);
+
+    protected static readonly Vec4<T>[] vecs = new Vec4<T>[Count], @out = new Vec4<T>[Count];
 
     public StressVec4UI()
     {
@@ -176,6 +175,13 @@ public class StressVec4UI<T> : BaseBench<T>
     {
         for (int i = 0; i < Count - 1; i++)
             nums[i] = vecs[i].DistanceSquared(vecs[i + 1]);
+    }
+
+    [Benchmark]
+    public void Cross()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            @out[i] = vecs[i].Cross(vecs[i + 1]);
     }
 
     [Benchmark]

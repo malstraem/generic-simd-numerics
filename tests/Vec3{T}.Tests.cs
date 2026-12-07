@@ -6,6 +6,32 @@ namespace System.Numerics.Vec3Tests;
     1) random generation with saving/formatting
     2) provide more edge cases with better way */
 
+[GenerateGenericTest(typeof(int), typeof(float))]
+[GenerateGenericTest(typeof(int), typeof(double))]
+[GenerateGenericTest(typeof(float), typeof(double))]
+public class Vec3Conversion<T1, T2>
+    where T1 : unmanaged, INumber<T1>
+    where T2 : unmanaged, INumber<T2>
+{
+    protected readonly Vec3<T1> v = Vec3<T1>.Gen(T1.One + T1.One);
+
+    [Test]
+    public async Task Convert()
+    {
+        var converted = v.As<T2>();
+
+        var expected = v.Silk().As<T2>().Vec3();
+
+        await Assert.That(converted).IsEqualTo(expected);
+
+        var reverse = converted.As<T1>();
+
+        var reverseExpected = converted.Silk().As<T1>().Vec3();
+
+        await Assert.That(reverse).IsEqualTo(reverseExpected);
+    }
+}
+
 [InheritsTests]
 public class Vec3f32 : Vec3Root<float>;
 
@@ -35,23 +61,6 @@ public class Vec3i64 : Vec3Signed<long>;
 
 [InheritsTests]
 public class Vec3ui64 : Vec3Base<ulong>;
-
-[InheritsTests]
-public abstract class Vec3Signed<T> : Vec3Base<T>
-    where T : unmanaged, INumber<T>, ISignedNumber<T>
-{
-    [Test, DisplayName("abs")]
-    public async Task Abs()
-    {
-        var negative = -a;
-
-        var abs = negative.Abs();
-
-        var expected = Vector3D.Abs((-a).Silk()).Vec3();
-
-        await Assert.That(abs).IsEqualTo(expected);
-    }
-}
 
 [InheritsTests]
 public abstract class Vec3Root<T> : Vec3Base<T>
@@ -95,6 +104,23 @@ public abstract class Vec3Root<T> : Vec3Base<T>
         var expected = Vector3D.SquareRoot(a.Silk()).Vec3();
 
         await Assert.That(root).IsEqualTo(expected);
+    }
+}
+
+[InheritsTests]
+public abstract class Vec3Signed<T> : Vec3Base<T>
+    where T : unmanaged, INumber<T>, ISignedNumber<T>
+{
+    [Test, DisplayName("abs")]
+    public async Task Abs()
+    {
+        var negative = -a;
+
+        var abs = negative.Abs();
+
+        var expected = Vector3D.Abs((-a).Silk()).Vec3();
+
+        await Assert.That(abs).IsEqualTo(expected);
     }
 }
 

@@ -4,8 +4,7 @@ namespace System.Numerics.Bench;
 
 public class StressVector2 : BaseBench<float>
 {
-    private static readonly Vector2[] vecs = new Vector2[Count],
-                                      @out = new Vector2[Count];
+    private static readonly Vector2[] vecs = new Vector2[Count], @out = new Vector2[Count];
 
     public StressVector2()
     {
@@ -44,13 +43,6 @@ public class StressVector2 : BaseBench<float>
     }
 
     [Benchmark]
-    public void Abs()
-    {
-        for (int i = 0; i < Count; i++)
-            @out[i] = Vector2.Abs(vecs[i]);
-    }
-
-    [Benchmark]
     public void Sum()
     {
         for (int i = 0; i < Count; i++)
@@ -76,6 +68,20 @@ public class StressVector2 : BaseBench<float>
     {
         for (int i = 0; i < Count - 1; i++)
             nums[i] = Vector2.DistanceSquared(vecs[i], vecs[i + 1]);
+    }
+
+    [Benchmark]
+    public void Cross()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            nums[i] = Vector2.Cross(vecs[i], vecs[i + 1]);
+    }
+
+    [Benchmark]
+    public void Abs()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = Vector2.Abs(vecs[i]);
     }
 
     [Benchmark]

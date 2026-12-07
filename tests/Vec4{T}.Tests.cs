@@ -6,8 +6,45 @@ namespace System.Numerics.Vec4Tests;
     1) random generation with saving/formatting
     2) provide more edge cases with better way */
 
+[GenerateGenericTest(typeof(int), typeof(float))]
+[GenerateGenericTest(typeof(int), typeof(double))]
+[GenerateGenericTest(typeof(float), typeof(double))]
+public class Vec4Conversion<T1, T2>
+    where T1 : unmanaged, INumber<T1>
+    where T2 : unmanaged, INumber<T2>
+{
+    protected readonly Vec4<T1> v = Vec4<T1>.Gen(T1.One + T1.One);
+
+    [Test]
+    public async Task Convert()
+    {
+        var converted = v.As<T2>();
+
+        var expected = v.Silk().As<T2>().Vec4();
+
+        await Assert.That(converted).IsEqualTo(expected);
+
+        var reverse = converted.As<T1>();
+
+        var reverseExpected = converted.Silk().As<T1>().Vec4();
+
+        await Assert.That(reverse).IsEqualTo(reverseExpected);
+    }
+}
+
 [InheritsTests]
-public class Vec4f32 : Vec4Root<float>;
+public class Vec4f32 : Vec4Root<float>
+{
+    [Test, DisplayName("cross")]
+    public async Task Cross()
+    {
+        var cross = a.Cross(b);
+
+        var expected = Vector4.Cross(a.System(), b.System()).Vec4<float>();
+
+        await Assert.That(cross).IsEqualTo(expected);
+    }
+}
 
 [InheritsTests]
 public class Vec4f64 : Vec4Root<double>;
@@ -78,32 +115,6 @@ public abstract class Vec4Root<T> : Vec4Base<T>
         var expected = Vector4D.SquareRoot(a.Silk()).Vec4();
 
         await Assert.That(root).IsEqualTo(expected);
-    }
-}
-
-[GenerateGenericTest(typeof(int), typeof(float))]
-[GenerateGenericTest(typeof(int), typeof(double))]
-[GenerateGenericTest(typeof(float), typeof(double))]
-public class Vec4Conversion<T1, T2>
-    where T1 : unmanaged, INumber<T1>
-    where T2 : unmanaged, INumber<T2>
-{
-    protected static readonly Vec4<T1> v = Vec4<T1>.Gen(T1.One + T1.One);
-
-    [Test]
-    public async Task Convert()
-    {
-        var converted = v.As<T2>();
-
-        var expected = v.Silk().As<T2>().Vec4();
-
-        await Assert.That(converted).IsEqualTo(expected);
-
-        var reverse = converted.As<T1>();
-
-        var reverseExpected = converted.Silk().As<T1>().Vec4();
-
-        await Assert.That(reverse).IsEqualTo(reverseExpected);
     }
 }
 

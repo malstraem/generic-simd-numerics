@@ -52,15 +52,14 @@ public class StressVector3DI<T> : StressVector3DUI<T>
     }
 }
 
-[GenericTypeArguments(typeof(byte))]
-[GenericTypeArguments(typeof(ushort))]
-[GenericTypeArguments(typeof(uint))]
-[GenericTypeArguments(typeof(ulong))]
+//[GenericTypeArguments(typeof(byte))]
+//[GenericTypeArguments(typeof(ushort))]
+//[GenericTypeArguments(typeof(uint))]
+//[GenericTypeArguments(typeof(ulong))]
 public class StressVector3DUI<T> : BaseBench<T>
     where T : unmanaged, INumber<T>
 {
-    protected static readonly Vector3D<T>[] vecs = new Vector3D<T>[Count],
-                                            @out = new Vector3D<T>[Count];
+    protected static readonly Vector3D<T>[] vecs = new Vector3D<T>[Count], @out = new Vector3D<T>[Count];
 
     public StressVector3DUI()
     {
@@ -117,5 +116,12 @@ public class StressVector3DUI<T> : BaseBench<T>
     {
         for (int i = 0; i < Count - 1; i++)
             nums[i] = Vector3D.DistanceSquared(vecs[i], vecs[i + 1]);
+    }
+
+    [Benchmark]
+    public void Cross()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            @out[i] = Vector3D.Cross(vecs[i], vecs[i + 1]);
     }
 }

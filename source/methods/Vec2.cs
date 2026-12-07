@@ -9,9 +9,13 @@ public static class Vec2
         where T : unmanaged, INumber<T>
         where T2 : unmanaged, INumber<T2>
     {
-        return new Vec2<T2>(
-            T2.CreateTruncating(v.X),
-            T2.CreateTruncating(v.Y));
+        if (SizeOf<T>() == 4)
+            return Vec2<T>.Convert32<T2>(v);
+
+        if (SizeOf<T>() == 8)
+            return Vec2<T>.Convert64<T2>(v);
+
+        return Vec2<T>.ConvertScalar<T2>(v);
     }
 
     extension<T>(Vec2<T> v)
@@ -208,7 +212,16 @@ public static class Vec2
         public Vec2<T> Lerp(Vec2<T> b, T am) => (a * (T.One - am)) + (b * am);
 
         [MethodImpl(AggressiveInlining)]
-        public T Cross(Vec2<T> b) => (a.X * b.Y) - (a.Y * b.X);
+        public T Cross(Vec2<T> b)
+        {
+            if ((SizeOf<T>() == 4 || SizeOf<T>() == 8) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+            {
+                var c = a * b.YX;
+                c -= c.YX;
+                return c.X;
+            }
+            return (a.X * b.Y) - (a.Y * b.X);
+        }
 
         [MethodImpl(AggressiveInlining)]
         public T DistanceSquared(Vec2<T> b) => LengthSquared(a - b);

@@ -4,8 +4,8 @@ namespace System.Numerics.Bench;
 
 public class StressQuaternion : BaseBench<float>
 {
-    private readonly Quaternion[] quats = new Quaternion[Count],
-                                  @out = new Quaternion[Count];
+    private static readonly Quaternion[] quats = new Quaternion[Count], @out = new Quaternion[Count];
+
     public StressQuaternion()
     {
         // force spherical slerp way

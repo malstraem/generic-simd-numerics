@@ -9,8 +9,8 @@ namespace System.Numerics.Bench;
 public class StressQuaternion<T> : BaseBench<T>
     where T : unmanaged, IFloatingPoint<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
 {
-    private readonly Quaternion<T>[] quats = new Quaternion<T>[Count],
-                                     @out = new Quaternion<T>[Count];
+    private static readonly Quaternion<T>[] quats = new Quaternion<T>[Count], @out = new Quaternion<T>[Count];
+
     public StressQuaternion()
     {
         // force spherical slerp way

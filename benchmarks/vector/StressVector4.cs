@@ -4,10 +4,9 @@ namespace System.Numerics.Bench;
 
 public class StressVector4 : BaseBench<float>
 {
-    private static readonly Vector4[] vecs = new Vector4[Count],
-                                      @out = new Vector4[Count];
-
     private static readonly Matrix4x4 m = Mat44<float>.Gen(1f).System();
+
+    private static readonly Vector4[] vecs = new Vector4[Count], @out = new Vector4[Count];
 
     public StressVector4()
     {
@@ -46,13 +45,6 @@ public class StressVector4 : BaseBench<float>
     }
 
     [Benchmark]
-    public void Abs()
-    {
-        for (int i = 0; i < Count; i++)
-            @out[i] = Vector4.Abs(vecs[i]);
-    }
-
-    [Benchmark]
     public void Sum()
     {
         for (int i = 0; i < Count; i++)
@@ -81,6 +73,27 @@ public class StressVector4 : BaseBench<float>
     }
 
     [Benchmark]
+    public void Cross()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            @out[i] = Vector4.Cross(vecs[i], vecs[i + 1]);
+    }
+
+    [Benchmark]
+    public void Transform()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = Vector4.Transform(vecs[i], m);
+    }
+
+    [Benchmark]
+    public void Abs()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = Vector4.Abs(vecs[i]);
+    }
+
+    [Benchmark]
     public void Root()
     {
         for (int i = 0; i < Count; i++)
@@ -106,13 +119,6 @@ public class StressVector4 : BaseBench<float>
     {
         for (int i = 0; i < Count; i++)
             @out[i] = Vector4.Normalize(vecs[i]);
-    }
-
-    [Benchmark]
-    public void Transform()
-    {
-        for (int i = 0; i < Count; i++)
-            @out[i] = Vector4.Transform(vecs[i], m);
     }
 
     [Benchmark]

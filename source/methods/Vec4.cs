@@ -290,6 +290,14 @@ public static partial class Vec4
         [MethodImpl(AggressiveInlining)]
         public Vec4<T> Cross(Vec4<T> b)
         {
+            if ((SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+             || (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated))
+            {
+                var c = a.YZXW * b.ZXYW;
+                var d = a.ZXYW * b.YZXW;
+
+                return (c - d).Insert(3, 3, c);
+            }
             return new((a.Y * b.Z) - (a.Z * b.Y),
                        (a.Z * b.X) - (a.X * b.Z),
                        (a.X * b.Y) - (a.Y * b.X),

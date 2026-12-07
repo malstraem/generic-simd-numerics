@@ -9,9 +9,9 @@ public class StressConversionMat44<T1, T2> : BaseBench<T1>
     where T1 : unmanaged, INumber<T1>
     where T2 : unmanaged, INumber<T2>
 {
-    private readonly Mat44<T1>[] mats = new Mat44<T1>[Count];
+    private static readonly Mat44<T1>[] mats = new Mat44<T1>[Count];
 
-    private readonly Mat44<T2>[] converted = new Mat44<T2>[Count];
+    private static readonly Mat44<T2>[] converted = new Mat44<T2>[Count];
 
     public StressConversionMat44()
     {
@@ -45,13 +45,12 @@ public class StressConversionMat44<T1, T2> : BaseBench<T1>
 public class StressMat44WithQuat<T> : StressMat44I<T>
     where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>
 {
-    private readonly Quat<T>[] quats = new Quat<T>[Count];
+    private static readonly Quat<T>[] quats = new Quat<T>[Count];
 
-    private readonly Vec3<T>[] scales = new Vec3<T>[Count],
-                               positions = new Vec3<T>[Count];
+    private static readonly Mat44<T>[] inverts = new Mat44<T>[Count];
 
-    private readonly Mat44<T>[] inverts = new Mat44<T>[Count];
-
+    private static readonly Vec3<T>[] scales = new Vec3<T>[Count],
+                                      posits = new Vec3<T>[Count];
     public StressMat44WithQuat()
     {
         var q = Quat<T>.Rand();
@@ -68,7 +67,7 @@ public class StressMat44WithQuat<T> : StressMat44I<T>
         {
             quats[i] = q;
             scales[i] = v;
-            positions[i] = v;
+            posits[i] = v;
             inverts[i] = invert;
         }
     }
@@ -109,7 +108,7 @@ public class StressMat44WithQuat<T> : StressMat44I<T>
     public void Affine()
     {
         for (int i = 0; i < Count; i++)
-            @out[i] = Mat44.Affine(quats[i], scales[i], positions[i]);
+            @out[i] = Mat44.Affine(quats[i], scales[i], posits[i]);
     }
 }
 
@@ -120,9 +119,8 @@ public class StressMat44WithQuat<T> : StressMat44I<T>
 public class StressMat44I<T> : BaseBench<T>
     where T : unmanaged, INumber<T>
 {
-    protected readonly Mat44<T>[] mats = new Mat44<T>[Count],
-                                  @out = new Mat44<T>[Count];
-
+    protected static readonly Mat44<T>[] mats = new Mat44<T>[Count],
+                                         @out = new Mat44<T>[Count];
     public StressMat44I()
     {
         var m = Mat44<T>.Gen(T.One);

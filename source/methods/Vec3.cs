@@ -257,7 +257,19 @@ public static class Vec3
         public Vec3<T> Lerp(Vec3<T> b, T am) => (a * (T.One - am)) + (b * am);
 
         [MethodImpl(AggressiveInlining)]
-        public Vec3<T> Cross(Vec3<T> b) => new((a.Y * b.Z) - (a.Z * b.Y), (a.Z * b.X) - (a.X * b.Z), (a.X * b.Y) - (a.Y * b.X));
+        public Vec3<T> Cross(Vec3<T> b)
+        {
+            if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+            {
+                var c = a.YZX * b.ZXY;
+                var d = a.ZXY * b.YZX;
+
+                return c - d;
+            }
+            return new((a.Y * b.Z) - (a.Z * b.Y),
+                       (a.Z * b.X) - (a.X * b.Z),
+                       (a.X * b.Y) - (a.Y * b.X));
+        }
 
         [MethodImpl(AggressiveInlining)]
         public T DistanceSquared(Vec3<T> b) => LengthSquared(a - b);

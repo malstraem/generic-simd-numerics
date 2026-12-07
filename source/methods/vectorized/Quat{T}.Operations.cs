@@ -21,7 +21,7 @@ public partial struct Quat<T>
 
         a.Vec4().Broadcast(out var x, out var y, out var z, out var w);
 
-        x *= q.WZYX(); y *= q.ZWXY(); z *= q.YXWZ();
+        x *= q.WZYX; y *= q.ZWXY; z *= q.YXWZ;
 
         return inv3.Estimate(z, inv2.Estimate(y, inv1.Estimate(x, q *= w))).Quat();
     }

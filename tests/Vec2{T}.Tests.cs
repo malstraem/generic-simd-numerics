@@ -6,6 +6,32 @@ namespace System.Numerics.Vec2Tests;
     1) random generation with saving/formatting
     2) provide more edge cases with better way */
 
+[GenerateGenericTest(typeof(int), typeof(float))]
+[GenerateGenericTest(typeof(int), typeof(double))]
+[GenerateGenericTest(typeof(float), typeof(double))]
+public class Vec3Conversion<T1, T2>
+    where T1 : unmanaged, INumber<T1>
+    where T2 : unmanaged, INumber<T2>
+{
+    protected readonly Vec2<T1> v = Vec2<T1>.Gen(T1.One + T1.One);
+
+    [Test]
+    public async Task Convert()
+    {
+        var converted = v.As<T2>();
+
+        var expected = v.Silk().As<T2>().Vec2();
+
+        await Assert.That(converted).IsEqualTo(expected);
+
+        var reverse = converted.As<T1>();
+
+        var reverseExpected = converted.Silk().As<T1>().Vec2();
+
+        await Assert.That(reverse).IsEqualTo(reverseExpected);
+    }
+}
+
 [InheritsTests]
 public class Vec2f32 : Vec2Root<float>
 {
@@ -48,22 +74,6 @@ public class Vec2i64 : Vec2Signed<long>;
 public class Vec2ui64 : Vec2Base<ulong>;
 
 [InheritsTests]
-public abstract class Vec2Signed<T> : Vec2Base<T>
-    where T : unmanaged, INumber<T>, ISignedNumber<T>
-{
-    [Test, DisplayName("abs")]
-    public async Task Abs()
-    {
-        var negative = -a;
-
-        var abs = negative.Abs();
-
-        var expected = Vector2D.Abs((-a).Silk()).Vec2();
-
-        await Assert.That(abs).IsEqualTo(expected);
-    }
-}
-[InheritsTests]
 public abstract class Vec2Root<T> : Vec2Base<T>
     where T : unmanaged, INumber<T>, IRootFunctions<T>
 {
@@ -105,6 +115,23 @@ public abstract class Vec2Root<T> : Vec2Base<T>
         var expected = Vector2D.SquareRoot(a.Silk()).Vec2();
 
         await Assert.That(root).IsEqualTo(expected);
+    }
+}
+
+[InheritsTests]
+public abstract class Vec2Signed<T> : Vec2Base<T>
+    where T : unmanaged, INumber<T>, ISignedNumber<T>
+{
+    [Test, DisplayName("abs")]
+    public async Task Abs()
+    {
+        var negative = -a;
+
+        var abs = negative.Abs();
+
+        var expected = Vector2D.Abs((-a).Silk()).Vec2();
+
+        await Assert.That(abs).IsEqualTo(expected);
     }
 }
 

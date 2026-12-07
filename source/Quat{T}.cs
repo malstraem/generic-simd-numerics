@@ -26,7 +26,6 @@ public partial struct Quat<T>(T x, T y, T z, T w) :
 
     static Quat<T> IMultiplicativeIdentity<Quat<T>, Quat<T>>.MultiplicativeIdentity => Identity;
 
-    #region Operators
     [MethodImpl(AggressiveInlining)]
     public static bool operator ==(Quat<T> a, Quat<T> b) => Quat.Equal(a, b);
 
@@ -50,8 +49,8 @@ public partial struct Quat<T>(T x, T y, T z, T w) :
 
     [MethodImpl(AggressiveInlining)]
     public static Quat<T> operator *(Quat<T> a, Quat<T> b) => Quat.Multiply(a, b);
-    #endregion
 
+    [MethodImpl(AggressiveInlining)]
     public readonly Quat<T2> As<T2>()
         where T2 : unmanaged, IFloatingPoint<T2>, IRootFunctions<T2>, ITrigonometricFunctions<T2>
             => Quat.As<T, T2>(this);

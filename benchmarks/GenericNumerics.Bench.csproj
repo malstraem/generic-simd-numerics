@@ -9,6 +9,6 @@
 
     <ProjectReference Include="../source/GenericNumerics.csproj" />
 
-    <Compile Include="../extensions/*.cs" LinkBase="extensions" />
+    <Compile Include="../tests/Extensions.cs" />
   </ItemGroup>
 </Project>

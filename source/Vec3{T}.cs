@@ -1,7 +1,7 @@
 namespace System.Numerics;
 
 [StructLayout(LayoutKind.Sequential)]
-public struct Vec3<T>(T x, T y, T z) :
+public partial struct Vec3<T>(T x, T y, T z) :
     IVector<Vec3<T>, T>,
     IVectorScalarOperators<Vec3<T>, T>,
     IEquatable<Vec3<T>>
