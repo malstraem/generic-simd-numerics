@@ -157,7 +157,7 @@ public static class Quat
             return new(axis * s, c);
         }
 
-        [Obsolete("any way to vectorize?")]
+        [Obsolete("vectorize")]
         [MethodImpl(AggressiveInlining)]
         public static Quat<T> Rotation(Mat44<T> m)
         {

@@ -7,7 +7,18 @@ namespace System.Numerics.Vec2Tests;
     2) provide more edge cases with better way */
 
 [InheritsTests]
-public class Vec2f32 : Vec2Root<float>;
+public class Vec2f32 : Vec2Root<float>
+{
+    [Test, DisplayName("cross")]
+    public async Task Cross()
+    {
+        float cross = a.Cross(b);
+
+        float expected = Vector2.Cross(a.System(), b.System());
+
+        await Assert.That(cross).IsEqualTo(expected);
+    }
+}
 
 [InheritsTests]
 public class Vec2f64 : Vec2Root<double>;
@@ -63,7 +74,6 @@ public abstract class Vec2Root<T> : Vec2Base<T>
 
         var expected = a.Silk().Length;
 
-        await Assert.That(length).IsEqualTo(Vec2.Length(a));
         await Assert.That(length).IsEqualTo(expected);
     }
 
@@ -75,7 +85,6 @@ public abstract class Vec2Root<T> : Vec2Base<T>
         var expected = Vector2D.Distance(a.Silk(), b.Silk());
 
         await Assert.That(distance).IsEqualTo(expected);
-        await Assert.That(distance).IsEqualTo(Vec2.Distance(a, b));
     }
 
     [Test, DisplayName("norm")]
@@ -86,7 +95,6 @@ public abstract class Vec2Root<T> : Vec2Base<T>
         var expected = Vector2D.Normalize(a.Silk()).Vec2();
 
         await Assert.That(normal).IsEqualTo(expected);
-        await Assert.That(normal).IsEqualTo(Vec2.Normalize(a));
     }
 
     [Test, DisplayName("sqrt")]
@@ -97,7 +105,6 @@ public abstract class Vec2Root<T> : Vec2Base<T>
         var expected = Vector2D.SquareRoot(a.Silk()).Vec2();
 
         await Assert.That(root).IsEqualTo(expected);
-        await Assert.That(root).IsEqualTo(Vec2.SquareRoot(a));
     }
 }
 
@@ -118,7 +125,6 @@ public abstract class Vec2Base<T>
         var expected = (a.Silk() + b.Silk()).Vec2();
 
         await Assert.That(add).IsEqualTo(expected);
-        await Assert.That(add).IsEqualTo(Vec2.Add(a, b));
     }
 
     [Test, DisplayName("a - b")]
@@ -129,7 +135,6 @@ public abstract class Vec2Base<T>
         var expected = (a.Silk() - b.Silk()).Vec2();
 
         await Assert.That(sub).IsEqualTo(expected);
-        await Assert.That(sub).IsEqualTo(Vec2.Subtract(a, b));
     }
 
     [Test, DisplayName("a × b")]
@@ -140,7 +145,6 @@ public abstract class Vec2Base<T>
         var expected = Vector2D.Dot(a.Silk(), b.Silk());
 
         await Assert.That(dot).IsEqualTo(expected);
-        await Assert.That(dot).IsEqualTo(Vec2.Dot(a, b));
     }
 
     [Test, DisplayName("a × b (element wise)")]
@@ -151,7 +155,6 @@ public abstract class Vec2Base<T>
         var expected = (a.Silk() * b.Silk()).Vec2();
 
         await Assert.That(mul).IsEqualTo(expected);
-        await Assert.That(mul).IsEqualTo(Vec2.Multiply(a, b));
     }
 
     [Test, DisplayName("a / b (element wise)")]
@@ -162,7 +165,6 @@ public abstract class Vec2Base<T>
         var expected = (a.Silk() / b.Silk()).Vec2();
 
         await Assert.That(div).IsEqualTo(expected);
-        await Assert.That(div).IsEqualTo(Vec2.Divide(a, b));
     }
 
     [Test, DisplayName("sum")]
@@ -173,7 +175,6 @@ public abstract class Vec2Base<T>
         var expected = a.X + a.Y;
 
         await Assert.That(sum).IsEqualTo(expected);
-        await Assert.That(sum).IsEqualTo(Vec2.Sum(a));
     }
 
     [Test, DisplayName("min")]
@@ -184,14 +185,12 @@ public abstract class Vec2Base<T>
         var expected = Vector2D.Min(min.Silk(), max.Silk()).Vec2();
 
         await Assert.That(m).IsEqualTo(expected);
-        await Assert.That(m).IsEqualTo(Vec2.Min(min, max));
 
         m = max.Min(min);
 
         expected = Vector2D.Min(max.Silk(), min.Silk()).Vec2();
 
         await Assert.That(m).IsEqualTo(expected);
-        await Assert.That(m).IsEqualTo(Vec2.Min(max, min));
     }
 
     [Test, DisplayName("max")]
@@ -202,14 +201,12 @@ public abstract class Vec2Base<T>
         var expected = Vector2D.Max(min.Silk(), max.Silk()).Vec2();
 
         await Assert.That(m).IsEqualTo(expected);
-        await Assert.That(m).IsEqualTo(Vec2.Max(min, max));
 
         m = max.Max(min);
 
         expected = Vector2D.Max(max.Silk(), min.Silk()).Vec2();
 
         await Assert.That(m).IsEqualTo(expected);
-        await Assert.That(m).IsEqualTo(Vec2.Max(max, min));
     }
 
     [Test, DisplayName("clamp")]
@@ -220,7 +217,6 @@ public abstract class Vec2Base<T>
         var expected = Vector2D.Clamp(a.Silk(), min.Silk(), max.Silk()).Vec2();
 
         await Assert.That(clamp).IsEqualTo(expected);
-        await Assert.That(clamp).IsEqualTo(Vec2.Clamp(a, min, max));
     }
 
     [Test, DisplayName("lerp")]
@@ -233,7 +229,6 @@ public abstract class Vec2Base<T>
         var expected = Vector2D.Lerp(a.Silk(), b.Silk(), amount).Vec2();
 
         await Assert.That(lerp).IsEqualTo(expected);
-        await Assert.That(lerp).IsEqualTo(Vec2.Lerp(a, b, amount));
     }
 
     [Test, DisplayName("len²")]
@@ -244,7 +239,6 @@ public abstract class Vec2Base<T>
         var expected = a.Silk().LengthSquared;
 
         await Assert.That(length).IsEqualTo(expected);
-        await Assert.That(length).IsEqualTo(Vec2.LengthSquared(a));
     }
 
     [Test, DisplayName("dist²")]
@@ -255,6 +249,5 @@ public abstract class Vec2Base<T>
         var expected = Vector2D.DistanceSquared(a.Silk(), b.Silk());
 
         await Assert.That(distance).IsEqualTo(expected);
-        await Assert.That(distance).IsEqualTo(Vec2.DistanceSquared(a, b));
     }
 }

@@ -491,11 +491,10 @@ public static partial class Mat44
             q21 = d * (xy - zw),           q22 = T.One - (d * (xx + zz)), q23 = d * (yz + xw),
             q31 = d * (xz + yw),           q32 = d * (yz - xw),           q33 = T.One - (d * (xx + yy));
 
-            return new(
-                q11, q12, q13, T.Zero,
-                q21, q22, q23, T.Zero,
-                q31, q32, q33, T.Zero,
-                T.Zero, T.Zero, T.Zero, T.One);
+            return new(q11,    q12,    q13,    T.Zero,
+                       q21,    q22,    q23,    T.Zero,
+                       q31,    q32,    q33,    T.Zero,
+                       T.Zero, T.Zero, T.Zero, T.One);
         }
 
         /**<summary>
@@ -526,11 +525,10 @@ public static partial class Mat44
             q21 = d * (xy - zw),           q22 = T.One - (d * (xx + zz)), q23 = d * (yz + xw),
             q31 = d * (xz + yw),           q32 = d * (yz - xw),           q33 = T.One - (d * (xx + yy));
 
-            return new(
-                q11 * s.X, q12 * s.X, q13 * s.X, T.Zero,
-                q21 * s.Y, q22 * s.Y, q23 * s.Y, T.Zero,
-                q31 * s.Z, q32 * s.Z, q33 * s.Z, T.Zero,
-                t.X,       t.Y,       t.Z,       T.One);
+            return new(q11 * s.X, q12 * s.X, q13 * s.X, T.Zero,
+                       q21 * s.Y, q22 * s.Y, q23 * s.Y, T.Zero,
+                       q31 * s.Z, q32 * s.Z, q33 * s.Z, T.Zero,
+                       t.X,       t.Y,       t.Z,       T.One);
         }
     }
 

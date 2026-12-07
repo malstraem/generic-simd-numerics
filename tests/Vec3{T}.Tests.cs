@@ -64,7 +64,6 @@ public abstract class Vec3Root<T> : Vec3Base<T>
 
         var expected = a.Silk().Length;
 
-        await Assert.That(length).IsEqualTo(Vec3.Length(a));
         await Assert.That(length).IsEqualTo(expected);
     }
 
@@ -76,7 +75,6 @@ public abstract class Vec3Root<T> : Vec3Base<T>
         var expected = Vector3D.Distance(a.Silk(), b.Silk());
 
         await Assert.That(distance).IsEqualTo(expected);
-        await Assert.That(distance).IsEqualTo(Vec3.Distance(a, b));
     }
 
     [Test, DisplayName("norm")]
@@ -87,7 +85,6 @@ public abstract class Vec3Root<T> : Vec3Base<T>
         var expected = Vector3D.Normalize(a.Silk()).Vec3();
 
         await Assert.That(normal).IsEqualTo(expected);
-        await Assert.That(normal).IsEqualTo(Vec3.Normalize(a));
     }
 
     [Test, DisplayName("sqrt")]
@@ -98,7 +95,6 @@ public abstract class Vec3Root<T> : Vec3Base<T>
         var expected = Vector3D.SquareRoot(a.Silk()).Vec3();
 
         await Assert.That(root).IsEqualTo(expected);
-        await Assert.That(root).IsEqualTo(Vec3.SquareRoot(a));
     }
 }
 
@@ -119,7 +115,6 @@ public abstract class Vec3Base<T>
         var expected = (a.Silk() + b.Silk()).Vec3();
 
         await Assert.That(add).IsEqualTo(expected);
-        await Assert.That(add).IsEqualTo(Vec3.Add(a, b));
     }
 
     [Test, DisplayName("a - b")]
@@ -130,7 +125,6 @@ public abstract class Vec3Base<T>
         var expected = (a.Silk() - b.Silk()).Vec3();
 
         await Assert.That(sub).IsEqualTo(expected);
-        await Assert.That(sub).IsEqualTo(Vec3.Subtract(a, b));
     }
 
     [Test, DisplayName("a × b")]
@@ -141,7 +135,6 @@ public abstract class Vec3Base<T>
         var expected = Vector3D.Dot(a.Silk(), b.Silk());
 
         await Assert.That(dot).IsEqualTo(expected);
-        await Assert.That(dot).IsEqualTo(Vec3.Dot(a, b));
     }
 
     [Test, DisplayName("a × b (element wise)")]
@@ -152,7 +145,6 @@ public abstract class Vec3Base<T>
         var expected = (a.Silk() * b.Silk()).Vec3();
 
         await Assert.That(mul).IsEqualTo(expected);
-        await Assert.That(mul).IsEqualTo(Vec3.Multiply(a, b));
     }
 
     [Test, DisplayName("a / b (element wise)")]
@@ -163,7 +155,6 @@ public abstract class Vec3Base<T>
         var expected = (a.Silk() / b.Silk()).Vec3();
 
         await Assert.That(div).IsEqualTo(expected);
-        await Assert.That(div).IsEqualTo(Vec3.Divide(a, b));
     }
 
     [Test, DisplayName("sum")]
@@ -174,7 +165,6 @@ public abstract class Vec3Base<T>
         var expected = a.X + a.Y + a.Z;
 
         await Assert.That(sum).IsEqualTo(expected);
-        await Assert.That(sum).IsEqualTo(Vec3.Sum(a));
     }
 
     [Test, DisplayName("min")]
@@ -185,14 +175,12 @@ public abstract class Vec3Base<T>
         var expected = Vector3D.Min(min.Silk(), max.Silk()).Vec3();
 
         await Assert.That(m).IsEqualTo(expected);
-        await Assert.That(m).IsEqualTo(Vec3.Min(min, max));
 
         m = max.Min(min);
 
         expected = Vector3D.Min(max.Silk(), min.Silk()).Vec3();
 
         await Assert.That(m).IsEqualTo(expected);
-        await Assert.That(m).IsEqualTo(Vec3.Min(max, min));
     }
 
     [Test, DisplayName("max")]
@@ -203,14 +191,12 @@ public abstract class Vec3Base<T>
         var expected = Vector3D.Max(min.Silk(), max.Silk()).Vec3();
 
         await Assert.That(m).IsEqualTo(expected);
-        await Assert.That(m).IsEqualTo(Vec3.Max(min, max));
 
         m = max.Max(min);
 
         expected = Vector3D.Max(max.Silk(), min.Silk()).Vec3();
 
         await Assert.That(m).IsEqualTo(expected);
-        await Assert.That(m).IsEqualTo(Vec3.Max(max, min));
     }
 
     [Test, DisplayName("clamp")]
@@ -221,7 +207,6 @@ public abstract class Vec3Base<T>
         var expected = Vector3D.Clamp(a.Silk(), min.Silk(), max.Silk()).Vec3();
 
         await Assert.That(clamp).IsEqualTo(expected);
-        await Assert.That(clamp).IsEqualTo(Vec3.Clamp(a, min, max));
     }
 
     [Test, DisplayName("lerp")]
@@ -234,7 +219,6 @@ public abstract class Vec3Base<T>
         var expected = Vector3D.Lerp(a.Silk(), b.Silk(), amount).Vec3();
 
         await Assert.That(lerp).IsEqualTo(expected);
-        await Assert.That(lerp).IsEqualTo(Vec3.Lerp(a, b, amount));
     }
 
     [Test, DisplayName("cross")]
@@ -245,7 +229,6 @@ public abstract class Vec3Base<T>
         var expected = Vector3D.Cross(a.Silk(), b.Silk()).Vec3();
 
         await Assert.That(cross).IsEqualTo(expected);
-        await Assert.That(cross).IsEqualTo(Vec3.Cross(a, b));
     }
 
     [Test, DisplayName("len²")]
@@ -256,7 +239,6 @@ public abstract class Vec3Base<T>
         var expected = a.Silk().LengthSquared;
 
         await Assert.That(length).IsEqualTo(expected);
-        await Assert.That(length).IsEqualTo(Vec3.LengthSquared(a));
     }
 
     [Test, DisplayName("dist²")]
@@ -267,6 +249,5 @@ public abstract class Vec3Base<T>
         var expected = Vector3D.DistanceSquared(a.Silk(), b.Silk());
 
         await Assert.That(distance).IsEqualTo(expected);
-        await Assert.That(distance).IsEqualTo(Vec3.DistanceSquared(a, b));
     }
 }

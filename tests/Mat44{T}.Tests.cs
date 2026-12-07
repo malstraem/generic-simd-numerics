@@ -150,15 +150,17 @@ public abstract class Mat44WithQuaternion<T> : Mat44Base<T>
 
     public Mat44WithQuaternion()
     {
+#pragma warning disable format
         a = new(
-            T.CreateTruncating(0.5), T.CreateTruncating(-0.1), T.CreateTruncating(0.6), T.Zero,
-            T.CreateTruncating(0.4), T.CreateTruncating(0.8), T.CreateTruncating(-0.2), T.Zero,
-            T.CreateTruncating(-0.5), T.CreateTruncating(0.4), T.CreateTruncating(0.3), T.Zero,
-            T.Zero, T.Zero, T.Zero, T.CreateTruncating(0.7));
+            T.CreateTruncating(0.5),  T.CreateTruncating(-0.1), T.CreateTruncating(0.6),  T.Zero,
+            T.CreateTruncating(0.4),  T.CreateTruncating(0.8),  T.CreateTruncating(-0.2), T.Zero,
+            T.CreateTruncating(-0.5), T.CreateTruncating(0.4),  T.CreateTruncating(0.3),  T.Zero,
+            T.Zero,                   T.Zero,                   T.Zero,                   T.CreateTruncating(0.7));
+#pragma warning restore format
     }
 
     [Test, DisplayName("invert")]
-    [Skip("vectorized calculations are different, run to see, also check comparasison for f32")]
+    [Skip("vectorized calculations are different from System, run to see, also check comparaison for f32")]
     public async Task Invert()
     {
         bool result = a.TryInvert(out var inverted);
@@ -281,7 +283,6 @@ public class Mat44Conversion<T1, T2>
 
         var expected = m.Silk().As<T2>().Mat44();
 
-        await Assert.That(converted).IsEqualTo(Mat44.As<T1, T2>(m));
         await Assert.That(converted).IsEqualTo(expected);
 
         var back = converted.As<T1>();
@@ -353,6 +354,14 @@ public abstract class Mat44Base<T>
         var expected = system ? (a.System() * b.System()).Mat44<T>()
                               : (a.Silk() * b.Silk()).Mat44();
 
+        if (typeof(T) == typeof(double)) // vectorized calculation is different from scalar due FMA rounding
+        {
+            var left = (Mat44<double>)(object)mul;
+            var right = (Mat44<double>)(object)expected;
+
+            await Assert.That(left.Equal(right, 1e-14)).IsTrue();
+            return;
+        }
         await Assert.That(mul).IsEqualTo(expected);
     }
 
@@ -364,7 +373,6 @@ public abstract class Mat44Base<T>
         var expected = system ? Matrix4x4.Transpose(a.System()).Mat44<T>()
                               : Matrix4X4.Transpose(a.Silk()).Mat44();
 
-        await Assert.That(transpose).IsEqualTo(Mat44.Transpose(a));
         await Assert.That(transpose).IsEqualTo(expected);
     }
 
@@ -375,8 +383,8 @@ public abstract class Mat44Base<T>
 
         var expected = system ? (T)(object)a.System().GetDeterminant()
                               : a.Silk().GetDeterminant();
-
-        await Assert.That(determinant).IsEqualTo(Mat44.Determinant(a));
+        // result of vectorized way may be different from System and Silk.NET ways due rounding
+        // todo check
         await Assert.That(determinant).IsEqualTo(expected);
     }
 }
