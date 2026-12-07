@@ -1,14 +1,14 @@
 ## .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4 (Job: Job-IHFIKV(Runtime=.NET 11.0))
 
 ```
-BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.10075)
+BenchmarkDotNet v0.16.0-nightly.20261127.698, Windows 11 (10.0.26300.10075)
 AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 ```
 
 | Method      | Mean     | Error    | StdDev   | Code Size |
 |------------ |---------:|---------:|---------:|----------:|
-| Add         | 156.9 μs |  0.75 μs |  0.59 μs |     185 B |
-| Subtract    | 157.8 μs |  0.86 μs |  0.76 μs |     185 B |
+| Add         | 150.9 μs | 0.16 μs  |  0.15 μs |     185 B |
+| Subtract    | 151.7 μs | 0.16 μs  |  0.15 μs |     185 B |
 | Multiply    | 295.7 μs |  2.29 μs |  2.14 μs |     449 B |
 | Transpose   | 124.3 μs |  0.31 μs |  0.27 μs |     136 B |
 | Determinant | 214.9 μs |  4.04 μs |  3.96 μs |     274 B |

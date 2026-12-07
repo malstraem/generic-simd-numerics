@@ -44,8 +44,8 @@ public class StressConversionVector4D<T1, T2> : BaseBench<T1>
 
 [GenericTypeArguments(typeof(float))]
 [GenericTypeArguments(typeof(double))]
-public class StressVector4D<T> : StressVector4DUI<T>
-    where T : unmanaged, INumber<T>
+public class StressVector4D<T> : StressVector4DI<T>
+    where T : unmanaged, INumber<T>, ISignedNumber<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
 {
     [Benchmark]
     public void Root()
@@ -80,7 +80,7 @@ public class StressVector4D<T> : StressVector4DUI<T>
 [GenericTypeArguments(typeof(int))]
 [GenericTypeArguments(typeof(long))]
 public class StressVector4DI<T> : StressVector4DUI<T>
-    where T : unmanaged, INumber<T>
+    where T : unmanaged, INumber<T>, ISignedNumber<T>
 {
     [Benchmark]
     public void Abs()

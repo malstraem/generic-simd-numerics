@@ -11,11 +11,11 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 | Subtract        |  46.83 μs | 0.112 μs | 0.094 μs |      99 B |
 | Multiply        |  53.85 μs | 0.408 μs | 0.048 μs |      99 B |
 | Divide          |  59.88 μs | 0.230 μs | 0.203 μs |      99 B |
-| Abs             |  41.08 μs | 1.290 μs | 3.741 μs |      86 B |
 | Sum             |  38.03 μs | 0.096 μs | 0.085 μs |      91 B |
 | Dot             |  51.90 μs | 0.170 μs | 0.142 μs |     113 B |
 | LengthSquared   |  42.14 μs | 0.110 μs | 0.102 μs |      95 B |
 | DistanceSquared |  61.23 μs | 0.126 μs | 0.112 μs |     121 B |
+| Abs             |  41.08 μs | 1.290 μs | 3.741 μs |      86 B |
 | Root            |  96.79 μs | 0.330 μs | 0.309 μs |      77 B |
 | Length          |  98.50 μs | 0.369 μs | 0.346 μs |      95 B |
 | Distance        |  96.40 μs | 0.326 μs | 0.273 μs |     125 B |

@@ -6,8 +6,8 @@ namespace System.Numerics.Bench;
 
 [GenericTypeArguments(typeof(float))]
 [GenericTypeArguments(typeof(double))]
-public class StressVector3D<T> : StressVector3DUI<T>
-    where T : unmanaged, INumber<T>
+public class StressVector3D<T> : StressVector3DI<T>
+    where T : unmanaged, INumber<T>, ISignedNumber<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
 {
     [Benchmark]
     public void Root()
@@ -42,7 +42,7 @@ public class StressVector3D<T> : StressVector3DUI<T>
 [GenericTypeArguments(typeof(int))]
 [GenericTypeArguments(typeof(long))]
 public class StressVector3DI<T> : StressVector3DUI<T>
-    where T : unmanaged, INumber<T>
+    where T : unmanaged, INumber<T>, ISignedNumber<T>
 {
     [Benchmark]
     public void Abs()

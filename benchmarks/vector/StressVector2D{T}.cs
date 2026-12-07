@@ -6,8 +6,8 @@ namespace System.Numerics.Bench;
 
 [GenericTypeArguments(typeof(float))]
 [GenericTypeArguments(typeof(double))]
-public class StressVector2D<T> : StressVector2DUI<T>
-    where T : unmanaged, INumber<T>
+public class StressVector2D<T> : StressVector2DI<T>
+    where T : unmanaged, INumber<T>, ISignedNumber<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
 {
     [Benchmark]
     public void Root()

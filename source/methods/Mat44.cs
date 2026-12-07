@@ -361,9 +361,9 @@ public static partial class Mat44
             c4 = (zx * wz) - (zz * wx),
             c5 = (zx * wy) - (zy * wx);
 
-            inv.X.X = (yy * c0) - (yz * c1) + (yw * c2);
+            inv.X.X =   (yy * c0) - (yz * c1) + (yw * c2);
             inv.Y.X = -((yx * c0) - (yz * c3) + (yw * c4));
-            inv.Z.X = (yx * c1) - (yy * c3) + (yw * c5);
+            inv.Z.X =   (yx * c1) - (yy * c3) + (yw * c5);
             inv.W.X = -((yx * c2) - (yy * c4) + (yz * c5));
 
             T determinant = (xx * inv.X.X) + (xy * inv.Y.X) + (xz * inv.Z.X) + (xw * inv.W.X);
@@ -372,9 +372,9 @@ public static partial class Mat44
                 return false; // do we really need a NaN insertions as is done in Matrix4x4?
 
             inv.X.Y = -((xy * c0) - (xz * c1) + (xw * c2));
-            inv.Y.Y = (xx * c0) - (xz * c3) + (xw * c4);
+            inv.Y.Y =   (xx * c0) - (xz * c3) + (xw * c4);
             inv.Z.Y = -((xx * c1) - (xy * c3) + (xw * c5));
-            inv.W.Y = (xx * c2) - (xy * c4) + (xz * c5);
+            inv.W.Y =   (xx * c2) - (xy * c4) + (xz * c5);
 
             c0 = (yz * ww) - (yw * wz);
             c1 = (yy * ww) - (yw * wy);
@@ -383,9 +383,9 @@ public static partial class Mat44
             c4 = (yx * wz) - (yz * wx);
             c5 = (yx * wy) - (yy * wx);
 
-            inv.X.Z = (xy * c0) - (xz * c1) + (xw * c2);
+            inv.X.Z =   (xy * c0) - (xz * c1) + (xw * c2);
             inv.Y.Z = -((xx * c0) - (xz * c3) + (xw * c4));
-            inv.Z.Z = (xx * c1) - (xy * c3) + (xw * c5);
+            inv.Z.Z =   (xx * c1) - (xy * c3) + (xw * c5);
             inv.W.Z = -((xx * c2) - (xy * c4) + (xz * c5));
 
             c0 = (yz * zw) - (yw * zz);
@@ -396,9 +396,9 @@ public static partial class Mat44
             c5 = (yx * zy) - (yy * zx);
 
             inv.X.W = -((xy * c0) - (xz * c1) + (xw * c2));
-            inv.Y.W = (xx * c0) - (xz * c3) + (xw * c4);
+            inv.Y.W =   (xx * c0) - (xz * c3) + (xw * c4);
             inv.Z.W = -((xx * c1) - (xy * c3) + (xw * c5));
-            inv.W.W = (xx * c2) - (xy * c4) + (xz * c5);
+            inv.W.W =   (xx * c2) - (xy * c4) + (xz * c5);
 
             inv *= T.One / determinant;
 
@@ -440,9 +440,9 @@ public static partial class Mat44
             xx = q.X * xx; yy = q.Y * yy; zz = q.Z * zz;
 
             T
-            q11 = T.One - yy - zz, q12 = xy + zw, q13 = xz - yw,
-            q21 = xy - zw, q22 = T.One - xx - zz, q23 = yz + xw,
-            q31 = xz + yw, q32 = yz - xw, q33 = T.One - xx - yy;
+            q11 = T.One - yy - zz, q12 = xy + zw,         q13 = xz - yw,
+            q21 = xy - zw,         q22 = T.One - xx - zz, q23 = yz + xw,
+            q31 = xz + yw,         q32 = yz - xw,         q33 = T.One - xx - yy;
 
             return new(
                 (m.X.X * q11) + (m.X.Y * q21) + (m.X.Z * q31),
@@ -487,14 +487,15 @@ public static partial class Mat44
             xz = q.X * q.Z, yw = q.Y * q.W,
             yz = q.Y * q.Z, zw = q.Z * q.W,
 
-            q11 = T.One - (d * (yy + zz)), q12 = d * (xy + zw), q13 = d * (xz - yw),
-            q21 = d * (xy - zw), q22 = T.One - (d * (xx + zz)), q23 = d * (yz + xw),
-            q31 = d * (xz + yw), q32 = d * (yz - xw), q33 = T.One - (d * (xx + yy));
+            q11 = T.One - (d * (yy + zz)), q12 = d * (xy + zw),           q13 = d * (xz - yw),
+            q21 = d * (xy - zw),           q22 = T.One - (d * (xx + zz)), q23 = d * (yz + xw),
+            q31 = d * (xz + yw),           q32 = d * (yz - xw),           q33 = T.One - (d * (xx + yy));
 
-            return new(q11, q12, q13, T.Zero,
-                       q21, q22, q23, T.Zero,
-                       q31, q32, q33, T.Zero,
-                       T.Zero, T.Zero, T.Zero, T.One);
+            return new(
+                q11, q12, q13, T.Zero,
+                q21, q22, q23, T.Zero,
+                q31, q32, q33, T.Zero,
+                T.Zero, T.Zero, T.Zero, T.One);
         }
 
         /**<summary>
@@ -521,14 +522,15 @@ public static partial class Mat44
             xz = q.X * q.Z, yw = q.Y * q.W,
             yz = q.Y * q.Z, zw = q.Z * q.W,
 
-            q11 = T.One - (d * (yy + zz)), q12 = d * (xy + zw), q13 = d * (xz - yw),
-            q21 = d * (xy - zw), q22 = T.One - (d * (xx + zz)), q23 = d * (yz + xw),
-            q31 = d * (xz + yw), q32 = d * (yz - xw), q33 = T.One - (d * (xx + yy));
+            q11 = T.One - (d * (yy + zz)), q12 = d * (xy + zw),           q13 = d * (xz - yw),
+            q21 = d * (xy - zw),           q22 = T.One - (d * (xx + zz)), q23 = d * (yz + xw),
+            q31 = d * (xz + yw),           q32 = d * (yz - xw),           q33 = T.One - (d * (xx + yy));
 
-            return new(q11 * s.X, q12 * s.X, q13 * s.X, T.Zero,
-                       q21 * s.Y, q22 * s.Y, q23 * s.Y, T.Zero,
-                       q31 * s.Z, q32 * s.Z, q33 * s.Z, T.Zero,
-                       t.X, t.Y, t.Z, T.One);
+            return new(
+                q11 * s.X, q12 * s.X, q13 * s.X, T.Zero,
+                q21 * s.Y, q22 * s.Y, q23 * s.Y, T.Zero,
+                q31 * s.Z, q32 * s.Z, q33 * s.Z, T.Zero,
+                t.X,       t.Y,       t.Z,       T.One);
         }
     }
 

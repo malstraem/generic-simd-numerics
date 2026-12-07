@@ -1,7 +1,7 @@
 ## .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4 (Job: Job-IHFIKV(Runtime=.NET 11.0))
 
 ```
-BenchmarkDotNet v0.16.0-nightly.20261117.686, Windows 11 (10.0.26300.10075)
+BenchmarkDotNet v0.16.0-nightly.20261127.698, Windows 11 (10.0.26300.10075)
 AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 ```
 
@@ -11,12 +11,12 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 | Subtract        |  29.01 μs | 0.035 μs | 0.032 μs |      78 B |
 | Multiply        |  28.88 μs | 0.013 μs | 0.012 μs |      78 B |
 | Divide          |  54.96 μs | 0.073 μs | 0.068 μs |      78 B |
-| Abs             |  25.36 μs | 0.022 μs | 0.021 μs |      68 B |
 | Sum             |  31.26 μs | 0.043 μs | 0.040 μs |      76 B |
 | Dot             |  44.56 μs | 0.031 μs | 0.029 μs |      96 B |
 | LengthSquared   |  33.48 μs | 0.020 μs | 0.016 μs |      80 B |
 | DistanceSquared |  55.15 μs | 0.051 μs | 0.048 μs |     100 B |
 | Transform       |  66.51 μs | 0.140 μs | 0.109 μs |     129 B |
+| Abs             |  25.36 μs | 0.022 μs | 0.021 μs |      68 B |
 | Root            |  93.48 μs | 0.060 μs | 0.050 μs |      57 B |
 | Length          |  90.29 μs | 1.646 μs | 1.374 μs |      84 B |
 | Distance        |  96.54 μs | 0.081 μs | 0.067 μs |     104 B |
