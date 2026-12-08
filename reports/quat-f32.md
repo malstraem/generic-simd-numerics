@@ -12,7 +12,7 @@ xychart
     title "100k objects"
     x-axis [Quat, System.Numerics.Quaternion, Silk.NET.Quaternion]
     y-axis "time (μs)" 0 --> 500
-    bar [103, 111, 209]
+    bar [80, 97, 183]
 ```
 
 ### Quat&lt;float&gt;
@@ -22,26 +22,19 @@ xychart
 
 ```assembly
 ; System.Numerics.Bench.StressQuat`1[[System.Single, System.Private.CoreLib]].Multiply()
-       push      rbx
-       sub       rsp,20
-       mov       rax,[rcx+10]
+       mov       rax,26558000BF0
+       mov       rax,[rax]
+       mov       rcx,26558000BF8
+       mov       rcx,[rcx]
        xor       edx,edx
 M00_L00:
-       mov       r8,rax
-       mov       r10,[rcx+8]
-       mov       r9,r10
-       mov       r11d,[r9+8]
-       cmp       edx,r11d
-       jae       near ptr M00_L01
-       mov       rbx,rdx
-       shl       rbx,4
-       vmovups   xmm0,[r9+rbx+10]
-       lea       r9d,[rdx+1]
-       cmp       r9d,r11d
-       jae       near ptr M00_L01
-       mov       r11d,r9d
-       shl       r11,4
-       vmovups   xmm1,[r10+r11+10]
+       mov       r8,rdx
+       shl       r8,4
+       vmovups   xmm0,[rax+r8+10]
+       inc       edx
+       mov       r10d,edx
+       shl       r10,4
+       vmovups   xmm1,[rax+r10+10]
        vpshufd   xmm2,xmm0,0AA
        vpermilps xmm3,xmm1,0B1
        vmulps    xmm2,xmm3,xmm2
@@ -53,22 +46,14 @@ M00_L00:
        vmulps    xmm4,xmm5,xmm4
        vpshufd   xmm0,xmm0,0FF
        vmulps    xmm0,xmm0,xmm1
-       vfmadd231ps xmm0,xmm4,[7FFB9B70ED30]
-       vfmadd231ps xmm0,xmm3,[7FFB9B70ED40]
-       vfmadd231ps xmm0,xmm2,[7FFB9B70ED50]
-       cmp       edx,[r8+8]
-       jae       short M00_L01
-       vmovups   [r8+rbx+10],xmm0
-       mov       edx,r9d
+       vfmadd231ps xmm0,xmm4,[7FFDDA90EFC0]
+       vfmadd231ps xmm0,xmm3,[7FFDDA90EFD0]
+       vfmadd231ps xmm0,xmm2,[7FFDDA90EFE0]
+       vmovups   [rcx+r8+10],xmm0
        cmp       edx,1869F
-       jl        near ptr M00_L00
-       add       rsp,20
-       pop       rbx
+       jl        short M00_L00
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 195
+; Total bytes of code 154
 ```
 </details>
 
@@ -79,29 +64,22 @@ M00_L01:
 
 ```assembly
 ; System.Numerics.Bench.StressQuaternion.Multiply()
-       push      rbx
-       sub       rsp,20
-       mov       rax,[rcx+10]
-       vmovups   xmm0,[7FF915F35AC0]
-       vmovddup  xmm1,qword ptr [7FF915F35AD0]
-       vmovups   xmm2,[7FF915F35AE0]
+       mov       rax,25FE6000BE0
+       mov       rax,[rax]
+       vmovups   xmm0,[7FFDDA8ECA30]
+       vmovddup  xmm1,qword ptr [7FFDDA8ECA40]
+       mov       rcx,25FE6000BE8
+       mov       rcx,[rcx]
+       vmovups   xmm2,[7FFDDA8ECA50]
        xor       edx,edx
 M00_L00:
-       mov       r8,rax
-       mov       r10,[rcx+8]
-       mov       r9,r10
-       mov       r11d,[r9+8]
-       cmp       edx,r11d
-       jae       near ptr M00_L01
-       mov       rbx,rdx
-       shl       rbx,4
-       vmovups   xmm3,[r9+rbx+10]
-       lea       r9d,[rdx+1]
-       cmp       r9d,r11d
-       jae       near ptr M00_L01
-       mov       r11d,r9d
-       shl       r11,4
-       vmovups   xmm4,[r10+r11+10]
+       mov       r8,rdx
+       shl       r8,4
+       vmovups   xmm3,[rax+r8+10]
+       inc       edx
+       mov       r10d,edx
+       shl       r10,4
+       vmovups   xmm4,[rax+r10+10]
        vpermilps xmm5,xmm4,4E
        vmovshdup xmm16,xmm3
        vbroadcastss xmm16,xmm16
@@ -115,24 +93,16 @@ M00_L00:
        vmulps    xmm17,xmm17,xmm4
        vfmadd213ps xmm16,xmm1,xmm17
        vfmadd213ps xmm5,xmm0,xmm16
-       cmp       edx,[r8+8]
-       jae       short M00_L01
        vpermilps xmm4,xmm4,0B1
        vunpckhps xmm3,xmm3,xmm3
        vbroadcastss xmm3,xmm3
        vmulps    xmm3,xmm3,xmm4
        vfmadd213ps xmm3,xmm2,xmm5
-       vmovups   [r8+rbx+10],xmm3
-       mov       edx,r9d
+       vmovups   [rcx+r8+10],xmm3
        cmp       edx,1869F
        jl        near ptr M00_L00
-       add       rsp,20
-       pop       rbx
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 243
+; Total bytes of code 206
 ```
 </details>
 
@@ -143,32 +113,27 @@ M00_L01:
 
 ```assembly
 ; System.Numerics.Bench.StressQuaternion`1[[System.Single, System.Private.CoreLib]].Multiply()
-       sub       rsp,28
-       xor       eax,eax
+       mov       rax,1DE8DC00BE0
+       mov       rax,[rax]
+       mov       rcx,1DE8DC00BE8
+       mov       rcx,[rcx]
+       xor       edx,edx
 M00_L00:
-       mov       rdx,[rcx+10]
-       mov       r8,[rcx+8]
-       mov       r10,r8
-       mov       r9d,[r10+8]
-       cmp       eax,r9d
-       jae       near ptr M00_L01
-       mov       r11,rax
-       shl       r11,4
-       lea       r10,[r10+r11+10]
+       mov       r8,rdx
+       shl       r8,4
+       lea       r10,[rax+r8+10]
        vmovss    xmm0,dword ptr [r10]
        vmovss    xmm1,dword ptr [r10+4]
        vmovss    xmm2,dword ptr [r10+8]
        vmovss    xmm3,dword ptr [r10+0C]
-       lea       r10d,[rax+1]
-       cmp       r10d,r9d
-       jae       near ptr M00_L01
-       mov       r9d,r10d
-       shl       r9,4
-       lea       r8,[r8+r9+10]
-       vmovss    xmm4,dword ptr [r8]
-       vmovss    xmm5,dword ptr [r8+4]
-       vmovss    xmm16,dword ptr [r8+8]
-       vmovss    xmm17,dword ptr [r8+0C]
+       inc       edx
+       mov       r10d,edx
+       shl       r10,4
+       lea       r10,[rax+r10+10]
+       vmovss    xmm4,dword ptr [r10]
+       vmovss    xmm5,dword ptr [r10+4]
+       vmovss    xmm16,dword ptr [r10+8]
+       vmovss    xmm17,dword ptr [r10+0C]
        vmulss    xmm18,xmm16,xmm1
        vmulss    xmm19,xmm2,xmm5
        vsubss    xmm18,xmm18,xmm19
@@ -197,22 +162,16 @@ M00_L00:
        vaddss    xmm2,xmm20,xmm2
        vmulss    xmm3,xmm17,xmm3
        vsubss    xmm3,xmm3,xmm21
-       cmp       eax,[rdx+8]
-       jae       short M00_L01
-       lea       rax,[rdx+r11+10]
-       vmovss    dword ptr [rax],xmm0
-       vmovss    dword ptr [rax+4],xmm1
-       vmovss    dword ptr [rax+8],xmm2
-       vmovss    dword ptr [rax+0C],xmm3
-       mov       eax,r10d
-       cmp       eax,1869F
+       lea       r8,[rcx+r8+10]
+       vmovss    dword ptr [r8],xmm0
+       vmovss    dword ptr [r8+4],xmm1
+       vmovss    dword ptr [r8+8],xmm2
+       vmovss    dword ptr [r8+0C],xmm3
+       mov       edx,edx
+       cmp       edx,1869F
        jl        near ptr M00_L00
-       add       rsp,28
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 327
+; Total bytes of code 303
 ```
 </details><br/>
 
@@ -223,7 +182,7 @@ xychart
     title "100k objects"
     x-axis [Quat, System.Numerics.Quaternion, Silk.NET.Quaternion]
     y-axis "time (μs)" 0 --> 500
-    bar [180, 197, 436]
+    bar [177, 183, 436]
 ```
 
 ### Quat&lt;float&gt;
@@ -233,27 +192,20 @@ xychart
 
 ```assembly
 ; System.Numerics.Bench.StressQuat`1[[System.Single, System.Private.CoreLib]].Divide()
-       push      rbx
-       sub       rsp,20
-       mov       rax,[rcx+10]
+       mov       rax,1E2C0800BF0
+       mov       rax,[rax]
+       mov       rcx,1E2C0800BF8
+       mov       rcx,[rcx]
        xor       edx,edx
 M00_L00:
-       mov       r8,rax
-       mov       r10,[rcx+8]
-       mov       r9,r10
-       mov       r11d,[r9+8]
-       cmp       edx,r11d
-       jae       near ptr M00_L01
-       mov       rbx,rdx
-       shl       rbx,4
-       vmovups   xmm0,[r9+rbx+10]
-       lea       r9d,[rdx+1]
-       cmp       r9d,r11d
-       jae       near ptr M00_L01
-       mov       r11d,r9d
-       shl       r11,4
-       vmovups   xmm1,[r10+r11+10]
-       vmulps    xmm2,xmm1,[7FFB9B75FDE0]
+       mov       r8,rdx
+       shl       r8,4
+       vmovups   xmm0,[rax+r8+10]
+       inc       edx
+       mov       r10d,edx
+       shl       r10,4
+       vmovups   xmm1,[rax+r10+10]
+       vmulps    xmm2,xmm1,[7FFDDA92FDC0]
        vmulps    xmm1,xmm1,xmm1
        vpermilps xmm3,xmm1,0B1
        vaddps    xmm1,xmm3,xmm1
@@ -261,7 +213,7 @@ M00_L00:
        vaddps    xmm1,xmm3,xmm1
        vbroadcastss xmm1,xmm1
        vdivps    xmm2,xmm2,xmm1
-       vcmpnleps xmm1,xmm1,[7FFB9B75FDF0]
+       vcmpnleps xmm1,xmm1,[7FFDDA92FDD0]
        vandps    xmm1,xmm1,xmm2
        vpshufd   xmm2,xmm0,0AA
        vpermilps xmm3,xmm1,0B1
@@ -274,22 +226,14 @@ M00_L00:
        vmulps    xmm4,xmm5,xmm4
        vpshufd   xmm0,xmm0,0FF
        vmulps    xmm0,xmm0,xmm1
-       vfmadd231ps xmm0,xmm4,[7FFB9B75FE00]
-       vfmadd231ps xmm0,xmm3,[7FFB9B75FE10]
-       vfmadd231ps xmm0,xmm2,[7FFB9B75FE20]
-       cmp       edx,[r8+8]
-       jae       short M00_L01
-       vmovups   [r8+rbx+10],xmm0
-       mov       edx,r9d
+       vfmadd231ps xmm0,xmm4,[7FFDDA92FDE0]
+       vfmadd231ps xmm0,xmm3,[7FFDDA92FDF0]
+       vfmadd231ps xmm0,xmm2,[7FFDDA92FE00]
+       vmovups   [rcx+r8+10],xmm0
        cmp       edx,1869F
        jl        near ptr M00_L00
-       add       rsp,20
-       pop       rbx
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 249
+; Total bytes of code 212
 ```
 </details>
 
@@ -300,32 +244,26 @@ M00_L01:
 
 ```assembly
 ; System.Numerics.Bench.StressQuaternion.Divide()
-       push      rbx
-       sub       rsp,30
-       vmovaps   [rsp+20],xmm6
-       mov       rax,[rcx+10]
-       vmovups   xmm0,[7FF915F52D10]
-       vbroadcastss xmm1,dword ptr [7FF915F52D20]
-       vmovups   xmm2,[7FF915F52D30]
-       vmovddup  xmm3,qword ptr [7FF915F52D40]
-       vmovups   xmm4,[7FF915F52D50]
+       sub       rsp,18
+       vmovaps   [rsp],xmm6
+       mov       rax,1D03E400BE0
+       mov       rax,[rax]
+       vmovups   xmm0,[7FFDDA8DCF90]
+       vbroadcastss xmm1,dword ptr [7FFDDA8DCFA0]
+       vmovups   xmm2,[7FFDDA8DCFB0]
+       vmovddup  xmm3,qword ptr [7FFDDA8DCFC0]
+       mov       rcx,1D03E400BE8
+       mov       rcx,[rcx]
+       vmovups   xmm4,[7FFDDA8DCFD0]
        xor       edx,edx
 M00_L00:
-       mov       r8,rax
-       mov       r10,[rcx+8]
-       mov       r9,r10
-       mov       r11d,[r9+8]
-       cmp       edx,r11d
-       jae       near ptr M00_L01
-       mov       rbx,rdx
-       shl       rbx,4
-       vmovups   xmm5,[r9+rbx+10]
-       lea       r9d,[rdx+1]
-       cmp       r9d,r11d
-       jae       near ptr M00_L01
-       mov       r11d,r9d
-       shl       r11,4
-       vmovups   xmm16,[r10+r11+10]
+       mov       r8,rdx
+       shl       r8,4
+       vmovups   xmm5,[rax+r8+10]
+       inc       edx
+       mov       r10d,edx
+       shl       r10,4
+       vmovups   xmm16,[rax+r10+10]
        vmulps    xmm17,xmm16,xmm16
        vpermilps xmm18,xmm17,0B1
        vaddps    xmm17,xmm18,xmm17
@@ -348,25 +286,18 @@ M00_L00:
        vmulps    xmm19,xmm19,xmm16
        vfmadd213ps xmm18,xmm3,xmm19
        vfmadd213ps xmm17,xmm2,xmm18
-       cmp       edx,[r8+8]
-       jae       short M00_L01
        vpermilps xmm16,xmm16,0B1
        vunpckhps xmm5,xmm5,xmm5
        vbroadcastss xmm5,xmm5
        vmulps    xmm5,xmm16,xmm5
        vfmadd213ps xmm5,xmm4,xmm17
-       vmovups   [r8+rbx+10],xmm5
-       mov       edx,r9d
+       vmovups   [rcx+r8+10],xmm5
        cmp       edx,1869F
        jl        near ptr M00_L00
-       vmovaps   xmm6,[rsp+20]
-       add       rsp,30
-       pop       rbx
+       vmovaps   xmm6,[rsp]
+       add       rsp,18
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 333
+; Total bytes of code 302
 ```
 </details>
 
@@ -377,33 +308,28 @@ M00_L01:
 
 ```assembly
 ; System.Numerics.Bench.StressQuaternion`1[[System.Single, System.Private.CoreLib]].Divide()
-       sub       rsp,28
-       vmovss    xmm0,dword ptr [7FF915F63158]
-       xor       eax,eax
+       mov       rax,27C2F400BE0
+       mov       rax,[rax]
+       vmovss    xmm0,dword ptr [7FFDDA92DBE0]
+       mov       rcx,27C2F400BE8
+       mov       rcx,[rcx]
+       xor       edx,edx
 M00_L00:
-       mov       rdx,[rcx+10]
-       mov       r8,[rcx+8]
-       mov       r10,r8
-       mov       r9d,[r10+8]
-       cmp       eax,r9d
-       jae       near ptr M00_L01
-       mov       r11,rax
-       shl       r11,4
-       lea       r10,[r10+r11+10]
+       mov       r8,rdx
+       shl       r8,4
+       lea       r10,[rax+r8+10]
        vmovss    xmm1,dword ptr [r10]
        vmovss    xmm2,dword ptr [r10+4]
        vmovss    xmm3,dword ptr [r10+8]
        vmovss    xmm4,dword ptr [r10+0C]
-       lea       r10d,[rax+1]
-       cmp       r10d,r9d
-       jae       near ptr M00_L01
-       mov       r9d,r10d
-       shl       r9,4
-       lea       r8,[r8+r9+10]
-       vmovss    xmm5,dword ptr [r8]
-       vmovss    xmm16,dword ptr [r8+4]
-       vmovss    xmm17,dword ptr [r8+8]
-       vmovss    xmm18,dword ptr [r8+0C]
+       inc       edx
+       mov       r10d,edx
+       shl       r10,4
+       lea       r10,[rax+r10+10]
+       vmovss    xmm5,dword ptr [r10]
+       vmovss    xmm16,dword ptr [r10+4]
+       vmovss    xmm17,dword ptr [r10+8]
+       vmovss    xmm18,dword ptr [r10+0C]
        vmulss    xmm19,xmm5,xmm5
        vmulss    xmm20,xmm16,xmm16
        vaddss    xmm19,xmm20,xmm19
@@ -413,11 +339,11 @@ M00_L00:
        vaddss    xmm19,xmm20,xmm19
        vdivss    xmm19,xmm0,xmm19
        vmulss    xmm5,xmm19,xmm5
-       vxorps    xmm5,xmm5,[7FF915F63160]
+       vxorps    xmm5,xmm5,[7FFDDA92DBF0]
        vmulss    xmm16,xmm16,xmm19
-       vxorps    xmm16,xmm16,[7FF915F63170]
+       vxorps    xmm16,xmm16,[7FFDDA92DC00]
        vmulss    xmm17,xmm17,xmm19
-       vxorps    xmm17,xmm17,[7FF915F63180]
+       vxorps    xmm17,xmm17,[7FFDDA92DC10]
        vmulss    xmm18,xmm18,xmm19
        vmulss    xmm19,xmm17,xmm2
        vmulss    xmm20,xmm16,xmm3
@@ -447,22 +373,16 @@ M00_L00:
        vaddss    xmm3,xmm21,xmm3
        vmulss    xmm4,xmm18,xmm4
        vsubss    xmm4,xmm4,xmm22
-       cmp       eax,[rdx+8]
-       jae       short M00_L01
-       lea       rax,[rdx+r11+10]
-       vmovss    dword ptr [rax],xmm1
-       vmovss    dword ptr [rax+4],xmm2
-       vmovss    dword ptr [rax+8],xmm3
-       vmovss    dword ptr [rax+0C],xmm4
-       mov       eax,r10d
-       cmp       eax,1869F
+       lea       r8,[rcx+r8+10]
+       vmovss    dword ptr [r8],xmm1
+       vmovss    dword ptr [r8+4],xmm2
+       vmovss    dword ptr [r8+8],xmm3
+       vmovss    dword ptr [r8+0C],xmm4
+       mov       edx,edx
+       cmp       edx,1869F
        jl        near ptr M00_L00
-       add       rsp,28
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 438
+; Total bytes of code 414
 ```
 </details></br>
 
@@ -473,7 +393,7 @@ xychart
     title "100k objects"
     x-axis [Quat, System.Numerics.Quaternion, Silk.NET.Quaternion]
     y-axis "time (μs)" 0 --> 500
-    bar [48, 42, 114]
+    bar [26, 25, 84]
 ```
 
 ### Quat&lt;float&gt;
@@ -483,31 +403,21 @@ xychart
 
 ```assembly
 ; System.Numerics.Bench.StressQuat`1[[System.Single, System.Private.CoreLib]].Conjugate()
-       sub       rsp,28
-       mov       rax,[rcx+10]
-       xor       edx,edx
-       nop       word ptr [rax+rax]
+       mov       rax,12B96400BE0
+       mov       rax,[rax]
+       mov       rcx,12B96400BE8
+       mov       rcx,[rcx]
+       mov       edx,10
+       mov       r8d,186A0
 M00_L00:
-       mov       r8,rax
-       mov       r10,[rcx+8]
-       cmp       edx,[r10+8]
-       jae       short M00_L01
-       mov       r9,rdx
-       shl       r9,4
-       vmovups   xmm0,[r10+r9+10]
-       vmulps    xmm0,xmm0,[7FF915F93FE0]
-       cmp       edx,[r8+8]
-       jae       short M00_L01
-       vmovups   [r8+r9+10],xmm0
-       inc       edx
-       cmp       edx,186A0
-       jl        short M00_L00
-       add       rsp,28
+       vmovups   xmm0,[rax+rdx]
+       vmulps    xmm0,xmm0,[7FFDDA91DC30]
+       vmovups   [rcx+rdx],xmm0
+       add       rdx,10
+       dec       r8d
+       jne       short M00_L00
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 85
+; Total bytes of code 65
 ```
 </details>
 
@@ -518,30 +428,21 @@ M00_L01:
 
 ```assembly
 ; System.Numerics.Bench.StressQuaternion.Conjugate()
-       sub       rsp,28
-       mov       rax,[rcx+10]
-       vmovups   xmm0,[7FF915F32510]
-       xor       edx,edx
+       mov       rax,1ADDAC00BE0
+       mov       rax,[rax]
+       vmovups   xmm0,[7FFDDA8FC790]
+       mov       rcx,1ADDAC00BE8
+       mov       rcx,[rcx]
+       mov       edx,10
+       mov       r8d,186A0
 M00_L00:
-       mov       r8,rax
-       mov       r10,[rcx+8]
-       cmp       edx,[r10+8]
-       jae       short M00_L01
-       mov       r9,rdx
-       shl       r9,4
-       vmulps    xmm1,xmm0,[r10+r9+10]
-       cmp       edx,[r8+8]
-       jae       short M00_L01
-       vmovups   [r8+r9+10],xmm1
-       inc       edx
-       cmp       edx,186A0
-       jl        short M00_L00
-       add       rsp,28
+       vmulps    xmm1,xmm0,[rax+rdx]
+       vmovups   [rcx+rdx],xmm1
+       add       rdx,10
+       dec       r8d
+       jne       short M00_L00
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 79
+; Total bytes of code 65
 ```
 </details>
 
@@ -552,39 +453,31 @@ M00_L01:
 
 ```assembly
 ; System.Numerics.Bench.StressQuaternion`1[[System.Single, System.Private.CoreLib]].Conjugate()
-       sub       rsp,28
-       xor       eax,eax
+       mov       rax,1C783800BE0
+       mov       rax,[rax]
+       mov       rcx,1C783800BE8
+       mov       rcx,[rcx]
+       mov       edx,10
+       mov       r8d,186A0
 M00_L00:
-       mov       rdx,[rcx+10]
-       mov       r8,[rcx+8]
-       cmp       eax,[r8+8]
-       jae       short M00_L01
-       mov       r10,rax
-       shl       r10,4
-       lea       r8,[r8+r10+10]
-       vmovss    xmm0,dword ptr [r8]
-       vmovss    xmm1,dword ptr [r8+4]
-       vmovss    xmm2,dword ptr [r8+8]
-       vmovss    xmm3,dword ptr [r8+0C]
-       vxorps    xmm0,xmm0,[7FF915F92B40]
-       vxorps    xmm1,xmm1,[7FF915F92B40]
-       vxorps    xmm2,xmm2,[7FF915F92B40]
-       cmp       eax,[rdx+8]
-       jae       short M00_L01
-       lea       rdx,[rdx+r10+10]
-       vmovss    dword ptr [rdx],xmm0
-       vmovss    dword ptr [rdx+4],xmm1
-       vmovss    dword ptr [rdx+8],xmm2
-       vmovss    dword ptr [rdx+0C],xmm3
-       inc       eax
-       cmp       eax,186A0
-       jl        short M00_L00
-       add       rsp,28
+       lea       r10,[rax+rdx]
+       vmovss    xmm0,dword ptr [r10]
+       vmovss    xmm1,dword ptr [r10+4]
+       vmovss    xmm2,dword ptr [r10+8]
+       vmovss    xmm3,dword ptr [r10+0C]
+       vxorps    xmm0,xmm0,[7FFDDA91CD00]
+       vxorps    xmm1,xmm1,[7FFDDA91CD00]
+       vxorps    xmm2,xmm2,[7FFDDA91CD00]
+       lea       r10,[rcx+rdx]
+       vmovss    dword ptr [r10],xmm0
+       vmovss    dword ptr [r10+4],xmm1
+       vmovss    dword ptr [r10+8],xmm2
+       vmovss    dword ptr [r10+0C],xmm3
+       add       rdx,10
+       dec       r8d
+       jne       short M00_L00
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 128
+; Total bytes of code 125
 ```
 </details></br>
 
@@ -595,7 +488,7 @@ xychart
     title "100k objects"
     x-axis [Quat, System.Numerics.Quaternion, Silk.NET.Quaternion]
     y-axis "time (μs)" 0 --> 500
-    bar [74, 69, 143]
+    bar [73, 60, 124]
 ```
 
 ### Quat&lt;float&gt;
@@ -605,39 +498,30 @@ xychart
 
 ```assembly
 ; System.Numerics.Bench.StressQuat`1[[System.Single, System.Private.CoreLib]].Inverse()
-       sub       rsp,28
-       mov       rax,[rcx+10]
-       xor       edx,edx
+       mov       rax,1784C800BE0
+       mov       rax,[rax]
+       mov       rcx,1784C800BE8
+       mov       rcx,[rcx]
+       mov       edx,10
+       mov       r8d,186A0
 M00_L00:
-       mov       r8,rax
-       mov       r10,[rcx+8]
-       cmp       edx,[r10+8]
-       jae       short M00_L01
-       mov       r9,rdx
-       shl       r9,4
-       vmovups   xmm0,[r10+r9+10]
-       vmulps    xmm1,xmm0,[7FF915FA3E80]
+       vmovups   xmm0,[rax+rdx]
+       vmulps    xmm1,xmm0,[7FFDDA90E5F0]
        vmulps    xmm0,xmm0,xmm0
        vpermilps xmm2,xmm0,0B1
        vaddps    xmm0,xmm2,xmm0
        vpermilps xmm2,xmm0,4E
        vaddps    xmm0,xmm2,xmm0
        vbroadcastss xmm0,xmm0
-       cmp       edx,[r8+8]
-       jae       short M00_L01
        vdivps    xmm1,xmm1,xmm0
-       vcmpnleps xmm0,xmm0,[7FF915FA3E90]
+       vcmpnleps xmm0,xmm0,[7FFDDA90E600]
        vandps    xmm0,xmm0,xmm1
-       vmovups   [r8+r9+10],xmm0
-       inc       edx
-       cmp       edx,186A0
-       jl        short M00_L00
-       add       rsp,28
+       vmovups   [rcx+rdx],xmm0
+       add       rdx,10
+       dec       r8d
+       jne       short M00_L00
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 125
+; Total bytes of code 111
 ```
 </details>
 
@@ -648,40 +532,31 @@ M00_L01:
 
 ```assembly
 ; System.Numerics.Bench.StressQuaternion.Inverse()
-       sub       rsp,28
-       mov       rax,[rcx+10]
-       vmovups   xmm0,[7FF915F42110]
-       vbroadcastss xmm1,dword ptr [7FF915F42120]
-       xor       edx,edx
+       mov       rax,2D52E400BE0
+       mov       rax,[rax]
+       mov       rcx,2D52E400BE8
+       mov       rcx,[rcx]
+       vmovups   xmm0,[7FFDDA8EC4E0]
+       vbroadcastss xmm1,dword ptr [7FFDDA8EC4F0]
+       mov       edx,10
+       mov       r8d,186A0
 M00_L00:
-       mov       r8,rax
-       mov       r10,[rcx+8]
-       cmp       edx,[r10+8]
-       jae       short M00_L01
-       mov       r9,rdx
-       shl       r9,4
-       vmovups   xmm2,[r10+r9+10]
+       vmovups   xmm2,[rax+rdx]
        vmulps    xmm3,xmm2,xmm2
        vpermilps xmm4,xmm3,0B1
        vaddps    xmm3,xmm4,xmm3
        vpermilps xmm4,xmm3,4E
        vaddps    xmm3,xmm4,xmm3
-       cmp       edx,[r8+8]
-       jae       short M00_L01
        vmulps    xmm2,xmm0,xmm2
        vdivps    xmm2,xmm2,xmm3
        vcmpnleps xmm3,xmm3,xmm1
        vandps    xmm2,xmm3,xmm2
-       vmovups   [r8+r9+10],xmm2
-       inc       edx
-       cmp       edx,186A0
-       jl        short M00_L00
-       add       rsp,28
+       vmovups   [rcx+rdx],xmm2
+       add       rdx,10
+       dec       r8d
+       jne       short M00_L00
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 129
+; Total bytes of code 115
 ```
 </details>
 
@@ -692,21 +567,19 @@ M00_L01:
 
 ```assembly
 ; System.Numerics.Bench.StressQuaternion`1[[System.Single, System.Private.CoreLib]].Inverse()
-       sub       rsp,28
-       vmovss    xmm0,dword ptr [7FF915F62C0C]
-       xor       eax,eax
+       mov       rax,23829400BE0
+       mov       rax,[rax]
+       vmovss    xmm0,dword ptr [7FFDDA91DB28]
+       mov       rcx,23829400BE8
+       mov       rcx,[rcx]
+       mov       edx,10
+       mov       r8d,186A0
 M00_L00:
-       mov       rdx,[rcx+10]
-       mov       r8,[rcx+8]
-       cmp       eax,[r8+8]
-       jae       near ptr M00_L01
-       mov       r10,rax
-       shl       r10,4
-       lea       r8,[r8+r10+10]
-       vmovss    xmm1,dword ptr [r8]
-       vmovss    xmm2,dword ptr [r8+4]
-       vmovss    xmm3,dword ptr [r8+8]
-       vmovss    xmm4,dword ptr [r8+0C]
+       lea       r10,[rax+rdx]
+       vmovss    xmm1,dword ptr [r10]
+       vmovss    xmm2,dword ptr [r10+4]
+       vmovss    xmm3,dword ptr [r10+8]
+       vmovss    xmm4,dword ptr [r10+0C]
        vmulss    xmm5,xmm1,xmm1
        vmulss    xmm16,xmm2,xmm2
        vaddss    xmm5,xmm16,xmm5
@@ -716,28 +589,22 @@ M00_L00:
        vaddss    xmm5,xmm16,xmm5
        vdivss    xmm5,xmm0,xmm5
        vmulss    xmm1,xmm1,xmm5
-       vxorps    xmm1,xmm1,[7FF915F62C10]
+       vxorps    xmm1,xmm1,[7FFDDA91DB30]
        vmulss    xmm2,xmm2,xmm5
-       vxorps    xmm2,xmm2,[7FF915F62C20]
+       vxorps    xmm2,xmm2,[7FFDDA91DB40]
        vmulss    xmm3,xmm3,xmm5
-       vxorps    xmm3,xmm3,[7FF915F62C30]
+       vxorps    xmm3,xmm3,[7FFDDA91DB50]
        vmulss    xmm4,xmm4,xmm5
-       cmp       eax,[rdx+8]
-       jae       short M00_L01
-       lea       rdx,[rdx+r10+10]
-       vmovss    dword ptr [rdx],xmm1
-       vmovss    dword ptr [rdx+4],xmm2
-       vmovss    dword ptr [rdx+8],xmm3
-       vmovss    dword ptr [rdx+0C],xmm4
-       inc       eax
-       cmp       eax,186A0
-       jl        near ptr M00_L00
-       add       rsp,28
+       lea       r10,[rcx+rdx]
+       vmovss    dword ptr [r10],xmm1
+       vmovss    dword ptr [r10+4],xmm2
+       vmovss    dword ptr [r10+8],xmm3
+       vmovss    dword ptr [r10+0C],xmm4
+       add       rdx,10
+       dec       r8d
+       jne       near ptr M00_L00
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 204
+; Total bytes of code 197
 ```
 </details>
 
@@ -748,7 +615,7 @@ xychart
     title "100k objects"
     x-axis [Quat, System.Numerics.Quaternion, Silk.NET.Quaternion]
     y-axis "time (μs)" 0 --> 600
-    bar [173, 162, 586]
+    bar [173, 158, 542]
 ```
 
 ### Quat&lt;float&gt;
@@ -758,27 +625,20 @@ xychart
 
 ```assembly
 ; System.Numerics.Bench.StressQuat`1[[System.Single, System.Private.CoreLib]].Lerp()
-       push      rbx
-       sub       rsp,20
-       mov       rax,[rcx+10]
-       vbroadcastss xmm0,dword ptr [7FF8AF74E87C]
+       mov       rax,23B6C800BE0
+       mov       rax,[rax]
+       vbroadcastss xmm0,dword ptr [7FFDDA91E9B8]
+       mov       rcx,23B6C800BE8
+       mov       rcx,[rcx]
        xor       edx,edx
 M00_L00:
-       mov       r8,rax
-       mov       r10,[rcx+8]
-       mov       r9,r10
-       mov       r11d,[r9+8]
-       cmp       edx,r11d
-       jae       near ptr M00_L01
-       mov       rbx,rdx
-       shl       rbx,4
-       vmovups   xmm1,[r9+rbx+10]
-       lea       r9d,[rdx+1]
-       cmp       r9d,r11d
-       jae       near ptr M00_L01
-       mov       r11d,r9d
-       shl       r11,4
-       vmovups   xmm2,[r10+r11+10]
+       mov       r8,rdx
+       shl       r8,4
+       vmovups   xmm1,[rax+r8+10]
+       inc       edx
+       mov       r10d,edx
+       shl       r10,4
+       vmovups   xmm2,[rax+r10+10]
        vmulps    xmm3,xmm1,xmm2
        vpermilps xmm4,xmm3,0B1
        vaddps    xmm3,xmm4,xmm3
@@ -799,19 +659,11 @@ M00_L00:
        vsqrtss   xmm2,xmm2,xmm2
        vbroadcastss xmm2,xmm2
        vdivps    xmm1,xmm1,xmm2
-       cmp       edx,[r8+8]
-       jae       short M00_L01
-       vmovups   [r8+rbx+10],xmm1
-       mov       edx,r9d
+       vmovups   [rcx+r8+10],xmm1
        cmp       edx,1869F
        jl        near ptr M00_L00
-       add       rsp,20
-       pop       rbx
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 220
+; Total bytes of code 183
 ```
 </details>
 
@@ -822,27 +674,20 @@ M00_L01:
 
 ```assembly
 ; System.Numerics.Bench.StressQuaternion.Lerp()
-       push      rbx
-       sub       rsp,20
-       mov       rax,[rcx+10]
-       vbroadcastss xmm0,dword ptr [7FF915F52DD4]
+       mov       rax,2086C800BE0
+       mov       rax,[rax]
+       vbroadcastss xmm0,dword ptr [7FFDDA8BC7D0]
+       mov       rcx,2086C800BE8
+       mov       rcx,[rcx]
        xor       edx,edx
 M00_L00:
-       mov       r8,rax
-       mov       r10,[rcx+8]
-       mov       r9,r10
-       mov       r11d,[r9+8]
-       cmp       edx,r11d
-       jae       near ptr M00_L01
-       mov       rbx,rdx
-       shl       rbx,4
-       vmovups   xmm1,[r9+rbx+10]
-       lea       r9d,[rdx+1]
-       cmp       r9d,r11d
-       jae       near ptr M00_L01
-       mov       r11d,r9d
-       shl       r11,4
-       vmovups   xmm2,[r10+r11+10]
+       mov       r8,rdx
+       shl       r8,4
+       vmovups   xmm1,[rax+r8+10]
+       inc       edx
+       mov       r10d,edx
+       shl       r10,4
+       vmovups   xmm2,[rax+r10+10]
        vxorps    xmm3,xmm3,xmm3
        vmulps    xmm4,xmm2,xmm1
        vpermilps xmm5,xmm4,0B1
@@ -854,8 +699,6 @@ M00_L00:
        vxorps    xmm4,xmm0,xmm2
        vpblendmd xmm2{k1},xmm4,xmm2
        vfmadd231ps xmm2,xmm3,xmm1
-       cmp       edx,[r8+8]
-       jae       short M00_L01
        vmulps    xmm1,xmm2,xmm2
        vpermilps xmm3,xmm1,0B1
        vaddps    xmm1,xmm3,xmm1
@@ -863,17 +706,11 @@ M00_L00:
        vaddps    xmm1,xmm3,xmm1
        vsqrtps   xmm1,xmm1
        vdivps    xmm1,xmm2,xmm1
-       vmovups   [r8+rbx+10],xmm1
-       mov       edx,r9d
+       vmovups   [rcx+r8+10],xmm1
        cmp       edx,1869F
        jl        near ptr M00_L00
-       add       rsp,20
-       pop       rbx
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 210
+; Total bytes of code 173
 ```
 </details>
 
@@ -884,58 +721,46 @@ M00_L01:
 
 ```assembly
 ; System.Numerics.Bench.StressQuaternion`1[[System.Single, System.Private.CoreLib]].Lerp()
-       push      r14
        push      rdi
        push      rsi
        push      rbp
        push      rbx
-       sub       rsp,60
+       sub       rsp,68
        vmovaps   [rsp+50],xmm6
-       mov       rbx,rcx
-       vmovss    xmm6,dword ptr [7FF915F93590]
-       xor       esi,esi
+       mov       rdx,25B98000BE0
+       mov       rbx,[rdx]
+       vmovss    xmm6,dword ptr [7FFDDA93E138]
+       mov       rdx,25B98000BE8
+       mov       rsi,[rdx]
+       xor       edi,edi
 M00_L00:
-       mov       rdi,[rbx+10]
-       mov       rdx,[rbx+8]
-       mov       r8,rdx
-       mov       ecx,[r8+8]
-       cmp       esi,ecx
-       jae       short M00_L01
-       mov       rbp,rsi
+       mov       rbp,rdi
        shl       rbp,4
-       vmovups   xmm3,[r8+rbp+10]
+       vmovups   xmm3,[rbx+rbp+10]
        vmovups   [rsp+30],xmm3
-       lea       r14d,[rsi+1]
-       cmp       r14d,ecx
-       jae       short M00_L01
-       mov       r8d,r14d
-       shl       r8,4
-       vmovups   xmm3,[rdx+r8+10]
+       inc       edi
+       mov       edx,edi
+       shl       rdx,4
+       vmovups   xmm3,[rbx+rdx+10]
        vmovups   [rsp+20],xmm3
        lea       rdx,[rsp+30]
        lea       r8,[rsp+20]
        vmovaps   xmm3,xmm6
        lea       rcx,[rsp+40]
-       call      qword ptr [7FF915F04588]; Silk.NET.Maths.Quaternion`1[[System.Single, System.Private.CoreLib]].Lerp(Silk.NET.Maths.Quaternion`1<Single>, Silk.NET.Maths.Quaternion`1<Single>, Single)
-       cmp       esi,[rdi+8]
-       jae       short M00_L01
+       call      qword ptr [7FFDDA84E8C8]; Silk.NET.Maths.Quaternion`1[[System.Single, System.Private.CoreLib]].Lerp(Silk.NET.Maths.Quaternion`1<Single>, Silk.NET.Maths.Quaternion`1<Single>, Single)
        vmovups   xmm0,[rsp+40]
-       vmovups   [rdi+rbp+10],xmm0
-       mov       esi,r14d
-       cmp       esi,1869F
+       vmovups   [rsi+rbp+10],xmm0
+       mov       edi,edi
+       cmp       edi,1869F
        jl        short M00_L00
        vmovaps   xmm6,[rsp+50]
-       add       rsp,60
+       add       rsp,68
        pop       rbx
        pop       rbp
        pop       rsi
        pop       rdi
-       pop       r14
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 173
+; Total bytes of code 151
 
 ; Silk.NET.Maths.Quaternion`1[[System.Single, System.Private.CoreLib]].Lerp(Silk.NET.Maths.Quaternion`1<Single>, Silk.NET.Maths.Quaternion`1<Single>, Single)
        vmovss    xmm0,dword ptr [r8]
@@ -946,7 +771,7 @@ M00_L01:
        vmovss    xmm16,dword ptr [rdx+4]
        vmovss    xmm17,dword ptr [rdx+8]
        vmovss    xmm18,dword ptr [rdx+0C]
-       vmovss    xmm19,dword ptr [7FF915F90274]
+       vmovss    xmm19,dword ptr [7FFDDA93B1F4]
        vsubss    xmm20,xmm19,xmm3
        vmulss    xmm21,xmm5,xmm0
        vmulss    xmm22,xmm16,xmm1
@@ -1017,7 +842,7 @@ xychart
     title "100k objects"
     x-axis [Quat, System.Numerics.Quaternion, Silk.NET.Quaternion]
     y-axis "time (μs)" 0 --> 2000
-    bar [1155, 1158, 2018]
+    bar [1154, 1137, 2007]
 ```
 
 ### Quat&lt;float&gt;
@@ -1027,8 +852,6 @@ xychart
 
 ```assembly
 ; System.Numerics.Bench.StressQuat`1[[System.Single, System.Private.CoreLib]].Slerp()
-       push      r15
-       push      r14
        push      rdi
        push      rsi
        push      rbp
@@ -1042,26 +865,20 @@ xychart
        vmovaps   [rsp+40],xmm10
        vmovaps   [rsp+30],xmm11
        vmovaps   [rsp+20],xmm12
-       mov       rbx,rcx
-       mov       rsi,[rbx+10]
-       vmovss    xmm6,dword ptr [7FFB9B74F278]
+       mov       rax,261C7400BF0
+       mov       rbx,[rax]
+       vmovss    xmm6,dword ptr [7FFDDA93EE10]
+       mov       rax,261C7400BF8
+       mov       rsi,[rax]
        xor       edi,edi
 M00_L00:
-       mov       rbp,rsi
-       mov       rax,[rbx+8]
-       mov       rcx,rax
-       mov       edx,[rcx+8]
-       cmp       edi,edx
-       jae       near ptr M00_L05
-       mov       r14,rdi
-       shl       r14,4
-       vmovups   xmm7,[rcx+r14+10]
-       lea       r15d,[rdi+1]
-       cmp       r15d,edx
-       jae       near ptr M00_L05
-       mov       ecx,r15d
-       shl       rcx,4
-       vmovups   xmm8,[rax+rcx+10]
+       mov       rbp,rdi
+       shl       rbp,4
+       vmovups   xmm7,[rbx+rbp+10]
+       inc       edi
+       mov       eax,edi
+       shl       rax,4
+       vmovups   xmm8,[rbx+rax+10]
        vmulps    xmm0,xmm8,xmm7
        vpermilps xmm1,xmm0,0B1
        vaddps    xmm0,xmm1,xmm0
@@ -1073,31 +890,29 @@ M00_L00:
        test      eax,eax
        jl        near ptr M00_L04
 M00_L01:
-       vucomiss  xmm1,dword ptr [7FFB9B74F27C]
+       vucomiss  xmm1,dword ptr [7FFDDA93EE14]
        ja        near ptr M00_L03
        vmovaps   xmm0,xmm1
-       call      qword ptr [7FFB9B66E7C0]; System.Single.Acos(Single)
+       call      qword ptr [7FFDDA85E8B0]; System.Single.Acos(Single)
        vmovaps   xmm10,xmm0
        vmovaps   xmm0,xmm10
-       call      qword ptr [7FFB9B66E7D8]; System.Single.Sin(Single)
+       call      qword ptr [7FFDDA85E8C8]; System.Single.Sin(Single)
        vmovaps   xmm11,xmm0
        vdivss    xmm12,xmm6,xmm11
        vxorps    xmm0,xmm0,xmm0
        vmulss    xmm0,xmm10,xmm0
-       call      qword ptr [7FFB9B66E7D8]; System.Single.Sin(Single)
+       call      qword ptr [7FFDDA85E8C8]; System.Single.Sin(Single)
        vmulss    xmm0,xmm12,xmm0
        vmulss    xmm1,xmm11,xmm12
        vmulss    xmm9,xmm9,xmm1
 M00_L02:
-       cmp       edi,[rbp+8]
-       jae       near ptr M00_L05
        vbroadcastss xmm0,xmm0
        vmulps    xmm0,xmm0,xmm7
        vbroadcastss xmm1,xmm9
        vmulps    xmm1,xmm8,xmm1
        vaddps    xmm0,xmm1,xmm0
-       vmovups   [rbp+r14+10],xmm0
-       mov       edi,r15d
+       vmovups   [rsi+rbp+10],xmm0
+       mov       edi,edi
        cmp       edi,1869F
        jl        near ptr M00_L00
        vmovaps   xmm6,[rsp+80]
@@ -1112,25 +927,20 @@ M00_L02:
        pop       rbp
        pop       rsi
        pop       rdi
-       pop       r14
-       pop       r15
        ret
 M00_L03:
        vxorps    xmm0,xmm0,xmm0
        jmp       short M00_L02
 M00_L04:
-       vxorps    xmm1,xmm0,[7FFB9B74F280]
-       vmovss    xmm9,dword ptr [7FFB9B74F290]
+       vxorps    xmm1,xmm0,[7FFDDA93EE20]
+       vmovss    xmm9,dword ptr [7FFDDA93EE30]
        jmp       near ptr M00_L01
-M00_L05:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 405
+; Total bytes of code 365
 
 ; System.Single.Acos(Single)
        sub       rsp,28
        vzeroupper
-       call      00007FFBFAB34470
+       call      00007FFE39CF4470
        nop
        add       rsp,28
        ret
@@ -1139,7 +949,7 @@ M00_L05:
 ; System.Single.Sin(Single)
        sub       rsp,28
        vzeroupper
-       call      00007FFBFAB34570
+       call      00007FFE39CF4570
        nop
        add       rsp,28
        ret
@@ -1154,8 +964,6 @@ M00_L05:
 
 ```assembly
 ; System.Numerics.Bench.StressQuaternion.Slerp()
-       push      r15
-       push      r14
        push      rdi
        push      rsi
        push      rbp
@@ -1170,27 +978,21 @@ M00_L05:
        vmovaps   [rsp+40],xmm11
        vmovaps   [rsp+30],xmm12
        vmovaps   [rsp+20],xmm13
-       mov       rbx,rcx
-       mov       rsi,[rbx+10]
-       vmovss    xmm6,dword ptr [7FF9CE225204]
-       vmovss    xmm7,dword ptr [7FF9CE225208]
+       mov       rax,147D4C00BF0
+       mov       rbx,[rax]
+       vmovss    xmm6,dword ptr [7FFDDA8ED4FC]
+       vmovss    xmm7,dword ptr [7FFDDA8ED500]
+       mov       rax,147D4C00BF8
+       mov       rsi,[rax]
        xor       edi,edi
 M00_L00:
-       mov       rbp,rsi
-       mov       rax,[rbx+8]
-       mov       rcx,rax
-       mov       edx,[rcx+8]
-       cmp       edi,edx
-       jae       near ptr M00_L05
-       mov       r14,rdi
-       shl       r14,4
-       vmovups   xmm8,[rcx+r14+10]
-       lea       r15d,[rdi+1]
-       cmp       r15d,edx
-       jae       near ptr M00_L05
-       mov       ecx,r15d
-       shl       rcx,4
-       vmovups   xmm9,[rax+rcx+10]
+       mov       rbp,rdi
+       shl       rbp,4
+       vmovups   xmm8,[rbx+rbp+10]
+       inc       edi
+       mov       eax,edi
+       shl       rax,4
+       vmovups   xmm9,[rbx+rax+10]
        vmulps    xmm0,xmm8,xmm9
        vpermilps xmm1,xmm0,0B1
        vaddps    xmm0,xmm1,xmm0
@@ -1203,28 +1005,26 @@ M00_L00:
 M00_L01:
        vucomiss  xmm0,xmm7
        ja        near ptr M00_L03
-       call      qword ptr [7FF9CE16D470]; System.Single.Acos(Single)
+       call      qword ptr [7FFDDA83E478]; System.Single.Acos(Single)
        vmovaps   xmm11,xmm0
        vmovaps   xmm0,xmm11
-       call      qword ptr [7FF9CE16D4A0]; System.Single.Sin(Single)
+       call      qword ptr [7FFDDA83E4A8]; System.Single.Sin(Single)
        vmovaps   xmm12,xmm0
        vdivss    xmm13,xmm6,xmm12
        vxorps    xmm0,xmm0,xmm0
        vmulss    xmm0,xmm11,xmm0
-       call      qword ptr [7FF9CE16D4A0]; System.Single.Sin(Single)
+       call      qword ptr [7FFDDA83E4A8]; System.Single.Sin(Single)
        vmulss    xmm0,xmm13,xmm0
        vmulss    xmm1,xmm12,xmm13
        vmulss    xmm10,xmm10,xmm1
 M00_L02:
-       cmp       edi,[rbp+8]
-       jae       near ptr M00_L05
        vbroadcastss xmm0,xmm0
        vmulps    xmm0,xmm8,xmm0
        vbroadcastss xmm1,xmm10
        vmulps    xmm1,xmm9,xmm1
        vaddps    xmm0,xmm1,xmm0
-       vmovups   [rbp+r14+10],xmm0
-       mov       edi,r15d
+       vmovups   [rsi+rbp+10],xmm0
+       mov       edi,edi
        cmp       edi,1869F
        jl        near ptr M00_L00
        vmovaps   xmm6,[rsp+90]
@@ -1240,25 +1040,20 @@ M00_L02:
        pop       rbp
        pop       rsi
        pop       rdi
-       pop       r14
-       pop       r15
        ret
 M00_L03:
        vxorps    xmm0,xmm0,xmm0
        jmp       short M00_L02
 M00_L04:
-       vxorps    xmm0,xmm0,[7FF9CE225210]
-       vmovss    xmm10,dword ptr [7FF9CE225220]
+       vxorps    xmm0,xmm0,[7FFDDA8ED510]
+       vmovss    xmm10,dword ptr [7FFDDA8ED520]
        jmp       near ptr M00_L01
-M00_L05:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 418
+; Total bytes of code 378
 
 ; System.Single.Acos(Single)
        sub       rsp,28
        vzeroupper
-       call      00007FFA2D714470
+       call      00007FFE39CF4470
        nop
        add       rsp,28
        ret
@@ -1267,7 +1062,7 @@ M00_L05:
 ; System.Single.Sin(Single)
        sub       rsp,28
        vzeroupper
-       call      00007FFA2D714570
+       call      00007FFE39CF4570
        nop
        add       rsp,28
        ret
@@ -1282,9 +1077,7 @@ M00_L05:
 
 ```assembly
 ; System.Numerics.Bench.StressQuaternion`1[[System.Single, System.Private.CoreLib]].Slerp()
-       push      r15
        push      r14
-       push      r13
        push      rdi
        push      rsi
        push      rbp
@@ -1304,47 +1097,48 @@ M00_L05:
        xor       eax,eax
        mov       [rsp+30],rax
        mov       [rsp+28],rax
-       mov       rbx,rcx
+       mov       rax,13CBCC00BE0
+       mov       rbx,[rax]
        xor       esi,esi
        jmp       near ptr M00_L35
 M00_L00:
-       vucomisd  xmm1,qword ptr [7FF9CE2A83C8]
+       vucomisd  xmm1,qword ptr [7FFDDA9219A8]
        jb        short M00_L01
        vcvtss2sd xmm1,xmm1,xmm14
        vmulsd    xmm0,xmm1,xmm1
        vmulsd    xmm0,xmm0,xmm1
-       vmulsd    xmm0,xmm0,qword ptr [7FF9CE2A83D0]
+       vmulsd    xmm0,xmm0,qword ptr [7FFDDA9219B0]
        vaddsd    xmm15,xmm0,xmm1
        jmp       near ptr M00_L14
 M00_L01:
        vcvtss2sd xmm15,xmm15,xmm14
        jmp       near ptr M00_L14
 M00_L02:
-       xor       r13d,r13d
+       xor       r14d,r14d
        vmovd     edx,xmm0
        test      edx,edx
        jge       short M00_L03
-       vxorps    xmm0,xmm14,[7FF9CE2A83E0]
-       mov       r13d,1
+       vxorps    xmm0,xmm14,[7FFDDA9219C0]
+       mov       r14d,1
 M00_L03:
        vcvtss2sd xmm0,xmm0,xmm0
-       vmovsd    xmm2,qword ptr [7FF9CE2A83F0]
+       vmovsd    xmm2,qword ptr [7FFDDA9219D0]
        vucomisd  xmm2,xmm0
        jbe       near ptr M00_L12
-       vmulsd    xmm2,xmm0,qword ptr [7FF9CE2A83F8]
-       vaddsd    xmm2,xmm2,qword ptr [7FF9CE2A8400]
+       vmulsd    xmm2,xmm0,qword ptr [7FFDDA9219D8]
+       vaddsd    xmm2,xmm2,qword ptr [7FFDDA9219E0]
        vcmpordsd xmm3,xmm2,xmm2
        vandpd    xmm3,xmm3,xmm2
        mov       edx,7FFFFFFF
        vcvttsd2si eax,xmm3
-       vucomisd  xmm2,qword ptr [7FF9CE2A8408]
+       vucomisd  xmm2,qword ptr [7FFDDA9219E8]
        cmovb     edx,eax
        mov       [rsp+30],edx
        vxorps    xmm2,xmm2,xmm2
        vcvtsi2sd xmm2,xmm2,dword ptr [rsp+30]
-       vmulsd    xmm3,xmm2,qword ptr [7FF9CE2A8410]
+       vmulsd    xmm3,xmm2,qword ptr [7FFDDA9219F0]
        vsubsd    xmm15,xmm0,xmm3
-       vmulsd    xmm0,xmm2,qword ptr [7FF9CE2A8418]
+       vmulsd    xmm0,xmm2,qword ptr [7FFDDA9219F8]
        vsubsd    xmm0,xmm15,xmm0
        vmovq     rdx,xmm0
        add       rdx,rdx
@@ -1355,11 +1149,11 @@ M00_L03:
        cmp       rax,0F
        jle       short M00_L04
        vmovaps   xmm0,xmm15
-       vmulsd    xmm1,xmm2,qword ptr [7FF9CE2A8420]
+       vmulsd    xmm1,xmm2,qword ptr [7FFDDA921A00]
        vsubsd    xmm15,xmm0,xmm1
        vsubsd    xmm0,xmm0,xmm15
        vsubsd    xmm0,xmm0,xmm1
-       vmulsd    xmm1,xmm2,qword ptr [7FF9CE2A8428]
+       vmulsd    xmm1,xmm2,qword ptr [7FFDDA921A08]
        vsubsd    xmm0,xmm1,xmm0
        vsubsd    xmm0,xmm15,xmm0
 M00_L04:
@@ -1369,15 +1163,15 @@ M00_L04:
        je        short M00_L06
        vmulsd    xmm0,xmm0,xmm0
        vmulsd    xmm1,xmm0,xmm0
-       vmulsd    xmm2,xmm0,qword ptr [7FF9CE2A8430]
-       vaddsd    xmm2,xmm2,qword ptr [7FF9CE2A8438]
+       vmulsd    xmm2,xmm0,qword ptr [7FFDDA921A10]
+       vaddsd    xmm2,xmm2,qword ptr [7FFDDA921A18]
        vmulsd    xmm2,xmm1,xmm2
-       vmulsd    xmm3,xmm0,qword ptr [7FF9CE2A8440]
-       vaddsd    xmm3,xmm3,qword ptr [7FF9CE2A8448]
+       vmulsd    xmm3,xmm0,qword ptr [7FFDDA921A20]
+       vaddsd    xmm3,xmm3,qword ptr [7FFDDA921A28]
        vaddsd    xmm2,xmm2,xmm3
        vmulsd    xmm1,xmm1,xmm2
-       vmulsd    xmm0,xmm0,qword ptr [7FF9CE2A8450]
-       vaddsd    xmm0,xmm0,qword ptr [7FF9CE2A8458]
+       vmulsd    xmm0,xmm0,qword ptr [7FFDDA921A30]
+       vaddsd    xmm0,xmm0,qword ptr [7FFDDA921A38]
        vaddsd    xmm15,xmm1,xmm0
 M00_L05:
        jmp       near ptr M00_L13
@@ -1385,11 +1179,11 @@ M00_L06:
        vmulsd    xmm1,xmm0,xmm0
        vmulsd    xmm2,xmm1,xmm0
        vmulsd    xmm3,xmm1,xmm1
-       vmulsd    xmm4,xmm1,qword ptr [7FF9CE2A8460]
-       vaddsd    xmm4,xmm4,qword ptr [7FF9CE2A8468]
+       vmulsd    xmm4,xmm1,qword ptr [7FFDDA921A40]
+       vaddsd    xmm4,xmm4,qword ptr [7FFDDA921A48]
        vmulsd    xmm3,xmm3,xmm4
-       vmulsd    xmm1,xmm1,qword ptr [7FF9CE2A8470]
-       vaddsd    xmm1,xmm1,qword ptr [7FF9CE2A83D0]
+       vmulsd    xmm1,xmm1,qword ptr [7FFDDA921A50]
+       vaddsd    xmm1,xmm1,qword ptr [7FFDDA9219B0]
        vaddsd    xmm1,xmm3,xmm1
        vmulsd    xmm1,xmm2,xmm1
        vaddsd    xmm15,xmm0,xmm1
@@ -1400,14 +1194,14 @@ M00_L07:
        test      byte ptr [rsp+30],1
        je        short M00_L09
        vmulsd    xmm0,xmm0,xmm0
-       vmulsd    xmm0,xmm0,qword ptr [7FF9CE2A8448]
-       vaddsd    xmm15,xmm0,qword ptr [7FF9CE2A8458]
+       vmulsd    xmm0,xmm0,qword ptr [7FFDDA921A28]
+       vaddsd    xmm15,xmm0,qword ptr [7FFDDA921A38]
 M00_L08:
        jmp       near ptr M00_L13
 M00_L09:
        vmulsd    xmm1,xmm0,xmm0
        vmulsd    xmm1,xmm1,xmm0
-       vmulsd    xmm1,xmm1,qword ptr [7FF9CE2A83D0]
+       vmulsd    xmm1,xmm1,qword ptr [7FFDDA9219B0]
        vaddsd    xmm15,xmm1,xmm0
        jmp       short M00_L08
 M00_L10:
@@ -1416,43 +1210,43 @@ M00_L10:
        vmovaps   xmm15,xmm0
        jmp       short M00_L13
 M00_L11:
-       vmovsd    xmm15,qword ptr [7FF9CE2A8458]
+       vmovsd    xmm15,qword ptr [7FFDDA921A38]
        jmp       short M00_L13
 M00_L12:
        lea       rdx,[rsp+30]
-       call      qword ptr [7FF9CE1DE070]; Precode of Silk.NET.Maths.Scalar.<Sin_Ported>g__ReduceForLargeInput|84_2(Double, Int32 ByRef)
+       call      qword ptr [7FFDDA84EEC8]; Precode of Silk.NET.Maths.Scalar.<Sin_Ported>g__ReduceForLargeInput|84_2(Double, Int32 ByRef)
        test      byte ptr [rsp+30],1
        je        near ptr M00_L16
        vmulsd    xmm0,xmm0,xmm0
        vmulsd    xmm1,xmm0,xmm0
-       vmulsd    xmm2,xmm0,qword ptr [7FF9CE2A8430]
-       vaddsd    xmm2,xmm2,qword ptr [7FF9CE2A8438]
+       vmulsd    xmm2,xmm0,qword ptr [7FFDDA921A10]
+       vaddsd    xmm2,xmm2,qword ptr [7FFDDA921A18]
        vmulsd    xmm2,xmm1,xmm2
-       vmulsd    xmm3,xmm0,qword ptr [7FF9CE2A8440]
-       vaddsd    xmm3,xmm3,qword ptr [7FF9CE2A8448]
+       vmulsd    xmm3,xmm0,qword ptr [7FFDDA921A20]
+       vaddsd    xmm3,xmm3,qword ptr [7FFDDA921A28]
        vaddsd    xmm2,xmm2,xmm3
        vmulsd    xmm1,xmm1,xmm2
-       vmulsd    xmm0,xmm0,qword ptr [7FF9CE2A8450]
-       vaddsd    xmm0,xmm0,qword ptr [7FF9CE2A8458]
+       vmulsd    xmm0,xmm0,qword ptr [7FFDDA921A30]
+       vaddsd    xmm0,xmm0,qword ptr [7FFDDA921A38]
        vaddsd    xmm15,xmm1,xmm0
 M00_L13:
        mov       edx,[rsp+30]
        sar       edx,1
        mov       [rsp+30],edx
-       mov       edx,r13d
+       mov       edx,r14d
        and       edx,[rsp+30]
        mov       eax,[rsp+30]
        not       eax
        mov       [rsp+30],eax
-       andn      eax,r13d,[rsp+30]
+       andn      eax,r14d,[rsp+30]
        or        edx,eax
        test      dl,1
        jne       short M00_L14
-       vxorps    xmm15,xmm15,[7FF9CE2A8480]
+       vxorps    xmm15,xmm15,[7FFDDA921A60]
 M00_L14:
        vcvtsd2ss xmm0,xmm0,xmm15
 M00_L15:
-       vmovss    xmm1,dword ptr [7FF9CE2A8490]
+       vmovss    xmm1,dword ptr [7FFDDA921A70]
        vdivss    xmm15,xmm1,xmm0
        vxorps    xmm0,xmm0,xmm0
        vmulss    xmm0,xmm14,xmm0
@@ -1462,22 +1256,22 @@ M00_L15:
        and       edx,7FFFFFFF
        cmp       edx,7F800000
        jge       near ptr M00_L39
-       vandps    xmm1,xmm0,[7FF9CE2A84A0]
+       vandps    xmm1,xmm0,[7FFDDA921A80]
        vcvtss2sd xmm1,xmm1,xmm1
-       vmovsd    xmm2,qword ptr [7FF9CE2A84B0]
+       vmovsd    xmm2,qword ptr [7FFDDA921A90]
        vucomisd  xmm2,xmm1
        jb        near ptr M00_L20
-       vucomisd  xmm1,qword ptr [7FF9CE2A84B8]
+       vucomisd  xmm1,qword ptr [7FFDDA921A98]
        jb        near ptr M00_L18
        vcvtss2sd xmm1,xmm1,xmm0
        vmulsd    xmm0,xmm1,xmm1
        vmulsd    xmm2,xmm0,xmm1
        vmulsd    xmm3,xmm0,xmm0
-       vmulsd    xmm4,xmm0,qword ptr [7FF9CE2A8460]
-       vaddsd    xmm4,xmm4,qword ptr [7FF9CE2A8468]
+       vmulsd    xmm4,xmm0,qword ptr [7FFDDA921A40]
+       vaddsd    xmm4,xmm4,qword ptr [7FFDDA921A48]
        vmulsd    xmm3,xmm3,xmm4
-       vmulsd    xmm0,xmm0,qword ptr [7FF9CE2A8470]
-       vaddsd    xmm0,xmm0,qword ptr [7FF9CE2A83D0]
+       vmulsd    xmm0,xmm0,qword ptr [7FFDDA921A50]
+       vaddsd    xmm0,xmm0,qword ptr [7FFDDA9219B0]
        vaddsd    xmm0,xmm3,xmm0
        vmulsd    xmm0,xmm2,xmm0
        vaddsd    xmm0,xmm1,xmm0
@@ -1486,56 +1280,56 @@ M00_L16:
        vmulsd    xmm1,xmm0,xmm0
        vmulsd    xmm2,xmm1,xmm0
        vmulsd    xmm3,xmm1,xmm1
-       vmulsd    xmm4,xmm1,qword ptr [7FF9CE2A8460]
-       vaddsd    xmm4,xmm4,qword ptr [7FF9CE2A8468]
+       vmulsd    xmm4,xmm1,qword ptr [7FFDDA921A40]
+       vaddsd    xmm4,xmm4,qword ptr [7FFDDA921A48]
        vmulsd    xmm3,xmm3,xmm4
-       vmulsd    xmm1,xmm1,qword ptr [7FF9CE2A8470]
-       vaddsd    xmm1,xmm1,qword ptr [7FF9CE2A83D0]
+       vmulsd    xmm1,xmm1,qword ptr [7FFDDA921A50]
+       vaddsd    xmm1,xmm1,qword ptr [7FFDDA9219B0]
        vaddsd    xmm1,xmm3,xmm1
        vmulsd    xmm1,xmm2,xmm1
        vaddsd    xmm15,xmm0,xmm1
        jmp       near ptr M00_L13
 M00_L17:
-       vmovss    xmm0,dword ptr [7FF9CE2A84C0]
+       vmovss    xmm0,dword ptr [7FFDDA921AA0]
        jmp       near ptr M00_L15
 M00_L18:
-       vucomisd  xmm1,qword ptr [7FF9CE2A83C8]
+       vucomisd  xmm1,qword ptr [7FFDDA9219A8]
        jb        short M00_L19
        vcvtss2sd xmm0,xmm0,xmm0
        vmulsd    xmm1,xmm0,xmm0
        vmulsd    xmm1,xmm1,xmm0
-       vmulsd    xmm1,xmm1,qword ptr [7FF9CE2A83D0]
+       vmulsd    xmm1,xmm1,qword ptr [7FFDDA9219B0]
        vaddsd    xmm0,xmm1,xmm0
        jmp       near ptr M00_L32
 M00_L19:
        vcvtss2sd xmm0,xmm0,xmm0
        jmp       near ptr M00_L32
 M00_L20:
-       xor       r13d,r13d
+       xor       r14d,r14d
        vmovd     edx,xmm0
        test      edx,edx
        jge       short M00_L21
-       vxorps    xmm0,xmm0,[7FF9CE2A83E0]
-       mov       r13d,1
+       vxorps    xmm0,xmm0,[7FFDDA9219C0]
+       mov       r14d,1
 M00_L21:
        vcvtss2sd xmm0,xmm0,xmm0
-       vmovsd    xmm2,qword ptr [7FF9CE2A83F0]
+       vmovsd    xmm2,qword ptr [7FFDDA9219D0]
        vucomisd  xmm2,xmm0
        jbe       near ptr M00_L30
-       vmulsd    xmm2,xmm0,qword ptr [7FF9CE2A83F8]
-       vaddsd    xmm2,xmm2,qword ptr [7FF9CE2A8400]
+       vmulsd    xmm2,xmm0,qword ptr [7FFDDA9219D8]
+       vaddsd    xmm2,xmm2,qword ptr [7FFDDA9219E0]
        vcmpordsd xmm3,xmm2,xmm2
        vandpd    xmm3,xmm3,xmm2
        mov       edx,7FFFFFFF
        vcvttsd2si eax,xmm3
-       vucomisd  xmm2,qword ptr [7FF9CE2A8408]
+       vucomisd  xmm2,qword ptr [7FFDDA9219E8]
        cmovb     edx,eax
        mov       [rsp+28],edx
        vxorps    xmm2,xmm2,xmm2
        vcvtsi2sd xmm2,xmm2,dword ptr [rsp+28]
-       vmulsd    xmm3,xmm2,qword ptr [7FF9CE2A8410]
+       vmulsd    xmm3,xmm2,qword ptr [7FFDDA9219F0]
        vsubsd    xmm0,xmm0,xmm3
-       vmulsd    xmm3,xmm2,qword ptr [7FF9CE2A8418]
+       vmulsd    xmm3,xmm2,qword ptr [7FFDDA9219F8]
        vsubsd    xmm3,xmm0,xmm3
        vmovq     rdx,xmm3
        add       rdx,rdx
@@ -1546,11 +1340,11 @@ M00_L21:
        cmp       rax,0F
        jle       short M00_L22
        vmovaps   xmm3,xmm0
-       vmulsd    xmm1,xmm2,qword ptr [7FF9CE2A8420]
+       vmulsd    xmm1,xmm2,qword ptr [7FFDDA921A00]
        vsubsd    xmm0,xmm3,xmm1
        vsubsd    xmm3,xmm3,xmm0
        vsubsd    xmm1,xmm3,xmm1
-       vmulsd    xmm2,xmm2,qword ptr [7FF9CE2A8428]
+       vmulsd    xmm2,xmm2,qword ptr [7FFDDA921A08]
        vsubsd    xmm1,xmm2,xmm1
        vsubsd    xmm3,xmm0,xmm1
 M00_L22:
@@ -1560,15 +1354,15 @@ M00_L22:
        je        short M00_L24
        vmulsd    xmm3,xmm3,xmm3
        vmulsd    xmm0,xmm3,xmm3
-       vmulsd    xmm1,xmm3,qword ptr [7FF9CE2A8430]
-       vaddsd    xmm1,xmm1,qword ptr [7FF9CE2A8438]
+       vmulsd    xmm1,xmm3,qword ptr [7FFDDA921A10]
+       vaddsd    xmm1,xmm1,qword ptr [7FFDDA921A18]
        vmulsd    xmm1,xmm0,xmm1
-       vmulsd    xmm2,xmm3,qword ptr [7FF9CE2A8440]
-       vaddsd    xmm2,xmm2,qword ptr [7FF9CE2A8448]
+       vmulsd    xmm2,xmm3,qword ptr [7FFDDA921A20]
+       vaddsd    xmm2,xmm2,qword ptr [7FFDDA921A28]
        vaddsd    xmm1,xmm1,xmm2
        vmulsd    xmm0,xmm0,xmm1
-       vmulsd    xmm1,xmm3,qword ptr [7FF9CE2A8450]
-       vaddsd    xmm1,xmm1,qword ptr [7FF9CE2A8458]
+       vmulsd    xmm1,xmm3,qword ptr [7FFDDA921A30]
+       vaddsd    xmm1,xmm1,qword ptr [7FFDDA921A38]
        vaddsd    xmm0,xmm0,xmm1
 M00_L23:
        jmp       near ptr M00_L31
@@ -1576,11 +1370,11 @@ M00_L24:
        vmulsd    xmm0,xmm3,xmm3
        vmulsd    xmm1,xmm0,xmm3
        vmulsd    xmm2,xmm0,xmm0
-       vmulsd    xmm4,xmm0,qword ptr [7FF9CE2A8460]
-       vaddsd    xmm4,xmm4,qword ptr [7FF9CE2A8468]
+       vmulsd    xmm4,xmm0,qword ptr [7FFDDA921A40]
+       vaddsd    xmm4,xmm4,qword ptr [7FFDDA921A48]
        vmulsd    xmm2,xmm2,xmm4
-       vmulsd    xmm0,xmm0,qword ptr [7FF9CE2A8470]
-       vaddsd    xmm0,xmm0,qword ptr [7FF9CE2A83D0]
+       vmulsd    xmm0,xmm0,qword ptr [7FFDDA921A50]
+       vaddsd    xmm0,xmm0,qword ptr [7FFDDA9219B0]
        vaddsd    xmm0,xmm2,xmm0
        vmulsd    xmm0,xmm1,xmm0
        vaddsd    xmm0,xmm3,xmm0
@@ -1591,14 +1385,14 @@ M00_L25:
        test      byte ptr [rsp+28],1
        je        short M00_L27
        vmulsd    xmm3,xmm3,xmm3
-       vmulsd    xmm0,xmm3,qword ptr [7FF9CE2A8448]
-       vaddsd    xmm0,xmm0,qword ptr [7FF9CE2A8458]
+       vmulsd    xmm0,xmm3,qword ptr [7FFDDA921A28]
+       vaddsd    xmm0,xmm0,qword ptr [7FFDDA921A38]
 M00_L26:
        jmp       near ptr M00_L31
 M00_L27:
        vmulsd    xmm0,xmm3,xmm3
        vmulsd    xmm0,xmm0,xmm3
-       vmulsd    xmm0,xmm0,qword ptr [7FF9CE2A83D0]
+       vmulsd    xmm0,xmm0,qword ptr [7FFDDA9219B0]
        vaddsd    xmm0,xmm0,xmm3
        jmp       short M00_L26
 M00_L28:
@@ -1607,108 +1401,108 @@ M00_L28:
        vmovaps   xmm0,xmm3
        jmp       short M00_L31
 M00_L29:
-       vmovsd    xmm0,qword ptr [7FF9CE2A8458]
+       vmovsd    xmm0,qword ptr [7FFDDA921A38]
        jmp       short M00_L31
 M00_L30:
        lea       rdx,[rsp+28]
-       call      qword ptr [7FF9CE1DE070]; Precode of Silk.NET.Maths.Scalar.<Sin_Ported>g__ReduceForLargeInput|84_2(Double, Int32 ByRef)
+       call      qword ptr [7FFDDA84EEC8]; Precode of Silk.NET.Maths.Scalar.<Sin_Ported>g__ReduceForLargeInput|84_2(Double, Int32 ByRef)
        test      byte ptr [rsp+28],1
        je        near ptr M00_L38
        vmulsd    xmm0,xmm0,xmm0
        vmulsd    xmm1,xmm0,xmm0
-       vmulsd    xmm2,xmm0,qword ptr [7FF9CE2A8430]
-       vaddsd    xmm2,xmm2,qword ptr [7FF9CE2A8438]
+       vmulsd    xmm2,xmm0,qword ptr [7FFDDA921A10]
+       vaddsd    xmm2,xmm2,qword ptr [7FFDDA921A18]
        vmulsd    xmm2,xmm1,xmm2
-       vmulsd    xmm3,xmm0,qword ptr [7FF9CE2A8440]
-       vaddsd    xmm3,xmm3,qword ptr [7FF9CE2A8448]
+       vmulsd    xmm3,xmm0,qword ptr [7FFDDA921A20]
+       vaddsd    xmm3,xmm3,qword ptr [7FFDDA921A28]
        vaddsd    xmm2,xmm2,xmm3
        vmulsd    xmm1,xmm1,xmm2
-       vmulsd    xmm0,xmm0,qword ptr [7FF9CE2A8450]
-       vaddsd    xmm0,xmm0,qword ptr [7FF9CE2A8458]
+       vmulsd    xmm0,xmm0,qword ptr [7FFDDA921A30]
+       vaddsd    xmm0,xmm0,qword ptr [7FFDDA921A38]
        vaddsd    xmm0,xmm1,xmm0
 M00_L31:
        mov       eax,[rsp+28]
        sar       eax,1
        mov       [rsp+28],eax
-       mov       eax,r13d
+       mov       eax,r14d
        and       eax,[rsp+28]
        mov       ecx,[rsp+28]
        not       ecx
        mov       [rsp+28],ecx
-       andn      ecx,r13d,[rsp+28]
+       andn      ecx,r14d,[rsp+28]
        or        eax,ecx
        test      al,1
        jne       short M00_L32
-       vxorps    xmm0,xmm0,[7FF9CE2A84D0]
+       vxorps    xmm0,xmm0,[7FFDDA921AB0]
 M00_L32:
        vcvtsd2ss xmm0,xmm0,xmm0
 M00_L33:
        vmulss    xmm0,xmm15,xmm0
        vmovss    dword ptr [rsp+3C],xmm0
-       test      r15d,r15d
+       test      ebp,ebp
        jne       near ptr M00_L44
        vmovaps   xmm0,xmm14
-       call      qword ptr [7FF9CE267EA0]; Silk.NET.Maths.Scalar.Sin_Ported(Single)
+       call      qword ptr [7FFDDA84F048]; Silk.NET.Maths.Scalar.Sin_Ported(Single)
        vmulss    xmm14,xmm15,xmm0
 M00_L34:
        vmovss    xmm15,dword ptr [rsp+3C]
        vmulss    xmm0,xmm15,xmm6
        vmulss    xmm1,xmm14,xmm10
        vaddss    xmm6,xmm1,xmm0
-       vmulss    xmm0,xmm15,xmm7
-       vmulss    xmm1,xmm14,xmm11
-       vaddss    xmm7,xmm1,xmm0
+       vmovaps   xmm0,xmm15
+       vmovaps   xmm1,xmm7
+       call      qword ptr [7FFDDA84E778]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
+       vmovaps   xmm7,xmm0
+       vmovaps   xmm0,xmm14
+       vmovaps   xmm1,xmm11
+       call      qword ptr [7FFDDA84E778]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
+       vmovaps   xmm1,xmm0
+       vmovaps   xmm0,xmm7
+       call      qword ptr [7FFDDA84E7A8]; Silk.NET.Maths.Scalar.Add[[System.Single, System.Private.CoreLib]](Single, Single)
+       vmovaps   xmm7,xmm0
        vmovaps   xmm0,xmm15
        vmovaps   xmm1,xmm8
-       call      qword ptr [7FF9CE1DD950]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
+       call      qword ptr [7FFDDA84E778]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
        vmovaps   xmm8,xmm0
        vmovaps   xmm0,xmm14
        vmovaps   xmm1,xmm12
-       call      qword ptr [7FF9CE1DD950]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
+       call      qword ptr [7FFDDA84E778]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
        vmovaps   xmm1,xmm0
        vmovaps   xmm0,xmm8
-       call      qword ptr [7FF9CE1DD980]; Silk.NET.Maths.Scalar.Add[[System.Single, System.Private.CoreLib]](Single, Single)
+       call      qword ptr [7FFDDA84E7A8]; Silk.NET.Maths.Scalar.Add[[System.Single, System.Private.CoreLib]](Single, Single)
        vmovaps   xmm8,xmm0
        vmovaps   xmm0,xmm15
        vmovaps   xmm1,xmm9
-       call      qword ptr [7FF9CE1DD950]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
+       call      qword ptr [7FFDDA84E778]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
        vmovaps   xmm9,xmm0
        vmovaps   xmm0,xmm14
        vmovaps   xmm1,xmm13
-       call      qword ptr [7FF9CE1DD950]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
+       call      qword ptr [7FFDDA84E778]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
        vmovaps   xmm1,xmm0
        vmovaps   xmm0,xmm9
-       call      qword ptr [7FF9CE1DD980]; Silk.NET.Maths.Scalar.Add[[System.Single, System.Private.CoreLib]](Single, Single)
-       cmp       esi,[rdi+8]
-       jae       near ptr M00_L45
-       lea       rax,[rdi+rbp+10]
+       call      qword ptr [7FFDDA84E7A8]; Silk.NET.Maths.Scalar.Add[[System.Single, System.Private.CoreLib]](Single, Single)
+       mov       rax,13CBCC00BE8
+       mov       rax,[rax]
+       lea       rax,[rax+rdi+10]
        vmovss    dword ptr [rax],xmm6
        vmovss    dword ptr [rax+4],xmm7
        vmovss    dword ptr [rax+8],xmm8
        vmovss    dword ptr [rax+0C],xmm0
-       mov       esi,r14d
+       mov       esi,esi
        cmp       esi,1869F
        jge       near ptr M00_L37
 M00_L35:
-       mov       rdi,[rbx+10]
-       mov       rax,[rbx+8]
-       mov       rcx,rax
-       mov       edx,[rcx+8]
-       cmp       esi,edx
-       jae       near ptr M00_L45
-       mov       rbp,rsi
-       shl       rbp,4
-       lea       rcx,[rcx+rbp+10]
-       vmovss    xmm6,dword ptr [rcx]
-       vmovss    xmm7,dword ptr [rcx+4]
-       vmovss    xmm8,dword ptr [rcx+8]
-       vmovss    xmm9,dword ptr [rcx+0C]
-       lea       r14d,[rsi+1]
-       cmp       r14d,edx
-       jae       near ptr M00_L45
-       mov       ecx,r14d
-       shl       rcx,4
-       lea       rax,[rax+rcx+10]
+       mov       rdi,rsi
+       shl       rdi,4
+       lea       rax,[rbx+rdi+10]
+       vmovss    xmm6,dword ptr [rax]
+       vmovss    xmm7,dword ptr [rax+4]
+       vmovss    xmm8,dword ptr [rax+8]
+       vmovss    xmm9,dword ptr [rax+0C]
+       inc       esi
+       mov       eax,esi
+       shl       rax,4
+       lea       rax,[rbx+rax+10]
        vmovss    xmm10,dword ptr [rax]
        vmovss    xmm11,dword ptr [rax+4]
        vmovss    xmm12,dword ptr [rax+8]
@@ -1720,14 +1514,14 @@ M00_L35:
        vaddss    xmm0,xmm1,xmm0
        vmulss    xmm1,xmm9,xmm13
        vaddss    xmm0,xmm1,xmm0
-       xor       r15d,r15d
+       xor       ebp,ebp
        vxorps    xmm1,xmm1,xmm1
        vucomiss  xmm0,xmm1
        jb        near ptr M00_L42
 M00_L36:
-       vucomiss  xmm0,dword ptr [7FF9CE2A84E0]
+       vucomiss  xmm0,dword ptr [7FFDDA921AC0]
        ja        near ptr M00_L40
-       call      00007FFA2D714470
+       call      00007FFE39CF4470
        vmovaps   xmm14,xmm0
        vmovaps   xmm0,xmm14
        xor       edx,edx
@@ -1736,22 +1530,22 @@ M00_L36:
        and       edx,7FFFFFFF
        cmp       edx,7F800000
        jge       near ptr M00_L17
-       vandps    xmm1,xmm0,[7FF9CE2A84F0]
+       vandps    xmm1,xmm0,[7FFDDA921AD0]
        vcvtss2sd xmm1,xmm1,xmm1
-       vmovsd    xmm2,qword ptr [7FF9CE2A8500]
+       vmovsd    xmm2,qword ptr [7FFDDA921AE0]
        vucomisd  xmm2,xmm1
        jb        near ptr M00_L02
-       vucomisd  xmm1,qword ptr [7FF9CE2A8508]
+       vucomisd  xmm1,qword ptr [7FFDDA921AE8]
        jb        near ptr M00_L00
        vcvtss2sd xmm1,xmm1,xmm14
        vmulsd    xmm0,xmm1,xmm1
        vmulsd    xmm2,xmm0,xmm1
        vmulsd    xmm3,xmm0,xmm0
-       vmulsd    xmm4,xmm0,qword ptr [7FF9CE2A8460]
-       vaddsd    xmm4,xmm4,qword ptr [7FF9CE2A8468]
+       vmulsd    xmm4,xmm0,qword ptr [7FFDDA921A40]
+       vaddsd    xmm4,xmm4,qword ptr [7FFDDA921A48]
        vmulsd    xmm3,xmm3,xmm4
-       vmulsd    xmm0,xmm0,qword ptr [7FF9CE2A8470]
-       vaddsd    xmm0,xmm0,qword ptr [7FF9CE2A83D0]
+       vmulsd    xmm0,xmm0,qword ptr [7FFDDA921A50]
+       vaddsd    xmm0,xmm0,qword ptr [7FFDDA9219B0]
        vaddsd    xmm0,xmm3,xmm0
        vmulsd    xmm0,xmm2,xmm0
        vaddsd    xmm15,xmm1,xmm0
@@ -1772,52 +1566,47 @@ M00_L37:
        pop       rbp
        pop       rsi
        pop       rdi
-       pop       r13
        pop       r14
-       pop       r15
        ret
 M00_L38:
        vmulsd    xmm1,xmm0,xmm0
        vmulsd    xmm2,xmm1,xmm0
        vmulsd    xmm3,xmm1,xmm1
-       vmulsd    xmm4,xmm1,qword ptr [7FF9CE2A8460]
-       vaddsd    xmm4,xmm4,qword ptr [7FF9CE2A8468]
+       vmulsd    xmm4,xmm1,qword ptr [7FFDDA921A40]
+       vaddsd    xmm4,xmm4,qword ptr [7FFDDA921A48]
        vmulsd    xmm3,xmm3,xmm4
-       vmulsd    xmm1,xmm1,qword ptr [7FF9CE2A8470]
-       vaddsd    xmm1,xmm1,qword ptr [7FF9CE2A83D0]
+       vmulsd    xmm1,xmm1,qword ptr [7FFDDA921A50]
+       vaddsd    xmm1,xmm1,qword ptr [7FFDDA9219B0]
        vaddsd    xmm1,xmm3,xmm1
        vmulsd    xmm1,xmm2,xmm1
        vaddsd    xmm0,xmm0,xmm1
        jmp       near ptr M00_L31
 M00_L39:
-       vmovss    xmm0,dword ptr [7FF9CE2A84C0]
+       vmovss    xmm0,dword ptr [7FFDDA921AA0]
        jmp       near ptr M00_L33
 M00_L40:
        vxorps    xmm1,xmm1,xmm1
        vxorps    xmm15,xmm15,xmm15
-       test      r15d,r15d
+       test      ebp,ebp
        jne       short M00_L43
-       vmovss    xmm14,dword ptr [7FF9CE2A8490]
+       vmovss    xmm14,dword ptr [7FFDDA921A70]
 M00_L41:
        vmovss    dword ptr [rsp+3C],xmm15
        jmp       near ptr M00_L34
 M00_L42:
-       mov       r15d,1
-       vxorps    xmm0,xmm0,[7FF9CE2A83E0]
+       mov       ebp,1
+       vxorps    xmm0,xmm0,[7FFDDA9219C0]
        jmp       near ptr M00_L36
 M00_L43:
-       vmovss    xmm14,dword ptr [7FF9CE2A8510]
+       vmovss    xmm14,dword ptr [7FFDDA921AF0]
        jmp       short M00_L41
 M00_L44:
        vmovaps   xmm0,xmm14
-       call      qword ptr [7FF9CE267EA0]; Silk.NET.Maths.Scalar.Sin_Ported(Single)
+       call      qword ptr [7FFDDA84F048]; Silk.NET.Maths.Scalar.Sin_Ported(Single)
        vmulss    xmm0,xmm15,xmm0
-       vxorps    xmm14,xmm0,[7FF9CE2A83E0]
+       vxorps    xmm14,xmm0,[7FFDDA9219C0]
        jmp       near ptr M00_L34
-M00_L45:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 2435
+; Total bytes of code 2436
 
 ; Silk.NET.Maths.Scalar.Sin_Ported(Single)
        push      rbx
@@ -1829,33 +1618,33 @@ M00_L45:
        and       edx,7FFFFFFF
        cmp       edx,7F800000
        jge       near ptr M01_L16
-       vandps    xmm1,xmm0,[7FF9CE2A9060]
+       vandps    xmm1,xmm0,[7FFDDA1665B0]
        vcvtss2sd xmm1,xmm1,xmm1
-       vmovsd    xmm2,qword ptr [7FF9CE2A9070]
+       vmovsd    xmm2,qword ptr [7FFDDA1665C0]
        vucomisd  xmm2,xmm1
        jb        near ptr M01_L02
-       vucomisd  xmm1,qword ptr [7FF9CE2A9078]
+       vucomisd  xmm1,qword ptr [7FFDDA1665C8]
        jb        short M01_L00
        vcvtss2sd xmm1,xmm1,xmm0
        vmulsd    xmm0,xmm1,xmm1
        vmulsd    xmm2,xmm0,xmm1
        vmulsd    xmm3,xmm0,xmm0
-       vmulsd    xmm4,xmm0,qword ptr [7FF9CE2A9080]
-       vaddsd    xmm4,xmm4,qword ptr [7FF9CE2A9088]
+       vmulsd    xmm4,xmm0,qword ptr [7FFDDA1665D0]
+       vaddsd    xmm4,xmm4,qword ptr [7FFDDA1665D8]
        vmulsd    xmm3,xmm3,xmm4
-       vmulsd    xmm0,xmm0,qword ptr [7FF9CE2A9090]
-       vaddsd    xmm0,xmm0,qword ptr [7FF9CE2A9098]
+       vmulsd    xmm0,xmm0,qword ptr [7FFDDA1665E0]
+       vaddsd    xmm0,xmm0,qword ptr [7FFDDA1665E8]
        vaddsd    xmm0,xmm3,xmm0
        vmulsd    xmm0,xmm2,xmm0
        vaddsd    xmm6,xmm1,xmm0
        jmp       near ptr M01_L14
 M01_L00:
-       vucomisd  xmm1,qword ptr [7FF9CE2A90A0]
+       vucomisd  xmm1,qword ptr [7FFDDA1665F0]
        jb        short M01_L01
        vcvtss2sd xmm0,xmm0,xmm0
        vmulsd    xmm1,xmm0,xmm0
        vmulsd    xmm1,xmm1,xmm0
-       vmulsd    xmm1,xmm1,qword ptr [7FF9CE2A9098]
+       vmulsd    xmm1,xmm1,qword ptr [7FFDDA1665E8]
        vaddsd    xmm6,xmm1,xmm0
        jmp       near ptr M01_L14
 M01_L01:
@@ -1866,27 +1655,27 @@ M01_L02:
        vmovd     edx,xmm0
        test      edx,edx
        jge       short M01_L03
-       vxorps    xmm0,xmm0,[7FF9CE2A90B0]
+       vxorps    xmm0,xmm0,[7FFDDA166600]
        mov       ebx,1
 M01_L03:
        vcvtss2sd xmm0,xmm0,xmm0
-       vmovsd    xmm2,qword ptr [7FF9CE2A90C0]
+       vmovsd    xmm2,qword ptr [7FFDDA166610]
        vucomisd  xmm2,xmm0
        jbe       near ptr M01_L12
-       vmulsd    xmm2,xmm0,qword ptr [7FF9CE2A90C8]
-       vaddsd    xmm2,xmm2,qword ptr [7FF9CE2A90D0]
+       vmulsd    xmm2,xmm0,qword ptr [7FFDDA166618]
+       vaddsd    xmm2,xmm2,qword ptr [7FFDDA166620]
        vcmpordsd xmm3,xmm2,xmm2
        vandpd    xmm3,xmm3,xmm2
        mov       edx,7FFFFFFF
        vcvttsd2si eax,xmm3
-       vucomisd  xmm2,qword ptr [7FF9CE2A90D8]
+       vucomisd  xmm2,qword ptr [7FFDDA166628]
        cmovb     edx,eax
        mov       [rsp+28],edx
        vxorps    xmm2,xmm2,xmm2
        vcvtsi2sd xmm2,xmm2,dword ptr [rsp+28]
-       vmulsd    xmm3,xmm2,qword ptr [7FF9CE2A90E0]
+       vmulsd    xmm3,xmm2,qword ptr [7FFDDA166630]
        vsubsd    xmm6,xmm0,xmm3
-       vmulsd    xmm0,xmm2,qword ptr [7FF9CE2A90E8]
+       vmulsd    xmm0,xmm2,qword ptr [7FFDDA166638]
        vsubsd    xmm0,xmm6,xmm0
        vmovq     rdx,xmm0
        add       rdx,rdx
@@ -1897,11 +1686,11 @@ M01_L03:
        cmp       rax,0F
        jle       short M01_L04
        vmovaps   xmm0,xmm6
-       vmulsd    xmm1,xmm2,qword ptr [7FF9CE2A90F0]
+       vmulsd    xmm1,xmm2,qword ptr [7FFDDA166640]
        vsubsd    xmm6,xmm0,xmm1
        vsubsd    xmm0,xmm0,xmm6
        vsubsd    xmm0,xmm0,xmm1
-       vmulsd    xmm1,xmm2,qword ptr [7FF9CE2A90F8]
+       vmulsd    xmm1,xmm2,qword ptr [7FFDDA166648]
        vsubsd    xmm0,xmm1,xmm0
        vsubsd    xmm0,xmm6,xmm0
 M01_L04:
@@ -1911,15 +1700,15 @@ M01_L04:
        je        short M01_L06
        vmulsd    xmm0,xmm0,xmm0
        vmulsd    xmm1,xmm0,xmm0
-       vmulsd    xmm2,xmm0,qword ptr [7FF9CE2A9100]
-       vaddsd    xmm2,xmm2,qword ptr [7FF9CE2A9108]
+       vmulsd    xmm2,xmm0,qword ptr [7FFDDA166650]
+       vaddsd    xmm2,xmm2,qword ptr [7FFDDA166658]
        vmulsd    xmm2,xmm1,xmm2
-       vmulsd    xmm3,xmm0,qword ptr [7FF9CE2A9110]
-       vaddsd    xmm3,xmm3,qword ptr [7FF9CE2A9118]
+       vmulsd    xmm3,xmm0,qword ptr [7FFDDA166660]
+       vaddsd    xmm3,xmm3,qword ptr [7FFDDA166668]
        vaddsd    xmm2,xmm2,xmm3
        vmulsd    xmm1,xmm1,xmm2
-       vmulsd    xmm0,xmm0,qword ptr [7FF9CE2A9120]
-       vaddsd    xmm0,xmm0,qword ptr [7FF9CE2A9128]
+       vmulsd    xmm0,xmm0,qword ptr [7FFDDA166670]
+       vaddsd    xmm0,xmm0,qword ptr [7FFDDA166678]
        vaddsd    xmm6,xmm1,xmm0
 M01_L05:
        jmp       near ptr M01_L13
@@ -1927,11 +1716,11 @@ M01_L06:
        vmulsd    xmm1,xmm0,xmm0
        vmulsd    xmm2,xmm1,xmm0
        vmulsd    xmm3,xmm1,xmm1
-       vmulsd    xmm4,xmm1,qword ptr [7FF9CE2A9080]
-       vaddsd    xmm4,xmm4,qword ptr [7FF9CE2A9088]
+       vmulsd    xmm4,xmm1,qword ptr [7FFDDA1665D0]
+       vaddsd    xmm4,xmm4,qword ptr [7FFDDA1665D8]
        vmulsd    xmm3,xmm3,xmm4
-       vmulsd    xmm1,xmm1,qword ptr [7FF9CE2A9090]
-       vaddsd    xmm1,xmm1,qword ptr [7FF9CE2A9098]
+       vmulsd    xmm1,xmm1,qword ptr [7FFDDA1665E0]
+       vaddsd    xmm1,xmm1,qword ptr [7FFDDA1665E8]
        vaddsd    xmm1,xmm3,xmm1
        vmulsd    xmm1,xmm2,xmm1
        vaddsd    xmm6,xmm0,xmm1
@@ -1942,14 +1731,14 @@ M01_L07:
        test      byte ptr [rsp+28],1
        je        short M01_L09
        vmulsd    xmm0,xmm0,xmm0
-       vmulsd    xmm0,xmm0,qword ptr [7FF9CE2A9118]
-       vaddsd    xmm6,xmm0,qword ptr [7FF9CE2A9128]
+       vmulsd    xmm0,xmm0,qword ptr [7FFDDA166668]
+       vaddsd    xmm6,xmm0,qword ptr [7FFDDA166678]
 M01_L08:
        jmp       near ptr M01_L13
 M01_L09:
        vmulsd    xmm1,xmm0,xmm0
        vmulsd    xmm1,xmm1,xmm0
-       vmulsd    xmm1,xmm1,qword ptr [7FF9CE2A9098]
+       vmulsd    xmm1,xmm1,qword ptr [7FFDDA1665E8]
        vaddsd    xmm6,xmm1,xmm0
        jmp       short M01_L08
 M01_L10:
@@ -1958,24 +1747,24 @@ M01_L10:
        vmovaps   xmm6,xmm0
        jmp       short M01_L13
 M01_L11:
-       vmovsd    xmm6,qword ptr [7FF9CE2A9128]
+       vmovsd    xmm6,qword ptr [7FFDDA166678]
        jmp       short M01_L13
 M01_L12:
        lea       rdx,[rsp+28]
-       call      qword ptr [7FF9CE1DE070]; Precode of Silk.NET.Maths.Scalar.<Sin_Ported>g__ReduceForLargeInput|84_2(Double, Int32 ByRef)
+       call      qword ptr [7FFDDA84EEC8]; Precode of Silk.NET.Maths.Scalar.<Sin_Ported>g__ReduceForLargeInput|84_2(Double, Int32 ByRef)
        test      byte ptr [rsp+28],1
        je        near ptr M01_L15
        vmulsd    xmm0,xmm0,xmm0
        vmulsd    xmm1,xmm0,xmm0
-       vmulsd    xmm2,xmm0,qword ptr [7FF9CE2A9100]
-       vaddsd    xmm2,xmm2,qword ptr [7FF9CE2A9108]
+       vmulsd    xmm2,xmm0,qword ptr [7FFDDA166650]
+       vaddsd    xmm2,xmm2,qword ptr [7FFDDA166658]
        vmulsd    xmm2,xmm1,xmm2
-       vmulsd    xmm3,xmm0,qword ptr [7FF9CE2A9110]
-       vaddsd    xmm3,xmm3,qword ptr [7FF9CE2A9118]
+       vmulsd    xmm3,xmm0,qword ptr [7FFDDA166660]
+       vaddsd    xmm3,xmm3,qword ptr [7FFDDA166668]
        vaddsd    xmm2,xmm2,xmm3
        vmulsd    xmm1,xmm1,xmm2
-       vmulsd    xmm0,xmm0,qword ptr [7FF9CE2A9120]
-       vaddsd    xmm0,xmm0,qword ptr [7FF9CE2A9128]
+       vmulsd    xmm0,xmm0,qword ptr [7FFDDA166670]
+       vaddsd    xmm0,xmm0,qword ptr [7FFDDA166678]
        vaddsd    xmm6,xmm1,xmm0
 M01_L13:
        mov       eax,[rsp+28]
@@ -1990,7 +1779,7 @@ M01_L13:
        or        eax,ecx
        test      al,1
        jne       short M01_L14
-       vxorps    xmm6,xmm6,[7FF9CE2A9130]
+       vxorps    xmm6,xmm6,[7FFDDA166680]
 M01_L14:
        vcvtsd2ss xmm0,xmm0,xmm6
        vmovaps   xmm6,[rsp+30]
@@ -2001,17 +1790,17 @@ M01_L15:
        vmulsd    xmm1,xmm0,xmm0
        vmulsd    xmm2,xmm1,xmm0
        vmulsd    xmm3,xmm1,xmm1
-       vmulsd    xmm4,xmm1,qword ptr [7FF9CE2A9080]
-       vaddsd    xmm4,xmm4,qword ptr [7FF9CE2A9088]
+       vmulsd    xmm4,xmm1,qword ptr [7FFDDA1665D0]
+       vaddsd    xmm4,xmm4,qword ptr [7FFDDA1665D8]
        vmulsd    xmm3,xmm3,xmm4
-       vmulsd    xmm1,xmm1,qword ptr [7FF9CE2A9090]
-       vaddsd    xmm1,xmm1,qword ptr [7FF9CE2A9098]
+       vmulsd    xmm1,xmm1,qword ptr [7FFDDA1665E0]
+       vaddsd    xmm1,xmm1,qword ptr [7FFDDA1665E8]
        vaddsd    xmm1,xmm3,xmm1
        vmulsd    xmm1,xmm2,xmm1
        vaddsd    xmm6,xmm0,xmm1
        jmp       short M01_L13
 M01_L16:
-       vmovss    xmm0,dword ptr [7FF9CE2A9140]
+       vmovss    xmm0,dword ptr [7FFDDA166690]
        vmovaps   xmm6,[rsp+30]
        add       rsp,40
        pop       rbx

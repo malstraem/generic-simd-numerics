@@ -5,17 +5,17 @@ BenchmarkDotNet v0.16.0-nightly.20261127.698, Windows 11 (10.0.26300.10075)
 AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 ```
 
-| Method      | Mean       | Error   | StdDev  | Code Size |
-|------------ |-----------:|--------:|--------:|----------:|
-| Add         |   430.2 μs | 8.33 μs | 9.92 μs |     621 B |
-| Subtract    |   443.9 μs | 8.71 μs | 9.32 μs |     621 B |
-| Multiply    | 5,170.1 μs | 6.22 μs | 9.83 μs |   2,068 B |
-| Transpose   |   424.3 μs | 6.59 μs | 6.17 μs |     272 B |
-| Determinant |   366.2 μs | 4.36 μs | 3.64 μs |     438 B |
-| Invert      | 1,504.7 μs | 8.61 μs | 8.10 μs |   1,714 B |
-| Rotation    | 1,376.5 μs | 7.51 μs | 8.90 μs |     469 B |
-| Transform   | 5,209.1 μs | 3.51 μs | 5.17 μs |   2,308 B |
-| Affine      | 7,891.0 μs | 6.31 μs | 9.05 μs |   3,770 B |
+| Method      | Mean       | Error    | StdDev   | Code Size |
+|------------ |-----------:|---------:|---------:|----------:|
+| Add         |   401.8 μs |  7.06 μs |  6.26 μs |     621 B |
+| Subtract    |   398.6 μs |  6.24 μs |  6.13 μs |     621 B |
+| Multiply    | 5,236.0 μs | 38.58 μs | 34.20 μs |   2,068 B |
+| Transpose   |   313.5 μs |  3.82 μs |  3.57 μs |     272 B |
+| Determinant |   349.8 μs |  1.90 μs |  1.69 μs |     438 B |
+| Invert      | 1,549.1 μs | 14.54 μs | 13.60 μs |   1,714 B |
+| Rotation    | 1,350.1 μs |  6.06 μs |  5.67 μs |     469 B |
+| Transform   | 4,927.4 μs | 12.90 μs | 10.77 μs |   2,308 B |
+| Affine      | 8,010.4 μs | 13.61 μs | 12.73 μs |   3,770 B |
 
 ```assembly
 ; System.Numerics.Bench.StressMatrix4X4I`1[[System.Double, System.Private.CoreLib]].Add()
