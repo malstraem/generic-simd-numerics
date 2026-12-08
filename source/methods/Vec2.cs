@@ -216,9 +216,10 @@ public static class Vec2
         {
             if ((SizeOf<T>() == 4 || SizeOf<T>() == 8) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
             {
+                // not optimal asm
                 var c = a * b.YX;
                 c -= c.YX;
-                return c.X;
+                return c.As128()[0];
             }
             return (a.X * b.Y) - (a.Y * b.X);
         }

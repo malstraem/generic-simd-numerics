@@ -5,7 +5,7 @@ using Silk.NET.Maths;
 namespace System.Numerics.Bench;
 
 [GenericTypeArguments(typeof(float))]
-[GenericTypeArguments(typeof(double))]
+//[GenericTypeArguments(typeof(double))]
 public class StressVector3D<T> : StressVector3DI<T>
     where T : unmanaged, INumber<T>, ISignedNumber<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
 {
@@ -38,7 +38,7 @@ public class StressVector3D<T> : StressVector3DI<T>
     }
 }
 
-[GenericTypeArguments(typeof(short))]
+//[GenericTypeArguments(typeof(short))]
 [GenericTypeArguments(typeof(int))]
 [GenericTypeArguments(typeof(long))]
 public class StressVector3DI<T> : StressVector3DUI<T>

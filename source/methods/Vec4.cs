@@ -294,9 +294,9 @@ public static partial class Vec4
              || (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated))
             {
                 var c = a.YZXW * b.ZXYW;
-                var d = a.ZXYW * b.YZXW;
+                var d = a.ZXYW.EstimateNegated(b.YZXW, c);
 
-                return (c - d).Insert(3, 3, c);
+                return d.Insert(3, 3, c);
             }
             return new((a.Y * b.Z) - (a.Z * b.Y),
                        (a.Z * b.X) - (a.X * b.Z),

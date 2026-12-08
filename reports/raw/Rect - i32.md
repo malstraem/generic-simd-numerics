@@ -7,9 +7,9 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 
 | Method     | Mean     | Error    | StdDev   | Code Size |
 |----------- |---------:|---------:|---------:|----------:|
-| Overlaps   | 56.99 μs | 0.097 μs | 0.091 μs |     112 B |
-| Contains   | 52.75 μs | 0.137 μs | 0.128 μs |     106 B |
-| Area       | 25.51 μs | 0.202 μs | 0.179 μs |      76 B |
+| Overlaps   | 57.75 μs | 0.319 μs | 0.267 μs |     112 B |
+| Contains   | 52.98 μs | 1.055 μs | 1.083 μs |     106 B |
+| Area       | 35.61 μs | 0.523 μs | 0.489 μs |      80 B |
 
 ```assembly
 ; System.Numerics.Bench.StressRect`1[[System.Int32, System.Private.CoreLib]].Overlaps()
@@ -72,9 +72,9 @@ M00_L00:
 
 ```assembly
 ; System.Numerics.Bench.StressRect`1[[System.Int32, System.Private.CoreLib]].Area()
-       mov       rax,23470800BE0
+       mov       rax,1BCCB800BE0
        mov       rax,[rax]
-       mov       rcx,23470800C00
+       mov       rcx,1BCCB800C00
        mov       rcx,[rcx]
        xor       edx,edx
        mov       r8d,186A0
@@ -82,12 +82,13 @@ M00_L00:
        vmovups   xmm0,[rax+rdx*4+10]
        vpermilps xmm1,xmm0,4E
        vpsubd    xmm0,xmm1,xmm0
-       vpshufd   xmm1,xmm0,0F5
+       vpshufd   xmm1,xmm0,55
        vpmulld   xmm0,xmm1,xmm0
-       vmovd     dword ptr [rcx+rdx+10],xmm0
+       vmovd     r10d,xmm0
+       mov       [rcx+rdx+10],r10d
        add       rdx,4
        dec       r8d
        jne       short M00_L00
        ret
-; Total bytes of code 76
+; Total bytes of code 80
 ```

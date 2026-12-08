@@ -76,7 +76,7 @@ public class StressVector4D<T> : StressVector4DI<T>
     }
 }
 
-[GenericTypeArguments(typeof(short))]
+//[GenericTypeArguments(typeof(short))]
 [GenericTypeArguments(typeof(int))]
 [GenericTypeArguments(typeof(long))]
 public class StressVector4DI<T> : StressVector4DUI<T>

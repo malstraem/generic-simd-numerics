@@ -64,6 +64,7 @@ internal static class Interpretate
             if (SizeOf<T>() == 4)
                 return v.As128().Vec4();
 
+            // not optimal asm
             return v.As256().Vec4();
         }
 
@@ -73,6 +74,7 @@ internal static class Interpretate
             if (SizeOf<T>() == 4)
                 return v.As128().WithElement(3, w).Vec4();
 
+            // not optimal asm
             return v.As256().WithElement(3, w).Vec4();
         }
     }
@@ -88,6 +90,16 @@ internal static class Interpretate
 
         [MethodImpl(AggressiveInlining)]
         internal Rect<T> Rect() => BitCast<Vec4<T>, Rect<T>>(v);
+
+        [MethodImpl(AggressiveInlining)]
+        internal Vec3<T> Vec3()
+        {
+            if (SizeOf<T>() == 4)
+                return v.As128().Vec3();
+
+            // not optimal asm
+            return v.As256().Vec3();
+        }
     }
 
     extension<T>(Vec4<T> v)

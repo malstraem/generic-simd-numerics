@@ -5,24 +5,25 @@ BenchmarkDotNet v0.16.0-nightly.20261127.698, Windows 11 (10.0.26300.10075)
 AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 ```
 
-| Method          | Mean      | Error     | StdDev    | Code Size |
-|---------------- |----------:|----------:|----------:|----------:|
-| Add             |  29.59 μs |  0.029 μs |  0.025 μs |      78 B |
-| Subtract        |  29.70 μs |  0.043 μs |  0.036 μs |      78 B |
-| Multiply        |  29.81 μs |  0.061 μs |  0.051 μs |      78 B |
-| Divide          |  54.93 μs |  0.033 μs |  0.029 μs |      78 B |
-| Sum             |  32.15 μs |  0.047 μs |  0.044 μs |      76 B |
-| Dot             |  45.89 μs |  0.058 μs |  0.054 μs |      96 B |
-| LengthSquared   |  33.67 μs |  0.041 μs |  0.038 μs |      80 B |
-| DistanceSquared |  57.23 μs |  0.051 μs |  0.045 μs |     100 B |
-| Transform       |  53.94 μs |  0.242 μs |  0.202 μs |     112 B |
-| Abs             |  26.05 μs |  0.108 μs |  0.090 μs |      68 B |
-| Root            |  91.41 μs |  1.625 μs |  1.520 μs |      57 B |
-| Length          |  90.13 μs |  0.171 μs |  0.160 μs |      84 B |
-| Distance        |  93.71 μs |  0.252 μs |  0.236 μs |     104 B |
-| Normalize       | 147.76 μs |  0.167 μs |  0.148 μs |      94 B |
-| Sin             | 588.49 μs |  0.412 μs |  0.344 μs |     699 B |
-| Cos             | 547.29 μs |  0.640 μs |  0.598 μs |     728 B |
+| Method          | Mean      | Error    | StdDev   | Code Size |
+|---------------- |----------:|---------:|---------:|----------:|
+| Add             |  29.59 μs | 0.029 μs | 0.025 μs |      78 B |
+| Subtract        |  29.70 μs | 0.043 μs | 0.036 μs |      78 B |
+| Multiply        |  29.81 μs | 0.061 μs | 0.051 μs |      78 B |
+| Divide          |  54.93 μs | 0.033 μs | 0.029 μs |      78 B |
+| Sum             |  31.35 μs | 0.025 μs | 0.024 μs |      76 B |
+| Dot             |  44.71 μs | 0.024 μs | 0.021 μs |      96 B |
+| LengthSquared   |  33.60 μs | 0.055 μs | 0.051 μs |      80 B |
+| DistanceSquared |  55.42 μs | 0.039 μs | 0.035 μs |     100 B |
+| Cross           |  55.68 μs | 0.278 μs | 0.260 μs |     118 B |
+| Transform       |  53.94 μs | 0.242 μs | 0.202 μs |     112 B |
+| Abs             |  26.05 μs | 0.108 μs | 0.090 μs |      68 B |
+| Root            |  91.41 μs | 1.625 μs | 1.520 μs |      57 B |
+| Length          |  90.13 μs | 0.171 μs | 0.160 μs |      84 B |
+| Distance        |  93.71 μs | 0.252 μs | 0.236 μs |     104 B |
+| Normalize       | 147.76 μs | 0.167 μs | 0.148 μs |      94 B |
+| Sin             | 588.49 μs | 0.412 μs | 0.344 μs |     699 B |
+| Cos             | 547.29 μs | 0.640 μs | 0.598 μs |     728 B |
 
 ```assembly
 ; System.Numerics.Bench.StressVec4UI`1[[System.Single, System.Private.CoreLib]].Add()
@@ -214,6 +215,37 @@ M00_L00:
        jl        short M00_L00
        ret
 ; Total bytes of code 100
+```
+
+```assembly
+; System.Numerics.Bench.StressVec4UI`1[[System.Single, System.Private.CoreLib]].Cross()
+       mov       rax,1741C800BF8
+       mov       rax,[rax]
+       mov       rcx,1741C800C00
+       mov       rcx,[rcx]
+       xor       edx,edx
+       nop       dword ptr [rax]
+M00_L00:
+       mov       r8,rdx
+       shl       r8,4
+       vmovups   xmm0,[rax+r8+10]
+       inc       edx
+       mov       r10d,edx
+       shl       r10,4
+       vmovups   xmm1,[rax+r10+10]
+       vpshufd   xmm2,xmm0,0C9
+       vpshufd   xmm3,xmm1,0D2
+       vmulps    xmm2,xmm3,xmm2
+       vpshufd   xmm0,xmm0,0D2
+       vpshufd   xmm1,xmm1,0C9
+       vfnmadd213ps xmm0,xmm2,xmm1
+       vshufps   xmm1,xmm2,xmm2,0FF
+       vinsertps xmm0,xmm0,xmm1,30
+       vmovups   [rcx+r8+10],xmm0
+       cmp       edx,1869F
+       jl        short M00_L00
+       ret
+; Total bytes of code 118
 ```
 
 ```assembly

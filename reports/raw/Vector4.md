@@ -15,13 +15,14 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 | Dot             |  44.56 μs | 0.031 μs | 0.029 μs |      96 B |
 | LengthSquared   |  33.48 μs | 0.020 μs | 0.016 μs |      80 B |
 | DistanceSquared |  55.15 μs | 0.051 μs | 0.048 μs |     100 B |
+| Cross           |  53.78 μs | 0.100 μs | 0.088 μs |     126 B |
 | Transform       |  66.51 μs | 0.140 μs | 0.109 μs |     129 B |
 | Abs             |  25.36 μs | 0.022 μs | 0.021 μs |      68 B |
 | Root            |  93.48 μs | 0.060 μs | 0.050 μs |      57 B |
 | Length          |  90.29 μs | 1.646 μs | 1.374 μs |      84 B |
 | Distance        |  96.54 μs | 0.081 μs | 0.067 μs |     104 B |
-| Normalize       | 156.04 μs | 1.086 μs | 1.016 μs |      89 B |
-| Sin             | 548.54 μs | 2.687 μs | 2.639 μs |     728 B |
+| Normalize       | 154.36 us | 0.062 us | 0.055 us |      89 B |
+| Sin             | 545.89 us | 0.985 us | 0.823 us |     728 B |
 | Cos             | 545.18 μs | 1.080 μs | 0.844 μs |     728 B |
 
 ```assembly
@@ -114,26 +115,6 @@ M00_L00:
        jl        short M00_L00
        ret
 ; Total bytes of code 78
-```
-
-```assembly
-; System.Numerics.Bench.StressVector4.Abs()
-       mov       rax,21B90C01568
-       mov       rax,[rax]
-       vbroadcastss xmm0,dword ptr [7FF9C99A2F24]
-       mov       rcx,21B90C01570
-       mov       rcx,[rcx]
-       mov       edx,10
-       mov       r8d,186A0
-       xchg      ax,ax
-M00_L00:
-       vandps    xmm1,xmm0,[rax+rdx]
-       vmovups   [rcx+rdx],xmm1
-       add       rdx,10
-       dec       r8d
-       jne       short M00_L00
-       ret
-; Total bytes of code 68
 ```
 
 ```assembly
@@ -237,6 +218,37 @@ M00_L00:
 ```
 
 ```assembly
+; System.Numerics.Bench.StressVector4.Cross()
+       mov       rax,19F8A800BF8
+       mov       rax,[rax]
+       vbroadcastss xmm0,dword ptr [7FFDDA8ED000]
+       mov       rcx,19F8A800C00
+       mov       rcx,[rcx]
+       xor       edx,edx
+M00_L00:
+       mov       r8,rdx
+       shl       r8,4
+       vmovups   xmm1,[rax+r8+10]
+       inc       edx
+       mov       r10d,edx
+       shl       r10,4
+       vmovups   xmm2,[rax+r10+10]
+       vpermilps xmm3,xmm1,0C9
+       vpermilps xmm4,xmm2,0D2
+       vpermilps xmm1,xmm1,0D2
+       vpermilps xmm2,xmm2,0C9
+       vmulps    xmm1,xmm2,xmm1
+       vinsertps xmm1,xmm1,xmm1,38
+       vxorps    xmm1,xmm1,xmm0
+       vfmadd213ps xmm3,xmm4,xmm1
+       vmovups   [rcx+r8+10],xmm3
+       cmp       edx,1869F
+       jl        short M00_L00
+       ret
+; Total bytes of code 126
+```
+
+```assembly
 ; System.Numerics.Bench.StressVector4.Transform()
        mov       rax,2B23D801568
        mov       rax,[rax]
@@ -264,6 +276,26 @@ M00_L00:
        jne       short M00_L00
        ret
 ; Total bytes of code 129
+```
+
+```assembly
+; System.Numerics.Bench.StressVector4.Abs()
+       mov       rax,21B90C01568
+       mov       rax,[rax]
+       vbroadcastss xmm0,dword ptr [7FF9C99A2F24]
+       mov       rcx,21B90C01570
+       mov       rcx,[rcx]
+       mov       edx,10
+       mov       r8d,186A0
+       xchg      ax,ax
+M00_L00:
+       vandps    xmm1,xmm0,[rax+rdx]
+       vmovups   [rcx+rdx],xmm1
+       add       rdx,10
+       dec       r8d
+       jne       short M00_L00
+       ret
+; Total bytes of code 68
 ```
 
 ```assembly

@@ -261,10 +261,12 @@ public static class Vec3
         {
             if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
             {
-                var c = a.YZX * b.ZXY;
-                var d = a.ZXY * b.YZX;
+                var (c, d) = (a.Vec4(), b.Vec4());
 
-                return c - d;
+                c = c.YZXW * d.ZXYW;
+                d = c.ZXYW.EstimateNegated(d.YZXW, c);
+                // not optimal asm
+                return d.Vec3();
             }
             return new((a.Y * b.Z) - (a.Z * b.Y),
                        (a.Z * b.X) - (a.X * b.Z),

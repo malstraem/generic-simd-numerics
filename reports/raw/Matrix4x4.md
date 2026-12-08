@@ -7,144 +7,115 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 
 | Method      | Mean     | Error    | StdDev   | Code Size |
 |------------ |---------:|---------:|---------:|----------:|
-| Add         | 150.9 μs | 0.16 μs  |  0.15 μs |     185 B |
-| Subtract    | 151.7 μs | 0.16 μs  |  0.15 μs |     185 B |
-| Multiply    | 295.7 μs |  2.29 μs |  2.14 μs |     449 B |
-| Transpose   | 124.3 μs |  0.31 μs |  0.27 μs |     136 B |
-| Determinant | 214.9 μs |  4.04 μs |  3.96 μs |     274 B |
-| Invert      | 813.0 μs |  1.43 μs |  1.33 μs |     859 B |
-| Rotation    | 227.7 μs |  0.32 μs |  0.28 μs |     352 B |
-| Transform   | 675.8 μs |  3.67 μs |  3.25 μs |     844 B |
-| Affine      | 888.0 μs | 11.94 μs | 11.17 μs |   1,078 B |
+| Add         | 116.1 μs |  1.06 μs |  0.83 μs |     163 B |
+| Subtract    | 116.2 μs |  1.67 μs |  1.48 μs |     163 B |
+| Multiply    | 275.7 μs |  0.70 μs |  0.62 μs |     425 B |
+| Transpose   | 103.3 μs |  2.07 μs |  2.21 μs |     133 B |
+| Determinant | 206.3 μs |  1.76 μs |  1.47 μs |     258 B |
+| Invert      | 818.7 μs | 14.39 μs | 13.46 μs |     856 B |
+| Rotation    | 223.0 μs |  1.39 μs |  1.09 μs |     335 B |
+| Transform   | 659.9 μs |  6.26 μs |  5.55 μs |     829 B |
+| Affine      | 864.7 μs | 16.76 μs | 15.68 μs |   1,065 B |
 
 ```assembly
 ; System.Numerics.Bench.StressMatrix4x4.Add()
-       sub       rsp,28
-       xor       eax,eax
+       mov       rax,22D47000BF8
+       mov       rax,[rax]
+       mov       rcx,22D47000C00
+       mov       rcx,[rcx]
+       xor       edx,edx
 M00_L00:
-       mov       rdx,[rcx+10]
-       mov       r8,[rcx+8]
-       mov       r10,r8
-       mov       r9d,[r10+8]
-       cmp       eax,r9d
-       jae       near ptr 0000000000003C13
-       mov       r11,rax
-       shl       r11,6
-       lea       r10,[r10+r11+10]
+       mov       r8,rdx
+       shl       r8,6
+       lea       r10,[rax+r8+10]
        vmovups   xmm0,[r10]
        vmovups   xmm1,[r10+10]
        vmovups   xmm2,[r10+20]
        vmovups   xmm3,[r10+30]
-       lea       r10d,[rax+1]
-       cmp       r10d,r9d
-       jae       short 0000000000003C13
-       mov       r9d,r10d
-       shl       r9,6
-       lea       r8,[r8+r9+10]
-       vmovups   xmm4,[r8]
-       vmovups   xmm5,[r8+10]
-       vmovups   xmm16,[r8+20]
-       vmovups   xmm17,[r8+30]
+       inc       edx
+       mov       r10d,edx
+       shl       r10,6
+       lea       r10,[rax+r10+10]
+       vmovups   xmm4,[r10]
+       vmovups   xmm5,[r10+10]
+       vmovups   xmm16,[r10+20]
+       vmovups   xmm17,[r10+30]
        vaddps    xmm0,xmm0,xmm4
        vaddps    xmm1,xmm1,xmm5
        vaddps    xmm2,xmm16,xmm2
        vaddps    xmm3,xmm17,xmm3
-       cmp       eax,[rdx+8]
-       jae       short 0000000000003C13
-       lea       rax,[rdx+r11+10]
-       vmovups   [rax],xmm0
-       vmovups   [rax+10],xmm1
-       vmovups   [rax+20],xmm2
-       vmovups   [rax+30],xmm3
-       mov       eax,r10d
-       cmp       eax,1869F
-       jl        near ptr 0000000000003B66
-       add       rsp,28
+       lea       r8,[rcx+r8+10]
+       vmovups   [r8],xmm0
+       vmovups   [r8+10],xmm1
+       vmovups   [r8+20],xmm2
+       vmovups   [r8+30],xmm3
+       cmp       edx,1869F
+       jl        near ptr M00_L00
        ret
-M00_L01:
-       call      0000000000001620
-       int       3
-; Total bytes of code 185
+; Total bytes of code 163
 ```
 
 ```assembly
 ; System.Numerics.Bench.StressMatrix4x4.Subtract()
-       sub       rsp,28
-       xor       eax,eax
+       mov       rax,1FB07400BF8
+       mov       rax,[rax]
+       mov       rcx,1FB07400C00
+       mov       rcx,[rcx]
+       xor       edx,edx
 M00_L00:
-       mov       rdx,[rcx+10]
-       mov       r8,[rcx+8]
-       mov       r10,r8
-       mov       r9d,[r10+8]
-       cmp       eax,r9d
-       jae       near ptr 0000000000004013
-       mov       r11,rax
-       shl       r11,6
-       lea       r10,[r10+r11+10]
+       mov       r8,rdx
+       shl       r8,6
+       lea       r10,[rax+r8+10]
        vmovups   xmm0,[r10]
        vmovups   xmm1,[r10+10]
        vmovups   xmm2,[r10+20]
        vmovups   xmm3,[r10+30]
-       lea       r10d,[rax+1]
-       cmp       r10d,r9d
-       jae       short 0000000000004013
-       mov       r9d,r10d
-       shl       r9,6
-       lea       r8,[r8+r9+10]
-       vmovups   xmm4,[r8]
-       vmovups   xmm5,[r8+10]
-       vmovups   xmm16,[r8+20]
-       vmovups   xmm17,[r8+30]
+       inc       edx
+       mov       r10d,edx
+       shl       r10,6
+       lea       r10,[rax+r10+10]
+       vmovups   xmm4,[r10]
+       vmovups   xmm5,[r10+10]
+       vmovups   xmm16,[r10+20]
+       vmovups   xmm17,[r10+30]
        vsubps    xmm0,xmm0,xmm4
        vsubps    xmm1,xmm1,xmm5
        vsubps    xmm2,xmm2,xmm16
        vsubps    xmm3,xmm3,xmm17
-       cmp       eax,[rdx+8]
-       jae       short 0000000000004013
-       lea       rax,[rdx+r11+10]
-       vmovups   [rax],xmm0
-       vmovups   [rax+10],xmm1
-       vmovups   [rax+20],xmm2
-       vmovups   [rax+30],xmm3
-       mov       eax,r10d
-       cmp       eax,1869F
-       jl        near ptr 0000000000003F66
-       add       rsp,28
+       lea       r8,[rcx+r8+10]
+       vmovups   [r8],xmm0
+       vmovups   [r8+10],xmm1
+       vmovups   [r8+20],xmm2
+       vmovups   [r8+30],xmm3
+       cmp       edx,1869F
+       jl        near ptr M00_L00
        ret
-M00_L01:
-       call      0000000000001620
-       int       3
-; Total bytes of code 185
+; Total bytes of code 163
 ```
 
 ```assembly
 ; System.Numerics.Bench.StressMatrix4x4.Multiply()
-       sub       rsp,28
-       xor       eax,eax
+       mov       rax,29209400BF8
+       mov       rax,[rax]
+       mov       rcx,29209400C00
+       mov       rcx,[rcx]
+       xor       edx,edx
 M00_L00:
-       mov       rdx,[rcx+10]
-       mov       r8,[rcx+8]
-       mov       r10,r8
-       mov       r9d,[r10+8]
-       cmp       eax,r9d
-       jae       near ptr 00000000000038DB
-       mov       r11,rax
-       shl       r11,6
-       lea       r10,[r10+r11+10]
+       mov       r8,rdx
+       shl       r8,6
+       lea       r10,[rax+r8+10]
        vmovups   xmm0,[r10]
        vmovups   xmm1,[r10+10]
        vmovups   xmm2,[r10+20]
        vmovups   xmm3,[r10+30]
-       lea       r10d,[rax+1]
-       cmp       r10d,r9d
-       jae       near ptr 00000000000038DB
-       mov       r9d,r10d
-       shl       r9,6
-       lea       r8,[r8+r9+10]
-       vmovups   xmm4,[r8]
-       vmovups   xmm5,[r8+10]
-       vmovups   xmm16,[r8+20]
-       vmovups   xmm17,[r8+30]
+       inc       edx
+       mov       r10d,edx
+       shl       r10,6
+       lea       r10,[rax+r10+10]
+       vmovups   xmm4,[r10]
+       vmovups   xmm5,[r10+10]
+       vmovups   xmm16,[r10+20]
+       vmovups   xmm17,[r10+30]
        vunpckhps xmm18,xmm0,xmm0
        vbroadcastss xmm18,xmm18
        vmovshdup xmm19,xmm0
@@ -193,40 +164,32 @@ M00_L00:
        vshufps   xmm3,xmm3,xmm3,0FF
        vbroadcastss xmm3,xmm3
        vfmadd213ps xmm3,xmm17,xmm16
-       cmp       eax,[rdx+8]
-       jae       short 00000000000038DB
-       lea       rax,[rdx+r11+10]
-       vmovups   [rax],xmm0
-       vmovups   [rax+10],xmm1
-       vmovups   [rax+20],xmm2
-       vmovups   [rax+30],xmm3
-       mov       eax,r10d
-       cmp       eax,1869F
-       jl        near ptr 0000000000003726
-       add       rsp,28
+       lea       r8,[rcx+r8+10]
+       vmovups   [r8],xmm0
+       vmovups   [r8+10],xmm1
+       vmovups   [r8+20],xmm2
+       vmovups   [r8+30],xmm3
+       mov       edx,edx
+       cmp       edx,1869F
+       jl        near ptr M00_L00
        ret
-M00_L01:
-       call      0000000000001620
-       int       3
-; Total bytes of code 449
+; Total bytes of code 425
 ```
 
 ```assembly
 ; System.Numerics.Bench.StressMatrix4x4.Transpose()
-       sub       rsp,28
-       xor       eax,eax
+       mov       rax,1F8A8800BF8
+       mov       rax,[rax]
+       mov       rcx,1F8A8800C00
+       mov       rcx,[rcx]
+       mov       edx,10
+       mov       r8d,186A0
 M00_L00:
-       mov       rdx,[rcx+10]
-       mov       r8,[rcx+8]
-       cmp       eax,[r8+8]
-       jae       short 0000000000006A62
-       mov       r10,rax
-       shl       r10,6
-       lea       r8,[r8+r10+10]
-       vmovups   xmm0,[r8]
-       vmovups   xmm1,[r8+10]
-       vmovups   xmm2,[r8+20]
-       vmovups   xmm3,[r8+30]
+       lea       r10,[rax+rdx]
+       vmovups   xmm0,[r10]
+       vmovups   xmm1,[r10+10]
+       vmovups   xmm2,[r10+20]
+       vmovups   xmm3,[r10+30]
        vunpcklps xmm4,xmm0,xmm2
        vunpcklps xmm5,xmm1,xmm3
        vunpckhps xmm0,xmm0,xmm2
@@ -235,43 +198,34 @@ M00_L00:
        vunpckhps xmm3,xmm4,xmm5
        vunpcklps xmm4,xmm0,xmm1
        vunpckhps xmm0,xmm0,xmm1
-       cmp       eax,[rdx+8]
-       jae       short 0000000000006A62
-       lea       rdx,[rdx+r10+10]
-       vmovups   [rdx],xmm2
-       vmovups   [rdx+10],xmm3
-       vmovups   [rdx+20],xmm4
-       vmovups   [rdx+30],xmm0
-       inc       eax
-       cmp       eax,186A0
-       jl        short 00000000000069E6
-       add       rsp,28
+       lea       r10,[rcx+rdx]
+       vmovups   [r10],xmm2
+       vmovups   [r10+10],xmm3
+       vmovups   [r10+20],xmm4
+       vmovups   [r10+30],xmm0
+       add       rdx,40
+       dec       r8d
+       jne       short M00_L00
        ret
-M00_L01:
-       call      0000000000001620
-       int       3
-; Total bytes of code 136
+; Total bytes of code 133
 ```
 
 ```assembly
 ; System.Numerics.Bench.StressMatrix4x4.Determinant()
-       sub       rsp,28
-       xor       eax,eax
-       mov       rcx,[rcx+8]
-       mov       rdx,26335400BF8
-       mov       rdx,[rdx]
+       mov       rax,1DF47000BF8
+       mov       rax,[rax]
+       mov       rcx,1DF47000C20
+       mov       rcx,[rcx]
+       xor       edx,edx
+       mov       r8d,186A0
 M00_L00:
-       mov       r8,rcx
-       cmp       eax,[r8+8]
-       jae       near ptr M00_L01
-       mov       r10d,eax
-       mov       r9,r10
-       shl       r9,6
-       lea       r8,[r8+r9+10]
-       vmovups   xmm0,[r8]
-       vmovups   xmm1,[r8+10]
-       vmovups   xmm2,[r8+20]
-       vmovups   xmm3,[r8+30]
+       mov       r10,rdx
+       shl       r10,4
+       lea       r10,[rax+r10+10]
+       vmovups   xmm0,[r10]
+       vmovups   xmm1,[r10+10]
+       vmovups   xmm2,[r10+20]
+       vmovups   xmm3,[r10+30]
        vpermilps xmm4,xmm2,16
        vpermilps xmm5,xmm2,40
        vpermilps xmm16,xmm3,0EF
@@ -303,51 +257,44 @@ M00_L00:
        vmovaps   xmm1,xmm0
        vunpckhps xmm0,xmm0,xmm0
        vaddss    xmm0,xmm1,xmm0
-       vmovss    dword ptr [rdx+r10*4+10],xmm0
-       inc       eax
-       cmp       eax,186A0
-       jl        near ptr M00_L00
-       add       rsp,28
+       vmovss    dword ptr [rcx+rdx+10],xmm0
+       add       rdx,4
+       dec       r8d
+       jne       near ptr M00_L00
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 274
+; Total bytes of code 258
 ```
 
 ```assembly
 ; System.Numerics.Bench.StressMatrix4x4.Invert()
+       push      rdi
        push      rsi
+       push      rbp
        push      rbx
        sub       rsp,68
-       mov       rbx,rcx
-       xor       esi,esi
+       mov       rcx,26D88000C08
+       mov       rbx,[rcx]
+       mov       rcx,26D88000C00
+       mov       rsi,[rcx]
+       mov       edi,10
+       mov       ebp,186A0
 M00_L00:
-       mov       rcx,[rbx+8]
-       cmp       esi,[rcx+8]
-       jae       short M00_L01
-       mov       rdx,rsi
-       shl       rdx,6
-       vmovdqu32 zmm0,[rcx+rdx+10]
+       vmovdqu32 zmm0,[rbx+rdi]
        vmovdqu32 [rsp+28],zmm0
-       mov       rcx,[rbx+10]
-       cmp       esi,[rcx+8]
-       jae       short M00_L01
-       lea       rdx,[rcx+rdx+10]
+       lea       rdx,[rsi+rdi]
        lea       rcx,[rsp+28]
-       call      qword ptr [7FFEA6DAE688]; System.Numerics.Matrix4x4.Invert(Impl ByRef, Impl ByRef)
-       inc       esi
-       cmp       esi,186A0
-       jl        short M00_L00
+       call      qword ptr [7FFDDA85F168]; System.Numerics.Matrix4x4.Invert(Impl ByRef, Impl ByRef)
+       add       rdi,40
+       dec       ebp
+       jne       short M00_L00
        vzeroupper
        add       rsp,68
        pop       rbx
+       pop       rbp
        pop       rsi
+       pop       rdi
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 100
+; Total bytes of code 97
 
 ; System.Numerics.Matrix4x4.Invert(Impl ByRef, Impl ByRef)
        vmovups   xmm0,[rcx]
@@ -377,7 +324,7 @@ M00_L01:
        vpermilps xmm20,xmm1,50
        vshufps   xmm21,xmm2,xmm0,0DD
        vshufps   xmm22,xmm3,xmm1,88
-       vbroadcastss xmm23,dword ptr [7FFEA6E63660]
+       vbroadcastss xmm23,dword ptr [7FFDDA91AFE8]
        vxorps    xmm4,xmm23,xmm4
        vfmadd231ps xmm5,xmm16,xmm4
        vxorps    xmm16,xmm23,xmm18
@@ -453,20 +400,12 @@ M00_L01:
        vaddps    xmm0,xmm1,xmm0
        vpermilps xmm1,xmm0,4E
        vaddps    xmm0,xmm1,xmm0
-       vandps    xmm1,xmm0,[7FFEA6E63670]
-       vmovss    xmm2,dword ptr [7FFEA6E63680]
+       vandps    xmm1,xmm0,[7FFDDA91AFF0]
+       vmovss    xmm2,dword ptr [7FFDDA91B000]
        vucomiss  xmm2,xmm1
-       jbe       short M01_L00
-       vbroadcastss xmm0,dword ptr [7FFEA6E63684]
-       vmovups   [rdx],xmm0
-       vmovups   [rdx+10],xmm0
-       vmovups   [rdx+20],xmm0
-       vmovups   [rdx+30],xmm0
-       xor       eax,eax
-       ret
-M01_L00:
+       ja        short M01_L00
        vbroadcastss xmm0,xmm0
-       vbroadcastss xmm1,dword ptr [7FFEA6E63688]
+       vbroadcastss xmm1,dword ptr [7FFDDA91B004]
        vdivps    xmm0,xmm1,xmm0
        vmulps    xmm1,xmm26,xmm0
        vmovups   [rdx],xmm1
@@ -477,26 +416,30 @@ M01_L00:
        vmulps    xmm0,xmm24,xmm0
        vmovups   [rdx+30],xmm0
        mov       eax,1
+       vzeroupper
        ret
-; Total bytes of code 765
+M01_L00:
+       vbroadcastss zmm0,dword ptr [7FFDDA91B008]
+       vmovups   [rdx],zmm0
+       xor       eax,eax
+       vzeroupper
+       ret
+; Total bytes of code 759
 ```
 
 ```assembly
 ; System.Numerics.Bench.StressMatrix4x4.Rotation()
-       sub       rsp,28
-       xor       eax,eax
-       vmovss    xmm0,dword ptr [43A0]
-       vmovss    xmm1,dword ptr [43A4]
-       vmovups   xmm2,[43B0]
+       mov       rax,1C243C00BE0
+       mov       rax,[rax]
+       vmovss    xmm0,dword ptr [7FFDDA8EE370]
+       vmovss    xmm1,dword ptr [7FFDDA8EE374]
+       mov       rcx,1C243C00C00
+       mov       rcx,[rcx]
+       vmovups   xmm2,[7FFDDA8EE380]
+       xor       edx,edx
+       mov       r8d,186A0
 M00_L00:
-       mov       rdx,[rcx+10]
-       mov       r8,[rcx+18]
-       cmp       eax,[r8+8]
-       jae       near ptr 000000000000439A
-       mov       r10d,eax
-       mov       r9,r10
-       shl       r9,4
-       vmovups   xmm3,[r8+r9+10]
+       vmovups   xmm3,[rax+rdx+10]
        vmovaps   xmm4,xmm3
        vmulss    xmm5,xmm4,xmm4
        vmovshdup xmm16,xmm3
@@ -537,48 +480,36 @@ M00_L00:
        vmulss    xmm5,xmm5,xmm0
        vsubss    xmm5,xmm1,xmm5
        vinsertps xmm3,xmm3,xmm5,28
-       cmp       eax,[rdx+8]
-       jae       short 000000000000439A
-       shl       r10,6
-       lea       rdx,[rdx+r10+10]
-       vmovups   [rdx],xmm4
-       vmovups   [rdx+10],xmm18
-       vmovups   [rdx+20],xmm3
-       vmovups   [rdx+30],xmm2
-       inc       eax
-       cmp       eax,186A0
-       jl        near ptr 000000000000425E
-       add       rsp,28
+       lea       r10,[rcx+rdx*4+10]
+       vmovups   [r10],xmm4
+       vmovups   [r10+10],xmm18
+       vmovups   [r10+20],xmm3
+       vmovups   [r10+30],xmm2
+       add       rdx,10
+       dec       r8d
+       jne       near ptr M00_L00
        ret
-M00_L01:
-       call      0000000000001620
-       int       3
-; Total bytes of code 352
+; Total bytes of code 335
 ```
 
 ```assembly
 ; System.Numerics.Bench.StressMatrix4x4.Transform()
-       sub       rsp,28
-       vmovss    xmm0,dword ptr [47CC]
-       xor       eax,eax
+       mov       rax,1AE97000BF8
+       mov       rax,[rax]
+       mov       rcx,1AE97000BE0
+       mov       rcx,[rcx]
+       vmovss    xmm0,dword ptr [7FFDDA8EEC60]
+       mov       rdx,1AE97000C00
+       mov       rdx,[rdx]
+       xor       r8d,r8d
+       mov       r10d,186A0
 M00_L00:
-       mov       rdx,[rcx+10]
-       mov       r8,[rcx+8]
-       cmp       eax,[r8+8]
-       jae       near ptr 00000000000047C6
-       mov       r10,rax
-       shl       r10,6
-       lea       r8,[r8+r10+10]
-       vmovups   xmm1,[r8]
-       vmovups   xmm2,[r8+10]
-       vmovups   xmm3,[r8+20]
-       vmovups   xmm4,[r8+30]
-       mov       r8,[rcx+18]
-       cmp       eax,[r8+8]
-       jae       near ptr 00000000000047C6
-       mov       r9,rax
-       shl       r9,4
-       vmovups   xmm5,[r8+r9+10]
+       lea       r9,[rax+r8*4+10]
+       vmovups   xmm1,[r9]
+       vmovups   xmm2,[r9+10]
+       vmovups   xmm3,[r9+20]
+       vmovups   xmm4,[r9+30]
+       vmovups   xmm5,[rcx+r8+10]
        vmovaps   xmm16,xmm5
        vaddss    xmm17,xmm16,xmm16
        vmovshdup xmm18,xmm5
@@ -694,44 +625,41 @@ M00_L00:
        vinsertps xmm5,xmm5,xmm16,20
        vshufps   xmm4,xmm4,xmm4,0FF
        vinsertps xmm4,xmm5,xmm4,30
-       cmp       eax,[rdx+8]
-       jae       short 00000000000047C6
-       lea       rdx,[rdx+r10+10]
-       vmovups   [rdx],xmm1
-       vmovups   [rdx+10],xmm2
-       vmovups   [rdx+20],xmm3
-       vmovups   [rdx+30],xmm4
-       inc       eax
-       cmp       eax,186A0
-       jl        near ptr 000000000000448E
-       add       rsp,28
+       lea       r9,[rdx+r8*4+10]
+       vmovups   [r9],xmm1
+       vmovups   [r9+10],xmm2
+       vmovups   [r9+20],xmm3
+       vmovups   [r9+30],xmm4
+       add       r8,10
+       dec       r10d
+       jne       near ptr M00_L00
        ret
-M00_L01:
-       call      0000000000001620
-       int       3
-; Total bytes of code 844
+; Total bytes of code 829
 ```
 
 ```assembly
 ; System.Numerics.Bench.StressMatrix4x4.Affine()
-       sub       rsp,28
        xor       eax,eax
-       vmovss    xmm0,dword ptr [41D8]
-       vmovss    xmm1,dword ptr [41DC]
-       vmovups   xmm2,[41E0]
-       vbroadcastss xmm3,dword ptr [41DC]
-       vmovups   xmm4,[41F0]
-       vmovsd    xmm5,qword ptr [4200]
-       vmovss    xmm16,dword ptr [41DC]
+       mov       rcx,23006C00BE0
+       mov       rcx,[rcx]
+       vmovss    xmm0,dword ptr [7FFDDA91EF6C]
+       vmovss    xmm1,dword ptr [7FFDDA91EF70]
+       mov       rdx,23006C00BE8
+       mov       rdx,[rdx]
+       vmovups   xmm2,[7FFDDA91EF80]
+       vbroadcastss xmm3,dword ptr [7FFDDA91EF70]
+       mov       r8,23006C00BF0
+       mov       r8,[r8]
+       vmovups   xmm4,[7FFDDA91EF90]
+       vmovsd    xmm5,qword ptr [7FFDDA91EFA0]
+       vmovss    xmm16,dword ptr [7FFDDA91EF70]
+       mov       r10,23006C00C00
+       mov       r10,[r10]
 M00_L00:
-       mov       rdx,[rcx+10]
-       mov       r8,[rcx+18]
-       cmp       eax,[r8+8]
-       jae       near ptr 00000000000041D0
-       mov       r10d,eax
-       mov       r9,r10
-       shl       r9,4
-       vmovups   xmm17,[r8+r9+10]
+       mov       r9d,eax
+       mov       r11,r9
+       shl       r11,4
+       vmovups   xmm17,[rcx+r11+10]
        vmovaps   xmm18,xmm17
        vmulss    xmm19,xmm18,xmm18
        vmovshdup xmm20,xmm17
@@ -772,12 +700,9 @@ M00_L00:
        vmulss    xmm19,xmm19,xmm0
        vsubss    xmm19,xmm1,xmm19
        vinsertps xmm17,xmm17,xmm19,28
-       mov       r8,[rcx+20]
-       cmp       eax,[r8+8]
-       jae       near ptr 00000000000041D0
-       lea       r9,[r10+r10*2]
-       vmovsd    xmm19,qword ptr [r8+r9*4+10]
-       vinsertps xmm19,xmm19,dword ptr [r8+r9*4+18],28
+       lea       r11,[r9+r9*2]
+       vmovsd    xmm19,qword ptr [rdx+r11*4+10]
+       vinsertps xmm19,xmm19,dword ptr [rdx+r11*4+18],28
        vmovaps   xmm20,xmm19
        vinsertps xmm20,xmm20,xmm20,3E
        vmovshdup xmm21,xmm19
@@ -827,11 +752,8 @@ M00_L00:
        vfmadd213ps xmm21,xmm24,xmm20
        vfmadd213ps xmm19,xmm23,xmm21
        vfmadd231ps xmm19,xmm3,xmm2
-       mov       r8,[rcx+28]
-       cmp       eax,[r8+8]
-       jae       near ptr 00000000000041D0
-       vmovsd    xmm20,qword ptr [r8+r9*4+10]
-       vinsertps xmm20,xmm20,dword ptr [r8+r9*4+18],28
+       vmovsd    xmm20,qword ptr [r8+r11*4+10]
+       vinsertps xmm20,xmm20,dword ptr [r8+r11*4+18],28
        vinsertps xmm20,xmm20,xmm1,30
        vunpckhps xmm21,xmm18,xmm18
        vbroadcastss xmm21,xmm21
@@ -881,21 +803,15 @@ M00_L00:
        vshufps   xmm19,xmm19,xmm19,0FF
        vbroadcastss xmm19,xmm19
        vfmadd213ps xmm19,xmm20,xmm22
-       cmp       eax,[rdx+8]
-       jae       short 00000000000041D0
-       shl       r10,6
-       lea       rdx,[rdx+r10+10]
-       vmovups   [rdx],xmm18
-       vmovups   [rdx+10],xmm21
-       vmovups   [rdx+20],xmm17
-       vmovups   [rdx+30],xmm19
+       shl       r9,6
+       lea       r9,[r10+r9+10]
+       vmovups   [r9],xmm18
+       vmovups   [r9+10],xmm21
+       vmovups   [r9+20],xmm17
+       vmovups   [r9+30],xmm19
        inc       eax
        cmp       eax,186A0
-       jl        near ptr 0000000000003DE1
-       add       rsp,28
+       jl        near ptr M00_L00
        ret
-M00_L01:
-       call      0000000000001620
-       int       3
-; Total bytes of code 1078
+; Total bytes of code 1065
 ```

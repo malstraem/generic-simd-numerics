@@ -5,133 +5,106 @@ BenchmarkDotNet v0.16.0-nightly.20261127.698, Windows 11 (10.0.26300.10075)
 AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 ```
 
-| Method       | Mean     | Error   | StdDev   | Code Size |
-|------------- |---------:|--------:|---------:|----------:|
-| Add          | 279.3 μs | 1.38 μs |  1.36 μs |     144 B |
-| Subtract     | 276.9 μs | 0.80 μs |  0.71 μs |     144 B |
-| Multiply     | 324.6 μs | 0.78 μs |  0.73 μs |     370 B |
-| Transpose    | 270.5 μs | 1.10 μs |  1.03 μs |     173 B |
-| Determinant  | 186.9 μs | 0.99 μs |  0.93 μs |     242 B |
-| Invert       | 695.1 μs | 2.93 μs |  2.29 μs |     682 B |
-| Rotation     | 271.1 μs | 0.68 μs |  0.64 μs |     322 B |
-| Transform    | 490.8 μs | 4.20 μs |  3.28 μs |     491 B |
-| Affine       | 332.4 μs | 4.26 μs |  3.56 μs |     495 B |
-| EqualEpsilon | 153.4 μs | 1.37 μs |  1.22 μs |     194 B |
+| Method       | Mean     | Error   | StdDev  | Code Size |
+|------------- |---------:|--------:|--------:|----------:|
+| Add          | 238.8 μs | 3.29 μs | 3.07 μs |     126 B |
+| Subtract     | 230.6 μs | 3.44 μs | 3.22 μs |     126 B |
+| Multiply     | 303.7 μs | 5.57 μs | 4.65 μs |     345 B |
+| Transpose    | 220.9 μs | 4.25 μs | 4.17 μs |     172 B |
+| Determinant  | 185.3 μs | 1.28 μs | 1.06 μs |     232 B |
+| Invert       | 717.9 μs | 5.73 μs | 4.78 μs |     685 B |
+| Rotation     | 254.9 μs | 1.35 μs | 1.13 μs |     306 B |
+| Transform    | 482.6 μs | 9.17 μs | 8.58 μs |     484 B |
+| Affine       | 308.7 μs | 2.62 μs | 2.19 μs |     483 B |
+| EqualEpsilon | 144.0 μs | 1.58 μs | 1.40 μs |     160 B |
 
 ```assembly
 ; System.Numerics.Bench.StressMat44I`1[[System.Double, System.Private.CoreLib]].Add()
-       sub       rsp,28
-       xor       eax,eax
+       mov       rax,132F2000C18
+       mov       rax,[rax]
+       mov       rcx,132F2000C20
+       mov       rcx,[rcx]
+       xor       edx,edx
+       nop       dword ptr [rax]
 M00_L00:
-       mov       rdx,[rcx+10]
-       mov       r8,[rcx+8]
-       mov       r10,r8
-       mov       r9d,[r10+8]
-       cmp       eax,r9d
-       jae       short M00_L01
-       mov       r11,rax
-       shl       r11,7
-       lea       r10,[r10+r11+10]
+       mov       r8,rdx
+       shl       r8,7
+       lea       r10,[rax+r8+10]
        vmovups   zmm0,[r10]
        vmovups   zmm1,[r10+40]
-       lea       r10d,[rax+1]
-       cmp       r10d,r9d
-       jae       short M00_L01
-       mov       r9d,r10d
-       shl       r9,7
-       lea       r8,[r8+r9+10]
-       vmovups   zmm2,[r8]
-       vmovups   zmm3,[r8+40]
-       cmp       eax,[rdx+8]
-       jae       short M00_L01
-       lea       rax,[rdx+r11+10]
+       inc       edx
+       mov       r10d,edx
+       shl       r10,7
+       lea       r10,[rax+r10+10]
+       vmovups   zmm2,[r10]
+       vmovups   zmm3,[r10+40]
+       lea       r8,[rcx+r8+10]
        vaddpd    zmm0,zmm0,zmm2
-       vmovups   [rax],zmm0
+       vmovups   [r8],zmm0
        vaddpd    zmm0,zmm1,zmm3
-       vmovups   [rax+40],zmm0
-       mov       eax,r10d
-       cmp       eax,1869F
+       vmovups   [r8+40],zmm0
+       cmp       edx,1869F
        jl        short M00_L00
        vzeroupper
-       add       rsp,28
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 144
+; Total bytes of code 126
 ```
 
 ```assembly
 ; System.Numerics.Bench.StressMat44I`1[[System.Double, System.Private.CoreLib]].Subtract()
-       sub       rsp,28
-       xor       eax,eax
+       mov       rax,1D855800C18
+       mov       rax,[rax]
+       mov       rcx,1D855800C20
+       mov       rcx,[rcx]
+       xor       edx,edx
+       nop       dword ptr [rax]
 M00_L00:
-       mov       rdx,[rcx+10]
-       mov       r8,[rcx+8]
-       mov       r10,r8
-       mov       r9d,[r10+8]
-       cmp       eax,r9d
-       jae       short M00_L01
-       mov       r11,rax
-       shl       r11,7
-       lea       r10,[r10+r11+10]
+       mov       r8,rdx
+       shl       r8,7
+       lea       r10,[rax+r8+10]
        vmovups   zmm0,[r10]
        vmovups   zmm1,[r10+40]
-       lea       r10d,[rax+1]
-       cmp       r10d,r9d
-       jae       short M00_L01
-       mov       r9d,r10d
-       shl       r9,7
-       lea       r8,[r8+r9+10]
-       vmovups   zmm2,[r8]
-       vmovups   zmm3,[r8+40]
-       cmp       eax,[rdx+8]
-       jae       short M00_L01
-       lea       rax,[rdx+r11+10]
+       inc       edx
+       mov       r10d,edx
+       shl       r10,7
+       lea       r10,[rax+r10+10]
+       vmovups   zmm2,[r10]
+       vmovups   zmm3,[r10+40]
+       lea       r8,[rcx+r8+10]
        vsubpd    zmm0,zmm0,zmm2
-       vmovups   [rax],zmm0
+       vmovups   [r8],zmm0
        vsubpd    zmm0,zmm1,zmm3
-       vmovups   [rax+40],zmm0
-       mov       eax,r10d
-       cmp       eax,1869F
+       vmovups   [r8+40],zmm0
+       cmp       edx,1869F
        jl        short M00_L00
        vzeroupper
-       add       rsp,28
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 144
+; Total bytes of code 126
 ```
 
 ```assembly
 ; System.Numerics.Bench.StressMat44I`1[[System.Double, System.Private.CoreLib]].Multiply()
-       sub       rsp,28
-       xor       eax,eax
+       mov       rax,2AE23800C18
+       mov       rax,[rax]
+       mov       rcx,2AE23800C20
+       mov       rcx,[rcx]
+       xor       edx,edx
 M00_L00:
-       mov       rdx,[rcx+10]
-       mov       r8,[rcx+8]
-       mov       r10,r8
-       mov       r9d,[r10+8]
-       cmp       eax,r9d
-       jae       near ptr M00_L01
-       mov       r11,rax
-       shl       r11,7
-       lea       r10,[r10+r11+10]
+       mov       r8,rdx
+       shl       r8,7
+       lea       r10,[rax+r8+10]
        vmovups   ymm0,[r10]
        vmovups   ymm1,[r10+20]
        vmovups   ymm2,[r10+40]
        vmovups   ymm3,[r10+60]
-       lea       r10d,[rax+1]
-       cmp       r10d,r9d
-       jae       near ptr M00_L01
-       mov       r9d,r10d
-       shl       r9,7
-       lea       r8,[r8+r9+10]
-       vmovups   ymm4,[r8]
-       vmovups   ymm5,[r8+20]
-       vmovups   ymm16,[r8+40]
-       vmovups   ymm17,[r8+60]
+       inc       edx
+       mov       r10d,edx
+       shl       r10,7
+       lea       r10,[rax+r10+10]
+       vmovups   ymm4,[r10]
+       vmovups   ymm5,[r10+20]
+       vmovups   ymm16,[r10+40]
+       vmovups   ymm17,[r10+60]
        vpermq    ymm18,ymm0,0FF
        vpermq    ymm19,ymm0,0AA
        vpermq    ymm20,ymm0,55
@@ -164,43 +137,36 @@ M00_L00:
        vfmadd213pd ymm5,ymm20,ymm3
        vfmadd213pd ymm16,ymm19,ymm5
        vfmadd213pd ymm17,ymm18,ymm16
-       cmp       eax,[rdx+8]
-       jae       short M00_L01
-       lea       rax,[rdx+r11+10]
-       vmovups   [rax],ymm0
-       vmovups   [rax+20],ymm1
-       vmovups   [rax+40],ymm2
-       vmovups   [rax+60],ymm17
-       mov       eax,r10d
-       cmp       eax,1869F
+       lea       r8,[rcx+r8+10]
+       vmovups   [r8],ymm0
+       vmovups   [r8+20],ymm1
+       vmovups   [r8+40],ymm2
+       vmovups   [r8+60],ymm17
+       mov       edx,edx
+       cmp       edx,1869F
        jl        near ptr M00_L00
        vzeroupper
-       add       rsp,28
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 370
+; Total bytes of code 345
 ```
 
 ```assembly
 ; System.Numerics.Bench.StressMat44I`1[[System.Double, System.Private.CoreLib]].Transpose()
-       sub       rsp,28
-       vmovups   zmm0,[7FF7D577E980]
-       vmovups   zmm1,[7FF7D577E9C0]
-       vmovups   zmm2,[7FF7D577EA00]
-       vmovups   zmm3,[7FF7D577EA40]
-       xor       eax,eax
+       mov       rax,234E3800C18
+       mov       rax,[rax]
+       vmovups   zmm0,[7FFDDA92EA80]
+       vmovups   zmm1,[7FFDDA92EAC0]
+       vmovups   zmm2,[7FFDDA92EB00]
+       vmovups   zmm3,[7FFDDA92EB40]
+       mov       rcx,234E3800C20
+       mov       rcx,[rcx]
+       mov       edx,10
+       mov       r8d,186A0
+       nop       dword ptr [rax]
 M00_L00:
-       mov       rdx,[rcx+10]
-       mov       r8,[rcx+8]
-       cmp       eax,[r8+8]
-       jae       short M00_L01
-       mov       r10,rax
-       shl       r10,7
-       lea       r8,[r8+r10+10]
-       vmovups   zmm4,[r8]
-       vmovups   zmm5,[r8+40]
+       lea       r10,[rax+rdx]
+       vmovups   zmm4,[r10]
+       vmovups   zmm5,[r10+40]
        vpermq    zmm4,zmm0,zmm4
        vpermq    zmm5,zmm0,zmm5
        vmovaps   zmm16,zmm4
@@ -208,43 +174,35 @@ M00_L00:
        vpermq    zmm16,zmm2,zmm16
        vpermt2pd zmm4,zmm3,zmm5
        vpermq    zmm4,zmm2,zmm4
-       cmp       eax,[rdx+8]
-       jae       short M00_L01
-       lea       rdx,[rdx+r10+10]
-       vmovups   [rdx],zmm16
-       vmovups   [rdx+40],zmm4
-       inc       eax
-       cmp       eax,186A0
-       jl        short M00_L00
+       lea       r10,[rcx+rdx]
+       vmovups   [r10],zmm16
+       vmovups   [r10+40],zmm4
+       add       rdx,80
+       dec       r8d
+       jne       short M00_L00
        vzeroupper
-       add       rsp,28
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 173
+; Total bytes of code 172
 ```
 
 ```assembly
 ; System.Numerics.Bench.StressMat44I`1[[System.Double, System.Private.CoreLib]].Determinant()
-       sub       rsp,38
-       vmovaps   [rsp+20],xmm6
-       xor       eax,eax
-       mov       rcx,[rcx+8]
-       mov       rdx,1DE52000C20
-       mov       rdx,[rdx]
+       sub       rsp,18
+       vmovaps   [rsp],xmm6
+       mov       rax,1D77E400C18
+       mov       rax,[rax]
+       mov       rcx,1D77E400C28
+       mov       rcx,[rcx]
+       xor       edx,edx
+       mov       r8d,186A0
 M00_L00:
-       mov       r8,rcx
-       cmp       eax,[r8+8]
-       jae       near ptr M00_L01
-       mov       r10d,eax
-       mov       r9,r10
-       shl       r9,7
-       lea       r8,[r8+r9+10]
-       vmovups   ymm0,[r8]
-       vmovups   ymm1,[r8+20]
-       vmovups   ymm2,[r8+40]
-       vmovups   ymm3,[r8+60]
+       mov       r10,rdx
+       shl       r10,4
+       lea       r10,[rax+r10+10]
+       vmovups   ymm0,[r10]
+       vmovups   ymm1,[r10+20]
+       vmovups   ymm2,[r10+40]
+       vmovups   ymm3,[r10+60]
        vperm2f128 ymm1,ymm1,ymm1,1
        vperm2f128 ymm3,ymm3,ymm3,1
        vmulpd    ymm4,ymm2,ymm3
@@ -269,42 +227,36 @@ M00_L00:
        vaddpd    ymm0,ymm1,ymm0
        vextractf128 xmm1,ymm0,1
        vaddpd    xmm0,xmm1,xmm0
-       vmovsd    qword ptr [rdx+r10*8+10],xmm0
-       inc       eax
-       cmp       eax,186A0
-       jl        near ptr M00_L00
+       vmovsd    qword ptr [rcx+rdx+10],xmm0
+       add       rdx,8
+       dec       r8d
+       jne       near ptr M00_L00
        vzeroupper
-       vmovaps   xmm6,[rsp+20]
-       add       rsp,38
+       vmovaps   xmm6,[rsp]
+       add       rsp,18
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 242
+; Total bytes of code 232
 ```
 
 ```assembly
 ; System.Numerics.Bench.StressMat44WithQuat`1[[System.Double, System.Private.CoreLib]].Invert()
-       sub       rsp,48
-       vmovaps   [rsp+30],xmm6
-       vmovaps   [rsp+20],xmm7
-       vbroadcastsd ymm0,qword ptr [7FFB95D22810]
-       xor       eax,eax
+       sub       rsp,28
+       vmovaps   [rsp+10],xmm6
+       vmovaps   [rsp],xmm7
+       mov       rax,1A3C4C00C00
+       mov       rax,[rax]
+       mov       rcx,1A3C4C00C20
+       mov       rcx,[rcx]
+       vbroadcastsd ymm0,qword ptr [7FFDDA932590]
+       mov       edx,10
+       mov       r8d,186A0
 M00_L00:
-       mov       rdx,[rcx+30]
-       cmp       eax,[rdx+8]
-       jae       near ptr M00_L02
-       mov       r8,rax
-       shl       r8,7
-       lea       rdx,[rdx+r8+10]
-       vmovups   ymm1,[rdx]
-       vmovups   ymm2,[rdx+20]
-       vmovups   ymm3,[rdx+40]
-       vmovups   ymm4,[rdx+60]
-       mov       rdx,[rcx+10]
-       cmp       eax,[rdx+8]
-       jae       near ptr M00_L02
-       lea       rdx,[rdx+r8+10]
+       lea       r10,[rax+rdx]
+       vmovups   ymm1,[r10]
+       vmovups   ymm2,[r10+20]
+       vmovups   ymm3,[r10+40]
+       vmovups   ymm4,[r10+60]
+       lea       r10,[rcx+rdx]
        vperm2f128 ymm2,ymm2,ymm2,1
        vperm2f128 ymm4,ymm4,ymm4,1
        vmulpd    ymm5,ymm4,ymm3
@@ -338,8 +290,8 @@ M00_L00:
        vaddpd    ymm19,ymm20,ymm19
        vextractf32x4 xmm20,ymm19,1
        vaddpd    xmm19,xmm20,xmm19
-       vandps    xmm20,xmm19,[7FFB95D22820]
-       vmovsd    xmm21,qword ptr [7FFB95D22830]
+       vandps    xmm20,xmm19,[7FFDDA9325A0]
+       vmovsd    xmm21,qword ptr [7FFDDA9325B0]
        vucomisd  xmm21,xmm20
        jae       near ptr M00_L01
        vmulpd    ymm6,ymm16,ymm1
@@ -372,60 +324,54 @@ M00_L00:
        vfmadd213pd ymm2,ymm6,ymm18
        vmovaps   ymm18,ymm2
        vbroadcastsd ymm1,xmm19
-       vbroadcastsd ymm2,qword ptr [7FFB95D22838]
+       vbroadcastsd ymm2,qword ptr [7FFDDA9325B8]
        vdivpd    ymm1,ymm2,ymm1
        vmulpd    ymm17,ymm17,ymm1
        vmulpd    ymm5,ymm5,ymm1
        vmulpd    ymm16,ymm16,ymm1
        vmulpd    ymm18,ymm18,ymm1
-       vmovups   ymm3,[7FFB95D22840]
+       vmovups   ymm3,[7FFDDA9325C0]
        vmovaps   ymm1,ymm17
        vpermt2pd ymm1,ymm3,ymm5
-       vmovups   ymm2,[7FFB95D22860]
+       vmovups   ymm2,[7FFDDA9325E0]
        vmovaps   ymm4,ymm17
        vpermt2pd ymm4,ymm2,ymm5
        vpermi2pd ymm3,ymm16,ymm18
        vmovaps   ymm5,ymm16
        vpermt2pd ymm5,ymm2,ymm18
        vinsertf128 ymm2,ymm1,xmm3,1
-       vmovups   [rdx],ymm2
+       vmovups   [r10],ymm2
        vextractf128 xmm1,ymm1,1
        vinsertf128 ymm1,ymm3,xmm1,0
-       vmovups   [rdx+20],ymm1
+       vmovups   [r10+20],ymm1
        vinsertf128 ymm1,ymm4,xmm5,1
-       vmovups   [rdx+40],ymm1
+       vmovups   [r10+40],ymm1
        vextractf128 xmm1,ymm4,1
        vinsertf128 ymm1,ymm5,xmm1,0
-       vmovups   [rdx+60],ymm1
+       vmovups   [r10+60],ymm1
 M00_L01:
-       inc       eax
-       cmp       eax,186A0
-       jl        near ptr M00_L00
+       add       rdx,80
+       dec       r8d
+       jne       near ptr M00_L00
        vzeroupper
-       vmovaps   xmm6,[rsp+30]
-       vmovaps   xmm7,[rsp+20]
-       add       rsp,48
+       vmovaps   xmm6,[rsp+10]
+       vmovaps   xmm7,[rsp]
+       add       rsp,28
        ret
-M00_L02:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 682
+; Total bytes of code 685
 ```
 
 ```assembly
 ; System.Numerics.Bench.StressMat44WithQuat`1[[System.Double, System.Private.CoreLib]].Rotation()
-       sub       rsp,28
-       xor       eax,eax
-       vbroadcastsd ymm0,qword ptr [7FF89B0B00E8]
+       mov       rax,23ED6400BF8
+       mov       rax,[rax]
+       vbroadcastsd ymm0,qword ptr [7FFDDA940A18]
+       mov       rcx,23ED6400C20
+       mov       rcx,[rcx]
+       xor       edx,edx
+       mov       r8d,186A0
 M00_L00:
-       mov       rdx,[rcx+10]
-       mov       r8,[rcx+18]
-       cmp       eax,[r8+8]
-       jae       near ptr M00_L01
-       mov       r10d,eax
-       mov       r9,r10
-       shl       r9,5
-       vmovups   ymm1,[r8+r9+10]
+       vmovups   ymm1,[rax+rdx+10]
        vpermq    ymm2,ymm1,0D2
        vpermq    ymm3,ymm1,0C9
        vmulpd    ymm3,ymm3,ymm1
@@ -465,50 +411,39 @@ M00_L00:
        vextractf128 xmm3,ymm2,1
        vmovsd    xmm1,xmm3,xmm1
        vinsertf128 ymm1,ymm2,xmm1,1
-       cmp       eax,[rdx+8]
-       jae       short M00_L01
-       shl       r10,7
-       lea       rdx,[rdx+r10+10]
-       vmovups   [rdx],ymm4
-       vmovups   [rdx+20],ymm5
-       vmovups   [rdx+40],ymm1
-       vmovups   ymm1,[7FF89B0B0100]
-       vmovups   [rdx+60],ymm1
-       inc       eax
-       cmp       eax,186A0
-       jl        near ptr M00_L00
+       lea       r10,[rcx+rdx*4+10]
+       vmovups   [r10],ymm4
+       vmovups   [r10+20],ymm5
+       vmovups   [r10+40],ymm1
+       vmovups   ymm1,[7FFDDA940A20]
+       vmovups   [r10+60],ymm1
+       add       rdx,20
+       dec       r8d
+       jne       near ptr M00_L00
        vzeroupper
-       add       rsp,28
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 322
+; Total bytes of code 306
 ```
 
 ```assembly
 ; System.Numerics.Bench.StressMat44WithQuat`1[[System.Double, System.Private.CoreLib]].Transform()
-       sub       rsp,28
-       xor       eax,eax
-       vbroadcastsd ymm0,qword ptr [7FFB95D206F0]
+       mov       rax,235C9400C18
+       mov       rax,[rax]
+       mov       rcx,235C9400BF8
+       mov       rcx,[rcx]
+       vbroadcastsd ymm0,qword ptr [7FFDDA9505E8]
+       mov       rdx,235C9400C20
+       mov       rdx,[rdx]
+       xor       r8d,r8d
+       mov       r10d,186A0
 M00_L00:
-       mov       rdx,[rcx+10]
-       mov       r8,[rcx+8]
-       cmp       eax,[r8+8]
-       jae       near ptr M00_L01
-       mov       r10d,eax
-       mov       r9,r10
-       shl       r9,7
-       lea       r8,[r8+r9+10]
-       vmovups   ymm1,[r8]
-       vmovups   ymm2,[r8+20]
-       vmovups   ymm3,[r8+40]
-       vmovups   ymm4,[r8+60]
-       mov       r8,[rcx+18]
-       cmp       eax,[r8+8]
-       jae       near ptr M00_L01
-       shl       r10,5
-       vmovups   ymm5,[r8+r10+10]
+       lea       r9,[r8*4]
+       lea       r11,[rax+r9+10]
+       vmovups   ymm1,[r11]
+       vmovups   ymm2,[r11+20]
+       vmovups   ymm3,[r11+40]
+       vmovups   ymm4,[r11+60]
+       vmovups   ymm5,[rcx+r8+10]
        vpermq    ymm16,ymm5,0C9
        vpermq    ymm17,ymm5,0FF
        vpermq    ymm18,ymm5,0D2
@@ -564,55 +499,47 @@ M00_L00:
        vunpckhpd xmm4,xmm4,xmm4
        vunpcklpd xmm4,xmm16,xmm4
        vinsertf128 ymm4,ymm5,xmm4,1
-       cmp       eax,[rdx+8]
-       jae       short M00_L01
-       lea       rdx,[rdx+r9+10]
-       vmovups   [rdx],ymm1
-       vmovups   [rdx+20],ymm2
-       vmovups   [rdx+40],ymm3
-       vmovups   [rdx+60],ymm4
-       inc       eax
-       cmp       eax,186A0
-       jl        near ptr M00_L00
+       lea       r9,[rdx+r9+10]
+       vmovups   [r9],ymm1
+       vmovups   [r9+20],ymm2
+       vmovups   [r9+40],ymm3
+       vmovups   [r9+60],ymm4
+       add       r8,20
+       dec       r10d
+       jne       near ptr M00_L00
        vzeroupper
-       add       rsp,28
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 491
+; Total bytes of code 484
 ```
 
 ```assembly
 ; System.Numerics.Bench.StressMat44WithQuat`1[[System.Double, System.Private.CoreLib]].Affine()
-       sub       rsp,28
+       push      rbx
        xor       eax,eax
-       vbroadcastsd ymm0,qword ptr [7FFB95D204F0]
-       vmovsd    xmm1,qword ptr [7FFB95D204F0]
+       mov       rcx,23EE7800BF8
+       mov       rcx,[rcx]
+       mov       rdx,23EE7800C08
+       mov       rdx,[rdx]
+       mov       r8,23EE7800C10
+       mov       r8,[r8]
+       vbroadcastsd ymm0,qword ptr [7FFDDA9308A8]
+       mov       r10,23EE7800C20
+       mov       r10,[r10]
+       vmovsd    xmm1,qword ptr [7FFDDA9308A8]
 M00_L00:
-       mov       rdx,[rcx+10]
-       mov       r8,[rcx+18]
-       cmp       eax,[r8+8]
-       jae       near ptr M00_L01
-       mov       r10d,eax
-       mov       r9,r10
-       shl       r9,5
-       vmovups   ymm2,[r8+r9+10]
-       mov       r8,[rcx+20]
-       cmp       eax,[r8+8]
-       jae       near ptr M00_L01
-       lea       r9,[r10+r10*2]
-       lea       r8,[r8+r9*8+10]
-       vmovsd    xmm3,qword ptr [r8]
-       vmovsd    xmm4,qword ptr [r8+8]
-       vmovsd    xmm5,qword ptr [r8+10]
-       mov       r8,[rcx+28]
-       cmp       eax,[r8+8]
-       jae       near ptr M00_L01
-       lea       r8,[r8+r9*8+10]
-       vmovsd    xmm16,qword ptr [r8]
-       vmovsd    xmm17,qword ptr [r8+8]
-       vmovsd    xmm18,qword ptr [r8+10]
+       mov       r9d,eax
+       mov       r11,r9
+       shl       r11,5
+       vmovups   ymm2,[rcx+r11+10]
+       lea       r11,[r9+r9*2]
+       lea       rbx,[rdx+r11*8+10]
+       vmovsd    xmm3,qword ptr [rbx]
+       vmovsd    xmm4,qword ptr [rbx+8]
+       vmovsd    xmm5,qword ptr [rbx+10]
+       lea       r11,[r8+r11*8+10]
+       vmovsd    xmm16,qword ptr [r11]
+       vmovsd    xmm17,qword ptr [r11+8]
+       vmovsd    xmm18,qword ptr [r11+10]
        vpermq    ymm19,ymm2,0D2
        vpermq    ymm20,ymm2,0C9
        vmulpd    ymm20,ymm20,ymm2
@@ -658,53 +585,41 @@ M00_L00:
        vmulpd    ymm22,ymm22,ymm3
        vbroadcastsd ymm3,xmm5
        vmulpd    ymm2,ymm3,ymm2
-       cmp       eax,[rdx+8]
-       jae       short M00_L01
-       shl       r10,7
-       lea       rdx,[rdx+r10+10]
-       vmovups   [rdx],ymm21
-       vmovups   [rdx+20],ymm22
-       vmovups   [rdx+40],ymm2
-       vmovsd    qword ptr [rdx+60],xmm16
-       vmovsd    qword ptr [rdx+68],xmm17
-       vmovsd    qword ptr [rdx+70],xmm18
-       vmovsd    qword ptr [rdx+78],xmm1
+       shl       r9,7
+       lea       r9,[r10+r9+10]
+       vmovups   [r9],ymm21
+       vmovups   [r9+20],ymm22
+       vmovups   [r9+40],ymm2
+       vmovsd    qword ptr [r9+60],xmm16
+       vmovsd    qword ptr [r9+68],xmm17
+       vmovsd    qword ptr [r9+70],xmm18
+       vmovsd    qword ptr [r9+78],xmm1
        inc       eax
        cmp       eax,186A0
        jl        near ptr M00_L00
        vzeroupper
-       add       rsp,28
+       pop       rbx
        ret
-M00_L01:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 495
+; Total bytes of code 483
 ```
 
 ```assembly
 ; System.Numerics.Bench.StressMat44WithQuat`1[[System.Double, System.Private.CoreLib]].EqualEpsilon()
-       sub       rsp,28
-       mov       rax,[rcx+8]
-       vbroadcastsd zmm0,qword ptr [7FFB95CCE288]
-       vbroadcastsd zmm1,qword ptr [7FFB95CCE290]
+       mov       rax,223DC000C18
+       mov       rax,[rax]
+       vbroadcastsd zmm0,qword ptr [7FFDDA92E1A8]
+       vbroadcastsd zmm1,qword ptr [7FFDDA92E1B0]
        xor       ecx,ecx
 M00_L00:
-       mov       rdx,rax
-       mov       r8d,[rdx+8]
-       cmp       ecx,r8d
-       jae       near ptr M00_L03
-       mov       r10,rcx
-       shl       r10,7
-       lea       rdx,[rdx+r10+10]
+       mov       rdx,rcx
+       shl       rdx,7
+       lea       rdx,[rax+rdx+10]
        vmovups   zmm2,[rdx]
        vmovups   zmm3,[rdx+40]
-       mov       rdx,rax
        inc       ecx
-       cmp       ecx,r8d
-       jae       short M00_L03
-       mov       r8d,ecx
-       shl       r8,7
-       lea       rdx,[rdx+r8+10]
+       mov       edx,ecx
+       shl       rdx,7
+       lea       rdx,[rax+rdx+10]
        vmovups   zmm4,[rdx]
        vmovups   zmm5,[rdx+40]
        vsubpd    zmm2,zmm2,zmm4
@@ -721,16 +636,12 @@ M00_L00:
 M00_L01:
        mov       ecx,ecx
        cmp       ecx,1869F
-       jl        near ptr M00_L00
+       jl        short M00_L00
        mov       eax,edx
        vzeroupper
-       add       rsp,28
        ret
 M00_L02:
        xor       edx,edx
        jmp       short M00_L01
-M00_L03:
-       call      Internal.Runtime.CompilerHelpers.ThrowHelpers.ThrowIndexOutOfRangeException()
-       int       3
-; Total bytes of code 194
+; Total bytes of code 160
 ```

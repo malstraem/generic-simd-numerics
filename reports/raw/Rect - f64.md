@@ -7,9 +7,9 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 
 | Method     | Mean     | Error    | StdDev   | Code Size |
 |----------- |---------:|---------:|---------:|----------:|
-| Overlaps   | 65.47 μs | 0.051 μs | 0.043 μs |     127 B |
-| Contains   | 57.46 μs | 0.085 μs | 0.079 μs |     113 B |
-| Area       | 31.94 μs | 0.134 μs | 0.119 μs |      79 B |
+| Overlaps   | 66.50 μs | 1.049 μs | 0.982 μs |     127 B |
+| Contains   | 58.05 μs | 0.500 μs | 0.468 μs |     113 B |
+| Area       | 33.33 μs | 0.385 μs | 0.360 μs |      79 B |
 
 ```assembly
 ; System.Numerics.Bench.StressRect`1[[System.Double, System.Private.CoreLib]].Overlaps()

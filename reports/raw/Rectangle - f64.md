@@ -7,27 +7,28 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 
 | Method     | Mean      | Error    | StdDev   | Code Size |
 |----------- |----------:|---------:|---------:|----------:|
-| Overlaps   | 137.95 μs | 0.108 μs | 0.096 μs |     193 B |
+| Overlaps   | 139.61 μs | 1.523 μs | 1.425 μs |     194 B |
 | Contains   | 135.19 μs | 0.724 μs | 0.677 μs |     192 B |
 | Area       |  31.19 μs | 0.161 μs | 0.151 μs |      71 B |
 
 ```assembly
 ; System.Numerics.Bench.StressRectangle`1[[System.Double, System.Private.CoreLib]].Overlaps()
        xor       eax,eax
-       mov       rcx,1FC1A400BF0
+       mov       rcx,1F0EF000BE0
        mov       rcx,[rcx]
-       mov       rdx,1FC1A400BF8
+       mov       rdx,1F0EF000BE8
        mov       rdx,[rdx]
-       jmp       short M00_L02
+       jmp       short M00_L03
+       nop
 M00_L00:
-       vucomisd  xmm3,xmm5
-       setae     r9b
-       movzx     r9d,r9b
+       ret
 M00_L01:
+       xor       r9d,r9d
+M00_L02:
        mov       [r10+r8+10],r9b
        cmp       eax,1869F
-       jge       near ptr M00_L04
-M00_L02:
+       jge       short M00_L00
+M00_L03:
        mov       r8d,eax
        mov       r10,r8
        shl       r10,5
@@ -50,17 +51,16 @@ M00_L02:
        vaddsd    xmm17,xmm17,xmm5
        mov       r10,rdx
        vucomisd  xmm16,xmm0
-       jb        short M00_L03
+       jb        short M00_L01
        vucomisd  xmm17,xmm1
-       jb        short M00_L03
+       jb        near ptr M00_L01
        vucomisd  xmm2,xmm4
-       jae       near ptr M00_L00
-M00_L03:
-       xor       r9d,r9d
-       jmp       near ptr M00_L01
-M00_L04:
-       ret
-; Total bytes of code 193
+       jb        near ptr M00_L01
+       vucomisd  xmm3,xmm5
+       setae     r9b
+       movzx     r9d,r9b
+       jmp       near ptr M00_L02
+; Total bytes of code 194
 ```
 
 ```assembly

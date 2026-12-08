@@ -15,11 +15,12 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 | Dot             |  38.48 μs | 0.052 μs | 0.048 μs |      93 B |
 | LengthSquared   |  33.30 μs | 0.055 μs | 0.052 μs |      84 B |
 | DistanceSquared |  46.09 μs | 0.068 μs | 0.060 μs |      97 B |
+| Cross           |  82.26 μs | 1.576 μs | 3.255 μs |     126 B |
 | Abs             |  56.86 μs | 0.226 μs | 0.212 μs |     101 B |
 | Root            |  91.56 μs | 0.153 μs | 0.143 μs |      92 B |
 | Length          |  89.60 μs | 0.246 μs | 0.205 μs |      88 B |
 | Distance        |  91.04 μs | 0.259 μs | 0.242 μs |     101 B |
-| Normalize       | 150.47 μs | 1.230 μs | 1.151 μs |      93 B |
+| Normalize       | 148.81 μs | 0.295 μs | 0.261 μs |      93 B |
 | Sin             | 632.21 μs | 0.975 μs | 0.912 μs |     725 B |
 | Cos             | 597.13 μs | 0.976 μs | 0.913 μs |     754 B |
 
@@ -211,29 +212,36 @@ M00_L00:
 ```
 
 ```assembly
-; System.Numerics.Bench.StressVec2`1[[System.Single, System.Private.CoreLib]].Root()
-       push      rax
-       mov       rax,29D1E000BF0
-       mov       rax,[rax]
-       mov       rcx,29D1E000BF8
+; System.Numerics.Bench.StressVec2UI`1[[System.Single, System.Private.CoreLib]].Cross()
+       sub       rsp,18
+       xor       eax,eax
+       mov       [rsp+10],rax
+       xor       eax,eax
+       mov       rcx,15203400BF0
        mov       rcx,[rcx]
-       mov       edx,10
-       mov       r8d,186A0
+       mov       rdx,15203400C00
+       mov       rdx,[rdx]
 M00_L00:
-       vmovsd    xmm0,qword ptr [rax+rdx]
-       vsqrtps   xmm0,xmm0
-       vmovsd    qword ptr [rsp],xmm0
-       vmovss    xmm0,dword ptr [rsp]
-       vmovss    xmm1,dword ptr [rsp+4]
-       lea       r10,[rcx+rdx]
-       vmovss    dword ptr [r10],xmm0
-       vmovss    dword ptr [r10+4],xmm1
-       add       rdx,8
-       dec       r8d
-       jne       short M00_L00
-       add       rsp,8
+       mov       r8d,eax
+       vmovsd    xmm0,qword ptr [rcx+r8*8+10]
+       inc       eax
+       mov       r10d,eax
+       vmovsd    xmm1,qword ptr [rcx+r10*8+10]
+       vpshufd   xmm1,xmm1,11
+       vmulps    xmm0,xmm1,xmm0
+       vmovsd    qword ptr [rsp+8],xmm0
+       mov       r10,[rsp+8]
+       mov       [rsp+10],r10
+       vmovsd    xmm0,qword ptr [rsp+10]
+       vmovsd    xmm1,qword ptr [rsp+10]
+       vpshufd   xmm1,xmm1,11
+       vsubps    xmm0,xmm0,xmm1
+       vmovss    dword ptr [rdx+r8*4+10],xmm0
+       cmp       eax,1869F
+       jl        short M00_L00
+       add       rsp,18
        ret
-; Total bytes of code 92
+; Total bytes of code 126
 ```
 
 ```assembly
@@ -266,9 +274,9 @@ M00_L00:
 ```assembly
 ; System.Numerics.Bench.StressVec2`1[[System.Single, System.Private.CoreLib]].Root()
        push      rax
-       mov       rax,1ACC8C00BF0
+       mov       rax,29D1E000BF0
        mov       rax,[rax]
-       mov       rcx,1ACC8C00BF8
+       mov       rcx,29D1E000BF8
        mov       rcx,[rcx]
        mov       edx,10
        mov       r8d,186A0

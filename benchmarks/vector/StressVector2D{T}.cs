@@ -7,7 +7,7 @@ namespace System.Numerics.Bench;
 [GenericTypeArguments(typeof(int), typeof(float))]
 [GenericTypeArguments(typeof(int), typeof(double))]
 [GenericTypeArguments(typeof(float), typeof(double))]
-public class StressConversionVec2D<T1, T2> : BaseBench<T1>
+public class StressConversionVector2D<T1, T2> : BaseBench<T1>
     where T1 : unmanaged, INumber<T1>
     where T2 : unmanaged, INumber<T2>
 {
@@ -15,7 +15,7 @@ public class StressConversionVec2D<T1, T2> : BaseBench<T1>
 
     private static readonly Vector2D<T2>[] converted = new Vector2D<T2>[Count];
 
-    public StressConversionVec2D()
+    public StressConversionVector2D()
     {
         var t1 = Vec2<T1>.Gen(T1.One).Silk();
         var t2 = t1.As<T2>();
@@ -76,7 +76,7 @@ public class StressVector2D<T> : StressVector2DI<T>
     }
 }
 
-[GenericTypeArguments(typeof(short))]
+//[GenericTypeArguments(typeof(short))]
 [GenericTypeArguments(typeof(int))]
 [GenericTypeArguments(typeof(long))]
 public class StressVector2DI<T> : StressVector2DUI<T>

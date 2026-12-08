@@ -4,18 +4,19 @@
 BenchmarkDotNet v0.16.0-nightly.20261127.698, Windows 11 (10.0.26300.10075)
 AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 ```
-| Method          | Mean      | Error    | StdDev   | Code Size |
-|---------------- |----------:|---------:|---------:|----------:|
-| Add             |  29.35 μs | 0.045 μs | 0.042 μs |      78 B |
-| Subtract        |  29.39 μs | 0.069 μs | 0.064 μs |      78 B |
-| Multiply        |  29.51 μs | 0.038 μs | 0.035 μs |      78 B |
-| Divide          |  88.23 μs | 0.086 μs | 0.076 μs |     152 B |
-| Sum             |  35.15 μs | 0.041 μs | 0.036 μs |      78 B |
-| Dot             |  53.45 μs | 0.051 μs | 0.048 μs |      97 B |
-| LengthSquared   |  37.26 μs | 0.050 μs | 0.047 μs |      83 B |
-| DistanceSquared |  57.79 μs | 0.078 μs | 0.073 μs |     102 B |
-| Transform       |  56.72 μs | 0.100 μs | 0.094 μs |     125 B |
-| Abs             |  26.29 μs | 0.025 μs | 0.024 μs |      58 B |
+| Method          | Mean     | Error    | StdDev   | Code Size |
+|---------------- |---------:|---------:|---------:|----------:|
+| Add             | 28.77 μs | 0.041 μs | 0.038 μs |      78 B |
+| Subtract        | 28.82 μs | 0.031 μs | 0.029 μs |      78 B |
+| Multiply        | 28.95 μs | 0.041 μs | 0.039 μs |      78 B |
+| Divide          | 88.42 μs | 0.104 μs | 0.098 μs |     152 B |
+| Sum             | 34.32 μs | 0.036 μs | 0.032 μs |      78 B |
+| Dot             | 51.54 μs | 0.073 μs | 0.068 μs |      97 B |
+| LengthSquared   | 37.26 μs | 0.050 μs | 0.047 μs |      83 B |
+| DistanceSquared | 57.79 μs | 0.078 μs | 0.073 μs |     102 B |
+| Cross           | 66.00 μs | 0.530 μs | 0.442 μs |     124 B |
+| Transform       | 56.72 μs | 0.100 μs | 0.094 μs |     125 B |
+| Abs             | 25.43 μs | 0.008 μs | 0.007 μs |      58 B |
 
 ```assembly
 ; System.Numerics.Bench.StressVec4UI`1[[System.Int32, System.Private.CoreLib]].Add()
@@ -231,6 +232,38 @@ M00_L00:
        jl        short M00_L00
        ret
 ; Total bytes of code 102
+```
+
+```assembly
+; System.Numerics.Bench.StressVec4UI`1[[System.Int32, System.Private.CoreLib]].Cross()
+       mov       rax,2C5E1400BF8
+       mov       rax,[rax]
+       mov       rcx,2C5E1400C00
+       mov       rcx,[rcx]
+       xor       edx,edx
+       nop       dword ptr [rax]
+M00_L00:
+       mov       r8,rdx
+       shl       r8,4
+       vmovups   xmm0,[rax+r8+10]
+       inc       edx
+       mov       r10d,edx
+       shl       r10,4
+       vmovups   xmm1,[rax+r10+10]
+       vpshufd   xmm2,xmm0,0C9
+       vpshufd   xmm3,xmm1,0D2
+       vpmulld   xmm2,xmm3,xmm2
+       vpshufd   xmm0,xmm0,0D2
+       vpshufd   xmm1,xmm1,0C9
+       vpmulld   xmm0,xmm1,xmm0
+       vpsubd    xmm0,xmm2,xmm0
+       vpextrd   r10d,xmm2,3
+       vpinsrd   xmm0,xmm0,r10d,3
+       vmovups   [rcx+r8+10],xmm0
+       cmp       edx,1869F
+       jl        short M00_L00
+       ret
+; Total bytes of code 124
 ```
 
 ```assembly

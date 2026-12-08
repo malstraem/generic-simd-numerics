@@ -11,10 +11,6 @@ public partial struct Vec2<T>(T x, T y) :
 
     public Vec2(T n) : this(n, n) { }
 
-    static Vec2<T> IAdditiveIdentity<Vec2<T>, Vec2<T>>.AdditiveIdentity => Zero;
-
-    static Vec2<T> IMultiplicativeIdentity<Vec2<T>, Vec2<T>>.MultiplicativeIdentity => One;
-
     public static Vec2<T> One { get; } = new(T.One);
 
     public static Vec2<T> Zero { get; } = new(T.Zero);
@@ -22,6 +18,10 @@ public partial struct Vec2<T>(T x, T y) :
     public static Vec2<T> UnitX { get; } = new(T.One, T.Zero);
 
     public static Vec2<T> UnitY { get; } = new(T.Zero, T.One);
+
+    static Vec2<T> IAdditiveIdentity<Vec2<T>, Vec2<T>>.AdditiveIdentity => Zero;
+
+    static Vec2<T> IMultiplicativeIdentity<Vec2<T>, Vec2<T>>.MultiplicativeIdentity => One;
 
     [MethodImpl(AggressiveInlining)]
     public static bool operator ==(Vec2<T> a, Vec2<T> b) => Vec2.Equal(a, b);

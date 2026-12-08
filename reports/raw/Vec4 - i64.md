@@ -6,16 +6,17 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 ```
 | Method          | Mean      | Error    | StdDev   | Code Size |
 |---------------- |----------:|---------:|---------:|----------:|
-| Add             |  54.97 μs | 0.085 μs | 0.079 μs |      81 B |
-| Subtract        |  54.92 μs | 0.076 μs | 0.071 μs |      81 B |
-| Multiply        |  55.79 μs | 0.058 μs | 0.055 μs |      85 B |
+| Add             |  53.99 μs | 0.379 μs | 0.336 μs |      81 B |
+| Subtract        |  54.00 μs | 0.117 μs | 0.097 μs |      81 B |
+| Multiply        |  55.61 μs | 0.129 μs | 0.114 μs |      85 B |
 | Divide          | 989.35 μs | 2.328 μs | 2.178 μs |     415 B |
-| Sum             |  36.42 μs | 0.037 μs | 0.034 μs |      82 B |
-| Dot             |  57.63 μs | 0.052 μs | 0.047 μs |     105 B |
-| LengthSquared   |  39.87 μs | 0.036 μs | 0.034 μs |      88 B |
-| DistanceSquared |  58.42 μs | 0.073 μs | 0.068 μs |     107 B |
-| Transform       |  75.54 μs | 0.059 μs | 0.055 μs |     136 B |
-| Abs             |  51.40 μs | 0.207 μs | 0.193 μs |      62 B |
+| Sum             |  36.75 μs | 0.053 μs | 0.047 μs |      82 B |
+| Dot             |  52.42 μs | 0.086 μs | 0.080 μs |     105 B |
+| LengthSquared   |  38.62 μs | 0.061 μs | 0.057 μs |      88 B |
+| DistanceSquared |  56.30 μs | 0.103 μs | 0.097 μs |     107 B |
+| Cross           |  93.52 μs | 0.192 μs | 0.180 μs |     147 B |
+| Transform       |  74.67 μs | 0.056 μs | 0.047 μs |     136 B |
+| Abs             |  49.20 μs | 0.411 μs | 0.384 μs |      62 B |
 
 ```assembly
 ; System.Numerics.Bench.StressVec4UI`1[[System.Int64, System.Private.CoreLib]].Add()
@@ -276,6 +277,41 @@ M00_L00:
        vzeroupper
        ret
 ; Total bytes of code 107
+```
+
+```assembly
+; System.Numerics.Bench.StressVec4UI`1[[System.Int64, System.Private.CoreLib]].Cross()
+       mov       rax,289EC400BF8
+       mov       rax,[rax]
+       mov       rcx,289EC400C00
+       mov       rcx,[rcx]
+       xor       edx,edx
+M00_L00:
+       mov       r8,rdx
+       shl       r8,5
+       vmovups   ymm0,[rax+r8+10]
+       inc       edx
+       mov       r10d,edx
+       shl       r10,5
+       vmovups   ymm1,[rax+r10+10]
+       vpermq    ymm2,ymm0,0C9
+       vpermq    ymm3,ymm1,0D2
+       vpmullq   ymm2,ymm3,ymm2
+       vpermq    ymm0,ymm0,0D2
+       vpermq    ymm1,ymm1,0C9
+       vpmullq   ymm0,ymm1,ymm0
+       vpsubq    ymm0,ymm2,ymm0
+       vextracti128 xmm1,ymm2,1
+       vextracti128 xmm2,ymm0,1
+       vpextrq   r10,xmm1,1
+       vpinsrq   xmm1,xmm2,r10,1
+       vinserti128 ymm0,ymm0,xmm1,1
+       vmovups   [rcx+r8+10],ymm0
+       cmp       edx,1869F
+       jl        short M00_L00
+       vzeroupper
+       ret
+; Total bytes of code 147
 ```
 
 ```assembly

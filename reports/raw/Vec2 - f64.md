@@ -15,6 +15,7 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 | Dot             |  42.09 μs | 0.038 μs | 0.032 μs |      94 B |
 | LengthSquared   |  23.26 μs | 0.256 μs | 0.227 μs |      70 B |
 | DistanceSquared |  46.30 μs | 0.058 μs | 0.055 μs |      94 B |
+| Cross           |  84.59 μs | 0.506 μs | 0.473 μs |     139 B |
 | Abs             |  58.42 μs | 0.393 μs | 0.367 μs |      99 B |
 | Root            | 162.14 μs | 0.338 μs | 0.264 μs |      91 B |
 | Length          | 158.54 μs | 0.533 μs | 0.472 μs |      74 B |
@@ -214,6 +215,42 @@ M00_L00:
        jl        short M00_L00
        ret
 ; Total bytes of code 94
+```
+
+```assembly
+; System.Numerics.Bench.StressVec2UI`1[[System.Double, System.Private.CoreLib]].Cross()
+       sub       rsp,28
+       xor       eax,eax
+       mov       [rsp+18],rax
+       mov       [rsp+20],rax
+       xor       eax,eax
+       mov       rcx,1799A400BF0
+       mov       rcx,[rcx]
+       mov       rdx,1799A400C00
+       mov       rdx,[rdx]
+       nop       dword ptr [rax]
+M00_L00:
+       mov       r8d,eax
+       mov       r10,r8
+       shl       r10,4
+       vmovups   xmm0,[rcx+r10+10]
+       inc       eax
+       mov       r10d,eax
+       shl       r10,4
+       vpermilpd xmm1,[rcx+r10+10],1
+       vmulpd    xmm0,xmm0,xmm1
+       vmovaps   [rsp],xmm0
+       vmovups   xmm0,[rsp]
+       vmovups   [rsp+18],xmm0
+       vmovups   xmm0,[rsp+18]
+       vpermilpd xmm1,[rsp+18],1
+       vsubpd    xmm0,xmm0,xmm1
+       vmovsd    qword ptr [rdx+r8*8+10],xmm0
+       cmp       eax,1869F
+       jl        short M00_L00
+       add       rsp,28
+       ret
+; Total bytes of code 139
 ```
 
 ```assembly

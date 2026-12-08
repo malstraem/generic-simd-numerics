@@ -22,8 +22,6 @@ public partial struct Quat<T>(T x, T y, T z, T w) :
 
     public static Quat<T> Identity { get; } = new(Vec3<T>.Zero, T.One);
 
-    public readonly bool IsIdentity => this == Identity;
-
     static Quat<T> IMultiplicativeIdentity<Quat<T>, Quat<T>>.MultiplicativeIdentity => Identity;
 
     [MethodImpl(AggressiveInlining)]
@@ -54,6 +52,8 @@ public partial struct Quat<T>(T x, T y, T z, T w) :
     public readonly Quat<T2> As<T2>()
         where T2 : unmanaged, IFloatingPoint<T2>, IRootFunctions<T2>, ITrigonometricFunctions<T2>
             => Quat.As<T, T2>(this);
+
+    public readonly bool IsIdentity => this == Identity;
 
     public readonly bool Equals(Quat<T> other) => this == other;
 
