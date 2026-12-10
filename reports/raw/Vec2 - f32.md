@@ -17,10 +17,10 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 | DistanceSquared |  46.09 μs | 0.068 μs | 0.060 μs |      97 B |
 | Cross           |  82.26 μs | 1.576 μs | 3.255 μs |     126 B |
 | Abs             |  56.86 μs | 0.226 μs | 0.212 μs |     101 B |
-| Root            |  91.56 μs | 0.153 μs | 0.143 μs |      92 B |
+| Sqrt            |  91.56 μs | 0.153 μs | 0.143 μs |      92 B |
 | Length          |  89.60 μs | 0.246 μs | 0.205 μs |      88 B |
 | Distance        |  91.04 μs | 0.259 μs | 0.242 μs |     101 B |
-| Normalize       | 148.81 μs | 0.295 μs | 0.261 μs |      93 B |
+| Normal          | 148.81 μs | 0.295 μs | 0.261 μs |      93 B |
 | Sin             | 632.21 μs | 0.975 μs | 0.912 μs |     725 B |
 | Cos             | 597.13 μs | 0.976 μs | 0.913 μs |     754 B |
 
@@ -272,7 +272,7 @@ M00_L00:
 ```
 
 ```assembly
-; System.Numerics.Bench.StressVec2`1[[System.Single, System.Private.CoreLib]].Root()
+; System.Numerics.Bench.StressVec2`1[[System.Single, System.Private.CoreLib]].Sqrt()
        push      rax
        mov       rax,29D1E000BF0
        mov       rax,[rax]
@@ -356,7 +356,7 @@ M00_L00:
 ```
 
 ```assembly
-; System.Numerics.Bench.StressVec2`1[[System.Single, System.Private.CoreLib]].Normalize()
+; System.Numerics.Bench.StressVec2`1[[System.Single, System.Private.CoreLib]].Normal()
        mov       rax,165BE400BF0
        mov       rax,[rax]
        mov       rcx,165BE400BF8

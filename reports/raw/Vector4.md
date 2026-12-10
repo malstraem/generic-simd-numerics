@@ -7,23 +7,23 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 
 | Method          | Mean      | Error    | StdDev   | Code Size |
 |---------------- |----------:|---------:|---------:|----------:|
-| Add             |  28.95 μs | 0.014 μs | 0.012 μs |      78 B |
-| Subtract        |  29.01 μs | 0.035 μs | 0.032 μs |      78 B |
-| Multiply        |  28.88 μs | 0.013 μs | 0.012 μs |      78 B |
-| Divide          |  54.96 μs | 0.073 μs | 0.068 μs |      78 B |
-| Sum             |  31.26 μs | 0.043 μs | 0.040 μs |      76 B |
-| Dot             |  44.56 μs | 0.031 μs | 0.029 μs |      96 B |
-| LengthSquared   |  33.48 μs | 0.020 μs | 0.016 μs |      80 B |
-| DistanceSquared |  55.15 μs | 0.051 μs | 0.048 μs |     100 B |
-| Cross           |  53.78 μs | 0.100 μs | 0.088 μs |     126 B |
-| Transform       |  66.51 μs | 0.140 μs | 0.109 μs |     129 B |
-| Abs             |  25.36 μs | 0.022 μs | 0.021 μs |      68 B |
-| Root            |  93.48 μs | 0.060 μs | 0.050 μs |      57 B |
-| Length          |  90.29 μs | 1.646 μs | 1.374 μs |      84 B |
-| Distance        |  96.54 μs | 0.081 μs | 0.067 μs |     104 B |
-| Normalize       | 154.36 us | 0.062 us | 0.055 us |      89 B |
-| Sin             | 545.89 us | 0.985 us | 0.823 us |     728 B |
-| Cos             | 545.18 μs | 1.080 μs | 0.844 μs |     728 B |
+| Add             |  29.57 μs | 0.035 μs | 0.033 μs |      78 B |
+| Subtract        |  29.64 μs | 0.053 μs | 0.044 μs |      78 B |
+| Multiply        |  29.77 μs | 0.023 μs | 0.021 μs |      78 B |
+| Divide          |  56.73 μs | 0.050 μs | 0.047 μs |      78 B |
+| Sum             |  32.20 μs | 0.064 μs | 0.059 μs |      76 B |
+| Dot             |  45.88 μs | 0.051 μs | 0.045 μs |      96 B |
+| LengthSquared   |  34.47 μs | 0.024 μs | 0.021 μs |      80 B |
+| DistanceSquared |  48.76 μs | 0.260 μs | 0.231 μs |     100 B |
+| Cross           |  54.81 μs | 0.053 μs | 0.047 μs |     126 B |
+| Transform       |  65.78 μs | 0.057 μs | 0.054 μs |     129 B |
+| Abs             |  25.96 μs | 0.043 μs | 0.041 μs |      68 B |
+| Sqrt            |  92.32 μs | 0.254 μs | 0.198 μs |      57 B |
+| Length          |  91.86 μs | 0.368 μs | 0.326 μs |      84 B |
+| Distance        |  95.12 μs | 0.346 μs | 0.324 μs |     104 B |
+| Normal          | 151.92 μs | 0.286 μs | 0.224 μs |      89 B |
+| Sin             | 548.18 μs | 0.987 μs | 0.875 μs |     728 B |
+| Cos             | 549.26 μs | 1.068 μs | 0.947 μs |     728 B |
 
 ```assembly
 ; System.Numerics.Bench.StressVector4.Add()
@@ -299,7 +299,7 @@ M00_L00:
 ```
 
 ```assembly
-; System.Numerics.Bench.StressVector4.Root()
+; System.Numerics.Bench.StressVector4.Sqrt()
        mov       rax,29BB9800BE8
        mov       rax,[rax]
        mov       rcx,29BB9800BF0
@@ -370,7 +370,7 @@ M00_L00:
 ```
 
 ```assembly
-; System.Numerics.Bench.StressVector4.Normalize()
+; System.Numerics.Bench.StressVector4.Normal()
        mov       rax,18BAC001568
        mov       rax,[rax]
        mov       rcx,18BAC001570

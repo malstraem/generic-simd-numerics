@@ -1,29 +1,29 @@
 ## .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4 (Job: Job-IHFIKV(Runtime=.NET 11.0))
 
 ```
-BenchmarkDotNet v0.16.0-nightly.20261127.698, Windows 11 (10.0.26300.10075)
+BenchmarkDotNet v0.16.0-nightly.20261210.704, Windows 11 (10.0.26300.10248)
 AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 ```
 
 | Method          | Mean      | Error    | StdDev   | Code Size |
 |---------------- |----------:|---------:|---------:|----------:|
-| Add             |  29.59 μs | 0.029 μs | 0.025 μs |      78 B |
-| Subtract        |  29.70 μs | 0.043 μs | 0.036 μs |      78 B |
-| Multiply        |  29.81 μs | 0.061 μs | 0.051 μs |      78 B |
-| Divide          |  54.93 μs | 0.033 μs | 0.029 μs |      78 B |
-| Sum             |  31.35 μs | 0.025 μs | 0.024 μs |      76 B |
-| Dot             |  44.71 μs | 0.024 μs | 0.021 μs |      96 B |
-| LengthSquared   |  33.60 μs | 0.055 μs | 0.051 μs |      80 B |
-| DistanceSquared |  55.42 μs | 0.039 μs | 0.035 μs |     100 B |
-| Cross           |  55.68 μs | 0.278 μs | 0.260 μs |     118 B |
-| Transform       |  53.94 μs | 0.242 μs | 0.202 μs |     112 B |
-| Abs             |  26.05 μs | 0.108 μs | 0.090 μs |      68 B |
-| Root            |  91.41 μs | 1.625 μs | 1.520 μs |      57 B |
-| Length          |  90.13 μs | 0.171 μs | 0.160 μs |      84 B |
-| Distance        |  93.71 μs | 0.252 μs | 0.236 μs |     104 B |
-| Normalize       | 147.76 μs | 0.167 μs | 0.148 μs |      94 B |
-| Sin             | 588.49 μs | 0.412 μs | 0.344 μs |     699 B |
-| Cos             | 547.29 μs | 0.640 μs | 0.598 μs |     728 B |
+| Add             |  29.67 μs | 0.023 μs | 0.022 μs |      78 B |
+| Subtract        |  29.61 μs | 0.037 μs | 0.032 μs |      78 B |
+| Multiply        |  29.67 μs | 0.031 μs | 0.029 μs |      78 B |
+| Divide          |  56.76 μs | 0.123 μs | 0.115 μs |      78 B |
+| Sum             |  32.26 μs | 0.061 μs | 0.057 μs |      76 B |
+| Dot             |  45.81 μs | 0.026 μs | 0.023 μs |      96 B |
+| LengthSquared   |  34.43 μs | 0.024 μs | 0.022 μs |      80 B |
+| DistanceSquared |  56.91 μs | 0.028 μs | 0.025 μs |     100 B |
+| Cross           |  54.87 μs | 0.073 μs | 0.068 μs |     118 B |
+| Transform       |  53.64 μs | 0.102 μs | 0.096 μs |     112 B |
+| Abs             |  25.98 μs | 0.058 μs | 0.051 μs |      68 B |
+| Sqrt            |  92.51 μs | 0.399 μs | 0.333 μs |      57 B |
+| Length          |  91.65 μs | 0.215 μs | 0.168 μs |      84 B |
+| Distance        |  95.12 μs | 0.234 μs | 0.219 μs |     104 B |
+| Normal          | 152.39 μs | 1.064 μs | 0.888 μs |      89 B |
+| Sin             | 589.89 μs | 0.504 μs | 0.447 μs |     699 B |
+| Cos             | 552.33 μs | 0.972 μs | 0.909 μs |     728 B |
 
 ```assembly
 ; System.Numerics.Bench.StressVec4UI`1[[System.Single, System.Private.CoreLib]].Add()
@@ -295,7 +295,7 @@ M00_L00:
 ```
 
 ```assembly
-; System.Numerics.Bench.StressVec4`1[[System.Single, System.Private.CoreLib]].Root()
+; System.Numerics.Bench.StressVec4`1[[System.Single, System.Private.CoreLib]].Sqrt()
        mov       rax,20A0EC00BF8
        mov       rax,[rax]
        mov       rcx,20A0EC00C00
@@ -366,10 +366,10 @@ M00_L00:
 ```
 
 ```assembly
-; System.Numerics.Bench.StressVec4`1[[System.Single, System.Private.CoreLib]].Normalize()
-       mov       rax,2A358800BF8
+; System.Numerics.Bench.StressVec4`1[[System.Single, System.Private.CoreLib]].Normal()
+       mov       rax,21913800BE8
        mov       rax,[rax]
-       mov       rcx,2A358800C00
+       mov       rcx,21913800BF0
        mov       rcx,[rcx]
        mov       edx,10
        mov       r8d,186A0
@@ -380,15 +380,14 @@ M00_L00:
        vaddps    xmm1,xmm2,xmm1
        vpermilps xmm2,xmm1,4E
        vaddps    xmm1,xmm2,xmm1
-       vsqrtss   xmm1,xmm1,xmm1
-       vbroadcastss xmm1,xmm1
+       vsqrtps   xmm1,xmm1
        vdivps    xmm0,xmm0,xmm1
        vmovups   [rcx+rdx],xmm0
        add       rdx,10
        dec       r8d
        jne       short M00_L00
        ret
-; Total bytes of code 94
+; Total bytes of code 89
 ```
 
 ```assembly

@@ -2,8 +2,6 @@ namespace System.Numerics;
 
 #pragma warning disable IDE0055, IDE0007, IDE0047
 
-// calls in right cases
-// 128 and 256 ways are combined into one
 public static partial class Mat44
 {
     [MethodImpl(AggressiveInlining)]

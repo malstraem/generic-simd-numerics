@@ -5,12 +5,12 @@ using Silk.NET.Maths;
 namespace System.Numerics.Bench;
 
 [GenericTypeArguments(typeof(float))]
-//[GenericTypeArguments(typeof(double))]
+[GenericTypeArguments(typeof(double))]
 public class StressVector3D<T> : StressVector3DI<T>
     where T : unmanaged, INumber<T>, ISignedNumber<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
 {
     [Benchmark]
-    public void Root()
+    public void Sqrt()
     {
         for (int i = 0; i < Count; i++)
             @out[i] = Vector3D.SquareRoot(vecs[i]);
@@ -31,7 +31,7 @@ public class StressVector3D<T> : StressVector3DI<T>
     }
 
     [Benchmark]
-    public void Normalize()
+    public void Normal()
     {
         for (int i = 0; i < Count; i++)
             @out[i] = Vector3D.Normalize(vecs[i]);

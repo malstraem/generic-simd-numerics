@@ -408,8 +408,8 @@ public static partial class Mat44
         [MethodImpl(AggressiveInlining)]
         public bool TryInvert(T eps, out Mat44<T> inv)
         {
-            if ((SizeOf<T>() == 4 && Vector128<T>.IsSupported)
-             || (SizeOf<T>() == 8 && Vector256<T>.IsSupported))
+            if ((SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+             || (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated))
             {
                 return TryInvert(m.X, m.Y, m.Z, m.W, eps, out inv);
             }
@@ -511,7 +511,7 @@ public static partial class Mat44
                 return Affine32(rotation.Vec4(), scale.Vec4(), translation.Vec4(T.One));
 
             if (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
-                return Affine64(rotation.Vec4(), scale, translation); // we need to optimal way to load Vec3<double> to 256 + insert to cast to Vec4
+                return Affine64(rotation.Vec4(), scale, translation); // we need to optimal way to load Vec3<double> into 256
 
             var q = rotation; var s = scale; var t = translation;
 

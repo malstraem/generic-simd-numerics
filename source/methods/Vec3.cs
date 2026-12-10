@@ -261,12 +261,11 @@ public static class Vec3
         {
             if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
             {
-                var (c, d) = (a.Vec4(), b.Vec4());
+                var (av, bv) = (a.Vec4(), b.Vec4());
 
-                c = c.YZXW * d.ZXYW;
-                d = c.ZXYW.EstimateNegated(d.YZXW, c);
-                // not optimal asm
-                return d.Vec3();
+                var c = av.YZXW * bv.ZXYW;
+
+                return av.ZXYW.EstimateNegated(bv.YZXW, c).Vec3();
             }
             return new((a.Y * b.Z) - (a.Z * b.Y),
                        (a.Z * b.X) - (a.X * b.Z),
@@ -329,10 +328,10 @@ public static class Vec3
         public T Length() => T.Sqrt(LengthSquared(v));
 
         [MethodImpl(AggressiveInlining)]
-        public Vec3<T> Normalize() => v / Length(v);
+        public Vec3<T> Normal() => v / Length(v);
 
         [MethodImpl(AggressiveInlining)]
-        public Vec3<T> SquareRoot()
+        public Vec3<T> Sqrt()
         {
             if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
                 return Vector128.Sqrt(v.As128()).Vec3();

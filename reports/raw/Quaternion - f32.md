@@ -1,7 +1,7 @@
 ## .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4 (Job: Job-IHFIKV(Runtime=.NET 11.0))
 
 ```
-BenchmarkDotNet v0.16.0-nightly.20261127.698, Windows 11 (10.0.26300.10075)
+BenchmarkDotNet v0.16.0-nightly.20261210.704, Windows 11 (10.0.26300.10248)
 AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 ```
 
@@ -12,7 +12,7 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 | Conjugate |    84.32 μs | 0.104 μs | 0.087 μs |     125 B |
 | Inverse   |   124.15 μs | 0.319 μs | 0.298 μs |     197 B |
 | Lerp      |   542.37 μs | 1.190 μs | 0.994 μs |     475 B |
-| Slerp     | 2,007.61 μs | 2.565 μs | 1.107 μs |   3,325 B |
+| Slerp     | 2,271.76 μs | 3.678 μs | 3.260 μs |   4,047 B |
 
 ```assembly
 ; System.Numerics.Bench.StressQuaternion`1[[System.Single, System.Private.CoreLib]].Multiply()
@@ -347,63 +347,62 @@ M01_L01:
        push      rsi
        push      rbp
        push      rbx
-       sub       rsp,0E0
+       sub       rsp,0F0
        vzeroupper
-       vmovaps   [rsp+0D0],xmm6
-       vmovaps   [rsp+0C0],xmm7
-       vmovaps   [rsp+0B0],xmm8
-       vmovaps   [rsp+0A0],xmm9
-       vmovaps   [rsp+90],xmm10
-       vmovaps   [rsp+80],xmm11
-       vmovaps   [rsp+70],xmm12
-       vmovaps   [rsp+60],xmm13
-       vmovaps   [rsp+50],xmm14
-       vmovaps   [rsp+40],xmm15
+       vmovaps   [rsp+0E0],xmm6
+       vmovaps   [rsp+0D0],xmm7
+       vmovaps   [rsp+0C0],xmm8
+       vmovaps   [rsp+0B0],xmm9
+       vmovaps   [rsp+0A0],xmm10
+       vmovaps   [rsp+90],xmm11
+       vmovaps   [rsp+80],xmm12
+       vmovaps   [rsp+70],xmm13
+       vmovaps   [rsp+60],xmm14
+       vmovaps   [rsp+50],xmm15
+       vxorps    xmm4,xmm4,xmm4
+       vmovdqa   xmmword ptr [rsp+30],xmm4
        xor       eax,eax
-       mov       [rsp+30],rax
-       mov       [rsp+28],rax
-       mov       rax,13CBCC00BE0
-       mov       rbx,[rax]
-       xor       esi,esi
-       jmp       near ptr M00_L35
+       mov       [rsp+40],rax
+       xor       ebx,ebx
+       jmp       near ptr M00_L54
 M00_L00:
-       vucomisd  xmm1,qword ptr [7FFDDA9219A8]
+       vucomisd  xmm1,qword ptr [7FF8165226A0]
        jb        short M00_L01
        vcvtss2sd xmm1,xmm1,xmm14
        vmulsd    xmm0,xmm1,xmm1
        vmulsd    xmm0,xmm0,xmm1
-       vmulsd    xmm0,xmm0,qword ptr [7FFDDA9219B0]
+       vmulsd    xmm0,xmm0,qword ptr [7FF8165226A8]
        vaddsd    xmm15,xmm0,xmm1
        jmp       near ptr M00_L14
 M00_L01:
        vcvtss2sd xmm15,xmm15,xmm14
        jmp       near ptr M00_L14
 M00_L02:
-       xor       r14d,r14d
+       xor       ebp,ebp
        vmovd     edx,xmm0
        test      edx,edx
        jge       short M00_L03
-       vxorps    xmm0,xmm14,[7FFDDA9219C0]
-       mov       r14d,1
+       vxorps    xmm0,xmm14,[7FF8165226B0]
+       mov       ebp,1
 M00_L03:
        vcvtss2sd xmm0,xmm0,xmm0
-       vmovsd    xmm2,qword ptr [7FFDDA9219D0]
+       vmovsd    xmm2,qword ptr [7FF8165226C0]
        vucomisd  xmm2,xmm0
        jbe       near ptr M00_L12
-       vmulsd    xmm2,xmm0,qword ptr [7FFDDA9219D8]
-       vaddsd    xmm2,xmm2,qword ptr [7FFDDA9219E0]
+       vmulsd    xmm2,xmm0,qword ptr [7FF8165226C8]
+       vaddsd    xmm2,xmm2,qword ptr [7FF8165226D0]
        vcmpordsd xmm3,xmm2,xmm2
        vandpd    xmm3,xmm3,xmm2
        mov       edx,7FFFFFFF
        vcvttsd2si eax,xmm3
-       vucomisd  xmm2,qword ptr [7FFDDA9219E8]
+       vucomisd  xmm2,qword ptr [7FF8165226D8]
        cmovb     edx,eax
-       mov       [rsp+30],edx
+       mov       [rsp+40],edx
        vxorps    xmm2,xmm2,xmm2
-       vcvtsi2sd xmm2,xmm2,dword ptr [rsp+30]
-       vmulsd    xmm3,xmm2,qword ptr [7FFDDA9219F0]
+       vcvtsi2sd xmm2,xmm2,dword ptr [rsp+40]
+       vmulsd    xmm3,xmm2,qword ptr [7FF8165226E0]
        vsubsd    xmm15,xmm0,xmm3
-       vmulsd    xmm0,xmm2,qword ptr [7FFDDA9219F8]
+       vmulsd    xmm0,xmm2,qword ptr [7FF8165226E8]
        vsubsd    xmm0,xmm15,xmm0
        vmovq     rdx,xmm0
        add       rdx,rdx
@@ -414,29 +413,29 @@ M00_L03:
        cmp       rax,0F
        jle       short M00_L04
        vmovaps   xmm0,xmm15
-       vmulsd    xmm1,xmm2,qword ptr [7FFDDA921A00]
+       vmulsd    xmm1,xmm2,qword ptr [7FF8165226F0]
        vsubsd    xmm15,xmm0,xmm1
        vsubsd    xmm0,xmm0,xmm15
        vsubsd    xmm0,xmm0,xmm1
-       vmulsd    xmm1,xmm2,qword ptr [7FFDDA921A08]
+       vmulsd    xmm1,xmm2,qword ptr [7FF8165226F8]
        vsubsd    xmm0,xmm1,xmm0
        vsubsd    xmm0,xmm15,xmm0
 M00_L04:
        cmp       rdx,3F2
        jl        near ptr M00_L07
-       test      byte ptr [rsp+30],1
+       test      byte ptr [rsp+40],1
        je        short M00_L06
        vmulsd    xmm0,xmm0,xmm0
        vmulsd    xmm1,xmm0,xmm0
-       vmulsd    xmm2,xmm0,qword ptr [7FFDDA921A10]
-       vaddsd    xmm2,xmm2,qword ptr [7FFDDA921A18]
+       vmulsd    xmm2,xmm0,qword ptr [7FF816522700]
+       vaddsd    xmm2,xmm2,qword ptr [7FF816522708]
        vmulsd    xmm2,xmm1,xmm2
-       vmulsd    xmm3,xmm0,qword ptr [7FFDDA921A20]
-       vaddsd    xmm3,xmm3,qword ptr [7FFDDA921A28]
+       vmulsd    xmm3,xmm0,qword ptr [7FF816522710]
+       vaddsd    xmm3,xmm3,qword ptr [7FF816522718]
        vaddsd    xmm2,xmm2,xmm3
        vmulsd    xmm1,xmm1,xmm2
-       vmulsd    xmm0,xmm0,qword ptr [7FFDDA921A30]
-       vaddsd    xmm0,xmm0,qword ptr [7FFDDA921A38]
+       vmulsd    xmm0,xmm0,qword ptr [7FF816522720]
+       vaddsd    xmm0,xmm0,qword ptr [7FF816522728]
        vaddsd    xmm15,xmm1,xmm0
 M00_L05:
        jmp       near ptr M00_L13
@@ -444,11 +443,11 @@ M00_L06:
        vmulsd    xmm1,xmm0,xmm0
        vmulsd    xmm2,xmm1,xmm0
        vmulsd    xmm3,xmm1,xmm1
-       vmulsd    xmm4,xmm1,qword ptr [7FFDDA921A40]
-       vaddsd    xmm4,xmm4,qword ptr [7FFDDA921A48]
+       vmulsd    xmm4,xmm1,qword ptr [7FF816522730]
+       vaddsd    xmm4,xmm4,qword ptr [7FF816522738]
        vmulsd    xmm3,xmm3,xmm4
-       vmulsd    xmm1,xmm1,qword ptr [7FFDDA921A50]
-       vaddsd    xmm1,xmm1,qword ptr [7FFDDA9219B0]
+       vmulsd    xmm1,xmm1,qword ptr [7FF816522740]
+       vaddsd    xmm1,xmm1,qword ptr [7FF8165226A8]
        vaddsd    xmm1,xmm3,xmm1
        vmulsd    xmm1,xmm2,xmm1
        vaddsd    xmm15,xmm0,xmm1
@@ -456,115 +455,117 @@ M00_L06:
 M00_L07:
        cmp       rdx,3DE
        jle       short M00_L10
-       test      byte ptr [rsp+30],1
+       test      byte ptr [rsp+40],1
        je        short M00_L09
        vmulsd    xmm0,xmm0,xmm0
-       vmulsd    xmm0,xmm0,qword ptr [7FFDDA921A28]
-       vaddsd    xmm15,xmm0,qword ptr [7FFDDA921A38]
+       vmulsd    xmm0,xmm0,qword ptr [7FF816522718]
+       vaddsd    xmm15,xmm0,qword ptr [7FF816522728]
 M00_L08:
        jmp       near ptr M00_L13
 M00_L09:
        vmulsd    xmm1,xmm0,xmm0
        vmulsd    xmm1,xmm1,xmm0
-       vmulsd    xmm1,xmm1,qword ptr [7FFDDA9219B0]
+       vmulsd    xmm1,xmm1,qword ptr [7FF8165226A8]
        vaddsd    xmm15,xmm1,xmm0
        jmp       short M00_L08
 M00_L10:
-       test      byte ptr [rsp+30],1
+       test      byte ptr [rsp+40],1
        jne       short M00_L11
        vmovaps   xmm15,xmm0
        jmp       short M00_L13
 M00_L11:
-       vmovsd    xmm15,qword ptr [7FFDDA921A38]
+       vmovsd    xmm15,qword ptr [7FF816522728]
        jmp       short M00_L13
 M00_L12:
-       lea       rdx,[rsp+30]
-       call      qword ptr [7FFDDA84EEC8]; Precode of Silk.NET.Maths.Scalar.<Sin_Ported>g__ReduceForLargeInput|84_2(Double, Int32 ByRef)
-       test      byte ptr [rsp+30],1
+       lea       rdx,[rsp+40]
+       call      qword ptr [7FF81644EF58]; Precode of Silk.NET.Maths.Scalar.<Sin_Ported>g__ReduceForLargeInput|84_2(Double, Int32 ByRef)
+       test      byte ptr [rsp+40],1
        je        near ptr M00_L16
        vmulsd    xmm0,xmm0,xmm0
        vmulsd    xmm1,xmm0,xmm0
-       vmulsd    xmm2,xmm0,qword ptr [7FFDDA921A10]
-       vaddsd    xmm2,xmm2,qword ptr [7FFDDA921A18]
+       vmulsd    xmm2,xmm0,qword ptr [7FF816522700]
+       vaddsd    xmm2,xmm2,qword ptr [7FF816522708]
        vmulsd    xmm2,xmm1,xmm2
-       vmulsd    xmm3,xmm0,qword ptr [7FFDDA921A20]
-       vaddsd    xmm3,xmm3,qword ptr [7FFDDA921A28]
+       vmulsd    xmm3,xmm0,qword ptr [7FF816522710]
+       vaddsd    xmm3,xmm3,qword ptr [7FF816522718]
        vaddsd    xmm2,xmm2,xmm3
        vmulsd    xmm1,xmm1,xmm2
-       vmulsd    xmm0,xmm0,qword ptr [7FFDDA921A30]
-       vaddsd    xmm0,xmm0,qword ptr [7FFDDA921A38]
+       vmulsd    xmm0,xmm0,qword ptr [7FF816522720]
+       vaddsd    xmm0,xmm0,qword ptr [7FF816522728]
        vaddsd    xmm15,xmm1,xmm0
 M00_L13:
-       mov       edx,[rsp+30]
+       mov       edx,[rsp+40]
        sar       edx,1
-       mov       [rsp+30],edx
-       mov       edx,r14d
-       and       edx,[rsp+30]
-       mov       eax,[rsp+30]
+       mov       [rsp+40],edx
+       mov       edx,ebp
+       and       edx,[rsp+40]
+       mov       eax,[rsp+40]
        not       eax
-       mov       [rsp+30],eax
-       andn      eax,r14d,[rsp+30]
+       mov       [rsp+40],eax
+       andn      eax,ebp,[rsp+40]
        or        edx,eax
        test      dl,1
        jne       short M00_L14
-       vxorps    xmm15,xmm15,[7FFDDA921A60]
+       vxorps    xmm15,xmm15,[7FF816522750]
 M00_L14:
        vcvtsd2ss xmm0,xmm0,xmm15
 M00_L15:
-       vmovss    xmm1,dword ptr [7FFDDA921A70]
+       vmovss    xmm1,dword ptr [7FF816522760]
        vdivss    xmm15,xmm1,xmm0
-       vxorps    xmm0,xmm0,xmm0
-       vmulss    xmm0,xmm14,xmm0
+       vmulss    xmm0,xmm14,dword ptr [7FF816522764]
+       vmovaps   xmm1,xmm0
+       vmovss    dword ptr [rsp+2C],xmm1
+       vmovaps   xmm0,xmm1
        xor       edx,edx
-       mov       [rsp+28],edx
-       vmovd     edx,xmm0
-       and       edx,7FFFFFFF
-       cmp       edx,7F800000
-       jge       near ptr M00_L39
-       vandps    xmm1,xmm0,[7FFDDA921A80]
-       vcvtss2sd xmm1,xmm1,xmm1
-       vmovsd    xmm2,qword ptr [7FFDDA921A90]
-       vucomisd  xmm2,xmm1
+       mov       [rsp+38],edx
+       vmovd     ebp,xmm0
+       and       ebp,7FFFFFFF
+       cmp       ebp,7F800000
+       jge       near ptr M00_L35
+       vandps    xmm2,xmm0,[7FF816522770]
+       vcvtss2sd xmm2,xmm2,xmm2
+       vmovsd    xmm3,qword ptr [7FF816522780]
+       vucomisd  xmm3,xmm2
        jb        near ptr M00_L20
-       vucomisd  xmm1,qword ptr [7FFDDA921A98]
+       vucomisd  xmm2,qword ptr [7FF816522788]
        jb        near ptr M00_L18
-       vcvtss2sd xmm1,xmm1,xmm0
-       vmulsd    xmm0,xmm1,xmm1
-       vmulsd    xmm2,xmm0,xmm1
-       vmulsd    xmm3,xmm0,xmm0
-       vmulsd    xmm4,xmm0,qword ptr [7FFDDA921A40]
-       vaddsd    xmm4,xmm4,qword ptr [7FFDDA921A48]
-       vmulsd    xmm3,xmm3,xmm4
-       vmulsd    xmm0,xmm0,qword ptr [7FFDDA921A50]
-       vaddsd    xmm0,xmm0,qword ptr [7FFDDA9219B0]
-       vaddsd    xmm0,xmm3,xmm0
-       vmulsd    xmm0,xmm2,xmm0
-       vaddsd    xmm0,xmm1,xmm0
+       vcvtss2sd xmm2,xmm2,xmm0
+       vmulsd    xmm0,xmm2,xmm2
+       vmulsd    xmm3,xmm0,xmm2
+       vmulsd    xmm4,xmm0,xmm0
+       vmulsd    xmm5,xmm0,qword ptr [7FF816522730]
+       vaddsd    xmm5,xmm5,qword ptr [7FF816522738]
+       vmulsd    xmm4,xmm4,xmm5
+       vmulsd    xmm0,xmm0,qword ptr [7FF816522740]
+       vaddsd    xmm0,xmm0,qword ptr [7FF8165226A8]
+       vaddsd    xmm0,xmm4,xmm0
+       vmulsd    xmm0,xmm3,xmm0
+       vaddsd    xmm0,xmm2,xmm0
        jmp       near ptr M00_L32
 M00_L16:
        vmulsd    xmm1,xmm0,xmm0
        vmulsd    xmm2,xmm1,xmm0
        vmulsd    xmm3,xmm1,xmm1
-       vmulsd    xmm4,xmm1,qword ptr [7FFDDA921A40]
-       vaddsd    xmm4,xmm4,qword ptr [7FFDDA921A48]
+       vmulsd    xmm4,xmm1,qword ptr [7FF816522730]
+       vaddsd    xmm4,xmm4,qword ptr [7FF816522738]
        vmulsd    xmm3,xmm3,xmm4
-       vmulsd    xmm1,xmm1,qword ptr [7FFDDA921A50]
-       vaddsd    xmm1,xmm1,qword ptr [7FFDDA9219B0]
+       vmulsd    xmm1,xmm1,qword ptr [7FF816522740]
+       vaddsd    xmm1,xmm1,qword ptr [7FF8165226A8]
        vaddsd    xmm1,xmm3,xmm1
        vmulsd    xmm1,xmm2,xmm1
        vaddsd    xmm15,xmm0,xmm1
        jmp       near ptr M00_L13
 M00_L17:
-       vmovss    xmm0,dword ptr [7FFDDA921AA0]
+       vmovss    xmm0,dword ptr [7FF816522790]
        jmp       near ptr M00_L15
 M00_L18:
-       vucomisd  xmm1,qword ptr [7FFDDA9219A8]
+       vucomisd  xmm2,qword ptr [7FF8165226A0]
        jb        short M00_L19
        vcvtss2sd xmm0,xmm0,xmm0
-       vmulsd    xmm1,xmm0,xmm0
-       vmulsd    xmm1,xmm1,xmm0
-       vmulsd    xmm1,xmm1,qword ptr [7FFDDA9219B0]
-       vaddsd    xmm0,xmm1,xmm0
+       vmulsd    xmm2,xmm0,xmm0
+       vmulsd    xmm2,xmm2,xmm0
+       vmulsd    xmm2,xmm2,qword ptr [7FF8165226A8]
+       vaddsd    xmm0,xmm2,xmm0
        jmp       near ptr M00_L32
 M00_L19:
        vcvtss2sd xmm0,xmm0,xmm0
@@ -574,200 +575,372 @@ M00_L20:
        vmovd     edx,xmm0
        test      edx,edx
        jge       short M00_L21
-       vxorps    xmm0,xmm0,[7FFDDA9219C0]
+       vxorps    xmm0,xmm0,[7FF8165226B0]
        mov       r14d,1
 M00_L21:
        vcvtss2sd xmm0,xmm0,xmm0
-       vmovsd    xmm2,qword ptr [7FFDDA9219D0]
-       vucomisd  xmm2,xmm0
+       vmovsd    xmm3,qword ptr [7FF8165226C0]
+       vucomisd  xmm3,xmm0
        jbe       near ptr M00_L30
-       vmulsd    xmm2,xmm0,qword ptr [7FFDDA9219D8]
-       vaddsd    xmm2,xmm2,qword ptr [7FFDDA9219E0]
-       vcmpordsd xmm3,xmm2,xmm2
-       vandpd    xmm3,xmm3,xmm2
+       vmulsd    xmm3,xmm0,qword ptr [7FF8165226C8]
+       vaddsd    xmm3,xmm3,qword ptr [7FF8165226D0]
+       vcmpordsd xmm4,xmm3,xmm3
+       vandpd    xmm4,xmm4,xmm3
        mov       edx,7FFFFFFF
-       vcvttsd2si eax,xmm3
-       vucomisd  xmm2,qword ptr [7FFDDA9219E8]
+       vcvttsd2si eax,xmm4
+       vucomisd  xmm3,qword ptr [7FF8165226D8]
        cmovb     edx,eax
-       mov       [rsp+28],edx
-       vxorps    xmm2,xmm2,xmm2
-       vcvtsi2sd xmm2,xmm2,dword ptr [rsp+28]
-       vmulsd    xmm3,xmm2,qword ptr [7FFDDA9219F0]
-       vsubsd    xmm0,xmm0,xmm3
-       vmulsd    xmm3,xmm2,qword ptr [7FFDDA9219F8]
-       vsubsd    xmm3,xmm0,xmm3
-       vmovq     rdx,xmm3
+       mov       [rsp+38],edx
+       vxorps    xmm3,xmm3,xmm3
+       vcvtsi2sd xmm3,xmm3,dword ptr [rsp+38]
+       vmulsd    xmm4,xmm3,qword ptr [7FF8165226E0]
+       vsubsd    xmm0,xmm0,xmm4
+       vmulsd    xmm4,xmm3,qword ptr [7FF8165226E8]
+       vsubsd    xmm4,xmm0,xmm4
+       vmovq     rdx,xmm4
        add       rdx,rdx
        sar       rdx,35
-       vmovq     rax,xmm1
+       vmovq     rax,xmm2
        sar       rax,34
        sub       rax,rdx
        cmp       rax,0F
        jle       short M00_L22
-       vmovaps   xmm3,xmm0
-       vmulsd    xmm1,xmm2,qword ptr [7FFDDA921A00]
-       vsubsd    xmm0,xmm3,xmm1
-       vsubsd    xmm3,xmm3,xmm0
-       vsubsd    xmm1,xmm3,xmm1
-       vmulsd    xmm2,xmm2,qword ptr [7FFDDA921A08]
-       vsubsd    xmm1,xmm2,xmm1
-       vsubsd    xmm3,xmm0,xmm1
+       vmovaps   xmm4,xmm0
+       vmulsd    xmm2,xmm3,qword ptr [7FF8165226F0]
+       vsubsd    xmm0,xmm4,xmm2
+       vsubsd    xmm4,xmm4,xmm0
+       vsubsd    xmm2,xmm4,xmm2
+       vmulsd    xmm3,xmm3,qword ptr [7FF8165226F8]
+       vsubsd    xmm2,xmm3,xmm2
+       vsubsd    xmm4,xmm0,xmm2
 M00_L22:
        cmp       rdx,3F2
        jl        near ptr M00_L25
-       test      byte ptr [rsp+28],1
+       test      byte ptr [rsp+38],1
        je        short M00_L24
-       vmulsd    xmm3,xmm3,xmm3
-       vmulsd    xmm0,xmm3,xmm3
-       vmulsd    xmm1,xmm3,qword ptr [7FFDDA921A10]
-       vaddsd    xmm1,xmm1,qword ptr [7FFDDA921A18]
-       vmulsd    xmm1,xmm0,xmm1
-       vmulsd    xmm2,xmm3,qword ptr [7FFDDA921A20]
-       vaddsd    xmm2,xmm2,qword ptr [7FFDDA921A28]
-       vaddsd    xmm1,xmm1,xmm2
-       vmulsd    xmm0,xmm0,xmm1
-       vmulsd    xmm1,xmm3,qword ptr [7FFDDA921A30]
-       vaddsd    xmm1,xmm1,qword ptr [7FFDDA921A38]
-       vaddsd    xmm0,xmm0,xmm1
+       vmulsd    xmm4,xmm4,xmm4
+       vmulsd    xmm0,xmm4,xmm4
+       vmulsd    xmm2,xmm4,qword ptr [7FF816522700]
+       vaddsd    xmm2,xmm2,qword ptr [7FF816522708]
+       vmulsd    xmm2,xmm0,xmm2
+       vmulsd    xmm3,xmm4,qword ptr [7FF816522710]
+       vaddsd    xmm3,xmm3,qword ptr [7FF816522718]
+       vaddsd    xmm2,xmm2,xmm3
+       vmulsd    xmm0,xmm0,xmm2
+       vmulsd    xmm2,xmm4,qword ptr [7FF816522720]
+       vaddsd    xmm2,xmm2,qword ptr [7FF816522728]
+       vaddsd    xmm0,xmm0,xmm2
 M00_L23:
        jmp       near ptr M00_L31
 M00_L24:
-       vmulsd    xmm0,xmm3,xmm3
-       vmulsd    xmm1,xmm0,xmm3
-       vmulsd    xmm2,xmm0,xmm0
-       vmulsd    xmm4,xmm0,qword ptr [7FFDDA921A40]
-       vaddsd    xmm4,xmm4,qword ptr [7FFDDA921A48]
-       vmulsd    xmm2,xmm2,xmm4
-       vmulsd    xmm0,xmm0,qword ptr [7FFDDA921A50]
-       vaddsd    xmm0,xmm0,qword ptr [7FFDDA9219B0]
-       vaddsd    xmm0,xmm2,xmm0
-       vmulsd    xmm0,xmm1,xmm0
+       vmulsd    xmm0,xmm4,xmm4
+       vmulsd    xmm2,xmm0,xmm4
+       vmulsd    xmm3,xmm0,xmm0
+       vmulsd    xmm5,xmm0,qword ptr [7FF816522730]
+       vaddsd    xmm5,xmm5,qword ptr [7FF816522738]
+       vmulsd    xmm3,xmm3,xmm5
+       vmulsd    xmm0,xmm0,qword ptr [7FF816522740]
+       vaddsd    xmm0,xmm0,qword ptr [7FF8165226A8]
        vaddsd    xmm0,xmm3,xmm0
+       vmulsd    xmm0,xmm2,xmm0
+       vaddsd    xmm0,xmm4,xmm0
        jmp       short M00_L23
 M00_L25:
        cmp       rdx,3DE
        jle       short M00_L28
-       test      byte ptr [rsp+28],1
+       test      byte ptr [rsp+38],1
        je        short M00_L27
-       vmulsd    xmm3,xmm3,xmm3
-       vmulsd    xmm0,xmm3,qword ptr [7FFDDA921A28]
-       vaddsd    xmm0,xmm0,qword ptr [7FFDDA921A38]
+       vmulsd    xmm4,xmm4,xmm4
+       vmulsd    xmm0,xmm4,qword ptr [7FF816522718]
+       vaddsd    xmm0,xmm0,qword ptr [7FF816522728]
 M00_L26:
        jmp       near ptr M00_L31
 M00_L27:
-       vmulsd    xmm0,xmm3,xmm3
-       vmulsd    xmm0,xmm0,xmm3
-       vmulsd    xmm0,xmm0,qword ptr [7FFDDA9219B0]
-       vaddsd    xmm0,xmm0,xmm3
+       vmulsd    xmm0,xmm4,xmm4
+       vmulsd    xmm0,xmm0,xmm4
+       vmulsd    xmm0,xmm0,qword ptr [7FF8165226A8]
+       vaddsd    xmm0,xmm0,xmm4
        jmp       short M00_L26
 M00_L28:
-       test      byte ptr [rsp+28],1
+       test      byte ptr [rsp+38],1
        jne       short M00_L29
-       vmovaps   xmm0,xmm3
+       vmovaps   xmm0,xmm4
        jmp       short M00_L31
 M00_L29:
-       vmovsd    xmm0,qword ptr [7FFDDA921A38]
+       vmovsd    xmm0,qword ptr [7FF816522728]
        jmp       short M00_L31
 M00_L30:
-       lea       rdx,[rsp+28]
-       call      qword ptr [7FFDDA84EEC8]; Precode of Silk.NET.Maths.Scalar.<Sin_Ported>g__ReduceForLargeInput|84_2(Double, Int32 ByRef)
-       test      byte ptr [rsp+28],1
-       je        near ptr M00_L38
+       lea       rdx,[rsp+38]
+       call      qword ptr [7FF81644EF58]; Precode of Silk.NET.Maths.Scalar.<Sin_Ported>g__ReduceForLargeInput|84_2(Double, Int32 ByRef)
+       test      byte ptr [rsp+38],1
+       je        near ptr M00_L34
        vmulsd    xmm0,xmm0,xmm0
        vmulsd    xmm1,xmm0,xmm0
-       vmulsd    xmm2,xmm0,qword ptr [7FFDDA921A10]
-       vaddsd    xmm2,xmm2,qword ptr [7FFDDA921A18]
+       vmulsd    xmm2,xmm0,qword ptr [7FF816522700]
+       vaddsd    xmm2,xmm2,qword ptr [7FF816522708]
        vmulsd    xmm2,xmm1,xmm2
-       vmulsd    xmm3,xmm0,qword ptr [7FFDDA921A20]
-       vaddsd    xmm3,xmm3,qword ptr [7FFDDA921A28]
+       vmulsd    xmm3,xmm0,qword ptr [7FF816522710]
+       vaddsd    xmm3,xmm3,qword ptr [7FF816522718]
        vaddsd    xmm2,xmm2,xmm3
        vmulsd    xmm1,xmm1,xmm2
-       vmulsd    xmm0,xmm0,qword ptr [7FFDDA921A30]
-       vaddsd    xmm0,xmm0,qword ptr [7FFDDA921A38]
+       vmulsd    xmm0,xmm0,qword ptr [7FF816522720]
+       vaddsd    xmm0,xmm0,qword ptr [7FF816522728]
        vaddsd    xmm0,xmm1,xmm0
 M00_L31:
-       mov       eax,[rsp+28]
+       mov       eax,[rsp+38]
        sar       eax,1
-       mov       [rsp+28],eax
+       mov       [rsp+38],eax
        mov       eax,r14d
-       and       eax,[rsp+28]
-       mov       ecx,[rsp+28]
+       and       eax,[rsp+38]
+       mov       ecx,[rsp+38]
        not       ecx
-       mov       [rsp+28],ecx
-       andn      ecx,r14d,[rsp+28]
+       mov       [rsp+38],ecx
+       andn      ecx,r14d,[rsp+38]
        or        eax,ecx
        test      al,1
        jne       short M00_L32
-       vxorps    xmm0,xmm0,[7FFDDA921AB0]
+       vxorps    xmm0,xmm0,[7FF8165227A0]
 M00_L32:
        vcvtsd2ss xmm0,xmm0,xmm0
 M00_L33:
        vmulss    xmm0,xmm15,xmm0
-       vmovss    dword ptr [rsp+3C],xmm0
-       test      ebp,ebp
-       jne       near ptr M00_L44
-       vmovaps   xmm0,xmm14
-       call      qword ptr [7FFDDA84F048]; Silk.NET.Maths.Scalar.Sin_Ported(Single)
-       vmulss    xmm14,xmm15,xmm0
+       vmovss    dword ptr [rsp+4C],xmm0
+       test      edi,edi
+       jne       near ptr M00_L63
+       vmovss    xmm1,dword ptr [rsp+2C]
+       xor       eax,eax
+       mov       [rsp+30],eax
+       cmp       ebp,7F800000
+       jge       near ptr M00_L58
+       vandps    xmm0,xmm1,[7FF816522770]
+       vcvtss2sd xmm0,xmm0,xmm0
+       vmovsd    xmm3,qword ptr [7FF816522780]
+       vucomisd  xmm3,xmm0
+       jb        near ptr M00_L38
+       vucomisd  xmm0,qword ptr [7FF816522788]
+       jb        near ptr M00_L36
+       vcvtss2sd xmm0,xmm0,xmm1
+       vmulsd    xmm1,xmm0,xmm0
+       vmulsd    xmm3,xmm1,xmm0
+       vmulsd    xmm4,xmm1,xmm1
+       vmulsd    xmm5,xmm1,qword ptr [7FF816522730]
+       vaddsd    xmm5,xmm5,qword ptr [7FF816522738]
+       vmulsd    xmm4,xmm4,xmm5
+       vmulsd    xmm1,xmm1,qword ptr [7FF816522740]
+       vaddsd    xmm1,xmm1,qword ptr [7FF8165226A8]
+       vaddsd    xmm1,xmm4,xmm1
+       vmulsd    xmm1,xmm3,xmm1
+       vaddsd    xmm14,xmm0,xmm1
+       jmp       near ptr M00_L50
 M00_L34:
-       vmovss    xmm15,dword ptr [rsp+3C]
-       vmulss    xmm0,xmm15,xmm6
-       vmulss    xmm1,xmm14,xmm10
-       vaddss    xmm6,xmm1,xmm0
+       vmulsd    xmm1,xmm0,xmm0
+       vmulsd    xmm2,xmm1,xmm0
+       vmulsd    xmm3,xmm1,xmm1
+       vmulsd    xmm4,xmm1,qword ptr [7FF816522730]
+       vaddsd    xmm4,xmm4,qword ptr [7FF816522738]
+       vmulsd    xmm3,xmm3,xmm4
+       vmulsd    xmm1,xmm1,qword ptr [7FF816522740]
+       vaddsd    xmm1,xmm1,qword ptr [7FF8165226A8]
+       vaddsd    xmm1,xmm3,xmm1
+       vmulsd    xmm1,xmm2,xmm1
+       vaddsd    xmm0,xmm0,xmm1
+       jmp       near ptr M00_L31
+M00_L35:
+       vmovss    xmm0,dword ptr [7FF816522790]
+       jmp       near ptr M00_L33
+M00_L36:
+       vucomisd  xmm0,qword ptr [7FF8165226A0]
+       jb        short M00_L37
+       vcvtss2sd xmm1,xmm1,xmm1
+       vmulsd    xmm0,xmm1,xmm1
+       vmulsd    xmm0,xmm0,xmm1
+       vmulsd    xmm0,xmm0,qword ptr [7FF8165226A8]
+       vaddsd    xmm14,xmm0,xmm1
+       jmp       near ptr M00_L50
+M00_L37:
+       vcvtss2sd xmm14,xmm14,xmm1
+       jmp       near ptr M00_L50
+M00_L38:
+       xor       edi,edi
+       vmovd     eax,xmm1
+       test      eax,eax
+       jge       short M00_L39
+       vxorps    xmm1,xmm1,[7FF8165226B0]
+       mov       edi,1
+M00_L39:
+       vcvtss2sd xmm1,xmm1,xmm1
+       vmovsd    xmm3,qword ptr [7FF8165226C0]
+       vucomisd  xmm3,xmm1
+       jbe       near ptr M00_L48
+       vmulsd    xmm3,xmm1,qword ptr [7FF8165226C8]
+       vaddsd    xmm3,xmm3,qword ptr [7FF8165226D0]
+       vcmpordsd xmm4,xmm3,xmm3
+       vandpd    xmm4,xmm4,xmm3
+       mov       eax,7FFFFFFF
+       vcvttsd2si ecx,xmm4
+       vucomisd  xmm3,qword ptr [7FF8165226D8]
+       cmovb     eax,ecx
+       mov       [rsp+30],eax
+       vxorps    xmm3,xmm3,xmm3
+       vcvtsi2sd xmm3,xmm3,dword ptr [rsp+30]
+       vmulsd    xmm4,xmm3,qword ptr [7FF8165226E0]
+       vsubsd    xmm1,xmm1,xmm4
+       vmulsd    xmm4,xmm3,qword ptr [7FF8165226E8]
+       vsubsd    xmm4,xmm1,xmm4
+       vmovaps   xmm14,xmm4
+       vmovq     rax,xmm14
+       add       rax,rax
+       sar       rax,35
+       vmovq     rcx,xmm0
+       sar       rcx,34
+       sub       rcx,rax
+       cmp       rcx,0F
+       jle       short M00_L40
+       vmovaps   xmm14,xmm1
+       vmulsd    xmm0,xmm3,qword ptr [7FF8165226F0]
+       vsubsd    xmm1,xmm14,xmm0
+       vsubsd    xmm4,xmm14,xmm1
+       vsubsd    xmm0,xmm4,xmm0
+       vmulsd    xmm3,xmm3,qword ptr [7FF8165226F8]
+       vsubsd    xmm0,xmm3,xmm0
+       vsubsd    xmm14,xmm1,xmm0
+M00_L40:
+       cmp       rax,3F2
+       jl        short M00_L43
+       test      byte ptr [rsp+30],1
+       je        short M00_L42
+       vmovaps   xmm0,xmm14
+       call      qword ptr [7FF81644F0A8]; Precode of Silk.NET.Maths.Scalar.<Sin_Ported>g__CosTaylorSeriesFourIterations|84_1(Double)
+       vmovaps   xmm14,xmm0
+M00_L41:
+       jmp       near ptr M00_L49
+M00_L42:
+       vmovaps   xmm0,xmm14
+       call      qword ptr [7FF81644F0C0]; Precode of Silk.NET.Maths.Scalar.<Sin_Ported>g__SinTaylorSeriesFourIterations|84_4(Double)
+       vmovaps   xmm14,xmm0
+       jmp       short M00_L41
+M00_L43:
+       cmp       rax,3DE
+       jle       short M00_L46
+       test      byte ptr [rsp+30],1
+       je        short M00_L45
+       vmulsd    xmm0,xmm14,xmm14
+       vmulsd    xmm0,xmm0,qword ptr [7FF816522718]
+       vaddsd    xmm14,xmm0,qword ptr [7FF816522728]
+M00_L44:
+       jmp       short M00_L49
+M00_L45:
+       vmulsd    xmm0,xmm14,xmm14
+       vmulsd    xmm0,xmm14,xmm0
+       vmulsd    xmm0,xmm0,qword ptr [7FF8165226A8]
+       vaddsd    xmm14,xmm14,xmm0
+       jmp       short M00_L44
+M00_L46:
+       test      byte ptr [rsp+30],1
+       jne       short M00_L47
+       jmp       short M00_L49
+M00_L47:
+       vmovsd    xmm14,qword ptr [7FF816522728]
+       jmp       short M00_L49
+M00_L48:
+       vmovaps   xmm0,xmm1
+       lea       rdx,[rsp+30]
+       call      qword ptr [7FF81644EF58]; Precode of Silk.NET.Maths.Scalar.<Sin_Ported>g__ReduceForLargeInput|84_2(Double, Int32 ByRef)
+       test      byte ptr [rsp+30],1
+       je        near ptr M00_L57
+       call      qword ptr [7FF81644F0A8]; Precode of Silk.NET.Maths.Scalar.<Sin_Ported>g__CosTaylorSeriesFourIterations|84_1(Double)
+       vmovaps   xmm14,xmm0
+M00_L49:
+       mov       eax,[rsp+30]
+       sar       eax,1
+       mov       [rsp+30],eax
+       mov       eax,edi
+       and       eax,[rsp+30]
+       mov       ecx,[rsp+30]
+       not       ecx
+       mov       [rsp+30],ecx
+       andn      ecx,edi,[rsp+30]
+       or        eax,ecx
+       test      al,1
+       jne       short M00_L50
+       vxorps    xmm14,xmm14,[7FF8165227B0]
+M00_L50:
+       vcvtsd2ss xmm0,xmm0,xmm14
+M00_L51:
+       vmovaps   xmm1,xmm15
+       call      qword ptr [7FF81644E838]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
+       vmovaps   xmm14,xmm0
+M00_L52:
+       vmovss    xmm15,dword ptr [rsp+4C]
+M00_L53:
+       vmovaps   xmm0,xmm15
+       vmovaps   xmm1,xmm6
+       call      qword ptr [7FF81644E838]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
+       vmovaps   xmm6,xmm0
+       vmovaps   xmm0,xmm14
+       vmovaps   xmm1,xmm10
+       call      qword ptr [7FF81644E838]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
+       vmovaps   xmm1,xmm0
+       vmovaps   xmm0,xmm6
+       call      qword ptr [7FF81644E868]; Silk.NET.Maths.Scalar.Add[[System.Single, System.Private.CoreLib]](Single, Single)
+       vmovaps   xmm6,xmm0
        vmovaps   xmm0,xmm15
        vmovaps   xmm1,xmm7
-       call      qword ptr [7FFDDA84E778]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
+       call      qword ptr [7FF81644E838]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
        vmovaps   xmm7,xmm0
        vmovaps   xmm0,xmm14
        vmovaps   xmm1,xmm11
-       call      qword ptr [7FFDDA84E778]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
+       call      qword ptr [7FF81644E838]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
        vmovaps   xmm1,xmm0
        vmovaps   xmm0,xmm7
-       call      qword ptr [7FFDDA84E7A8]; Silk.NET.Maths.Scalar.Add[[System.Single, System.Private.CoreLib]](Single, Single)
+       call      qword ptr [7FF81644E868]; Silk.NET.Maths.Scalar.Add[[System.Single, System.Private.CoreLib]](Single, Single)
        vmovaps   xmm7,xmm0
        vmovaps   xmm0,xmm15
        vmovaps   xmm1,xmm8
-       call      qword ptr [7FFDDA84E778]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
+       call      qword ptr [7FF81644E838]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
        vmovaps   xmm8,xmm0
        vmovaps   xmm0,xmm14
        vmovaps   xmm1,xmm12
-       call      qword ptr [7FFDDA84E778]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
+       call      qword ptr [7FF81644E838]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
        vmovaps   xmm1,xmm0
        vmovaps   xmm0,xmm8
-       call      qword ptr [7FFDDA84E7A8]; Silk.NET.Maths.Scalar.Add[[System.Single, System.Private.CoreLib]](Single, Single)
+       call      qword ptr [7FF81644E868]; Silk.NET.Maths.Scalar.Add[[System.Single, System.Private.CoreLib]](Single, Single)
        vmovaps   xmm8,xmm0
        vmovaps   xmm0,xmm15
        vmovaps   xmm1,xmm9
-       call      qword ptr [7FFDDA84E778]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
+       call      qword ptr [7FF81644E838]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
        vmovaps   xmm9,xmm0
        vmovaps   xmm0,xmm14
        vmovaps   xmm1,xmm13
-       call      qword ptr [7FFDDA84E778]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
+       call      qword ptr [7FF81644E838]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
        vmovaps   xmm1,xmm0
        vmovaps   xmm0,xmm9
-       call      qword ptr [7FFDDA84E7A8]; Silk.NET.Maths.Scalar.Add[[System.Single, System.Private.CoreLib]](Single, Single)
-       mov       rax,13CBCC00BE8
+       call      qword ptr [7FF81644E868]; Silk.NET.Maths.Scalar.Add[[System.Single, System.Private.CoreLib]](Single, Single)
+       mov       rax,1A947800BF8
        mov       rax,[rax]
-       lea       rax,[rax+rdi+10]
+       shl       rbx,4
+       lea       rax,[rax+rbx+10]
        vmovss    dword ptr [rax],xmm6
        vmovss    dword ptr [rax+4],xmm7
        vmovss    dword ptr [rax+8],xmm8
        vmovss    dword ptr [rax+0C],xmm0
-       mov       esi,esi
-       cmp       esi,1869F
-       jge       near ptr M00_L37
-M00_L35:
-       mov       rdi,rsi
-       shl       rdi,4
-       lea       rax,[rbx+rdi+10]
-       vmovss    xmm6,dword ptr [rax]
-       vmovss    xmm7,dword ptr [rax+4]
-       vmovss    xmm8,dword ptr [rax+8]
-       vmovss    xmm9,dword ptr [rax+0C]
-       inc       esi
-       mov       eax,esi
-       shl       rax,4
-       lea       rax,[rbx+rax+10]
+       mov       ebx,esi
+       cmp       ebx,1869F
+       jge       near ptr M00_L56
+M00_L54:
+       mov       rax,1A947800BF0
+       mov       rax,[rax]
+       mov       rcx,rbx
+       shl       rcx,4
+       lea       rcx,[rax+rcx+10]
+       vmovss    xmm6,dword ptr [rcx]
+       vmovss    xmm7,dword ptr [rcx+4]
+       vmovss    xmm8,dword ptr [rcx+8]
+       vmovss    xmm9,dword ptr [rcx+0C]
+       lea       esi,[rbx+1]
+       mov       ecx,esi
+       shl       rcx,4
+       lea       rax,[rax+rcx+10]
        vmovss    xmm10,dword ptr [rax]
        vmovss    xmm11,dword ptr [rax+4]
        vmovss    xmm12,dword ptr [rax+8]
@@ -779,259 +952,265 @@ M00_L35:
        vaddss    xmm0,xmm1,xmm0
        vmulss    xmm1,xmm9,xmm13
        vaddss    xmm0,xmm1,xmm0
-       xor       ebp,ebp
+       xor       edi,edi
        vxorps    xmm1,xmm1,xmm1
        vucomiss  xmm0,xmm1
-       jb        near ptr M00_L42
-M00_L36:
-       vucomiss  xmm0,dword ptr [7FFDDA921AC0]
-       ja        near ptr M00_L40
-       call      00007FFE39CF4470
+       jb        near ptr M00_L59
+M00_L55:
+       vucomiss  xmm0,dword ptr [7FF8165227C0]
+       ja        near ptr M00_L60
+       call      00007FF8758EBDA0
        vmovaps   xmm14,xmm0
        vmovaps   xmm0,xmm14
        xor       edx,edx
-       mov       [rsp+30],edx
+       mov       [rsp+40],edx
        vmovd     edx,xmm0
        and       edx,7FFFFFFF
        cmp       edx,7F800000
        jge       near ptr M00_L17
-       vandps    xmm1,xmm0,[7FFDDA921AD0]
+       vandps    xmm1,xmm0,[7FF816522770]
        vcvtss2sd xmm1,xmm1,xmm1
-       vmovsd    xmm2,qword ptr [7FFDDA921AE0]
+       vmovsd    xmm2,qword ptr [7FF816522780]
        vucomisd  xmm2,xmm1
        jb        near ptr M00_L02
-       vucomisd  xmm1,qword ptr [7FFDDA921AE8]
+       vucomisd  xmm1,qword ptr [7FF816522788]
        jb        near ptr M00_L00
        vcvtss2sd xmm1,xmm1,xmm14
        vmulsd    xmm0,xmm1,xmm1
        vmulsd    xmm2,xmm0,xmm1
        vmulsd    xmm3,xmm0,xmm0
-       vmulsd    xmm4,xmm0,qword ptr [7FFDDA921A40]
-       vaddsd    xmm4,xmm4,qword ptr [7FFDDA921A48]
+       vmulsd    xmm4,xmm0,qword ptr [7FF816522730]
+       vaddsd    xmm4,xmm4,qword ptr [7FF816522738]
        vmulsd    xmm3,xmm3,xmm4
-       vmulsd    xmm0,xmm0,qword ptr [7FFDDA921A50]
-       vaddsd    xmm0,xmm0,qword ptr [7FFDDA9219B0]
+       vmulsd    xmm0,xmm0,qword ptr [7FF816522740]
+       vaddsd    xmm0,xmm0,qword ptr [7FF8165226A8]
        vaddsd    xmm0,xmm3,xmm0
        vmulsd    xmm0,xmm2,xmm0
        vaddsd    xmm15,xmm1,xmm0
        jmp       near ptr M00_L14
-M00_L37:
-       vmovaps   xmm6,[rsp+0D0]
-       vmovaps   xmm7,[rsp+0C0]
-       vmovaps   xmm8,[rsp+0B0]
-       vmovaps   xmm9,[rsp+0A0]
-       vmovaps   xmm10,[rsp+90]
-       vmovaps   xmm11,[rsp+80]
-       vmovaps   xmm12,[rsp+70]
-       vmovaps   xmm13,[rsp+60]
-       vmovaps   xmm14,[rsp+50]
-       vmovaps   xmm15,[rsp+40]
-       add       rsp,0E0
+M00_L56:
+       vmovaps   xmm6,[rsp+0E0]
+       vmovaps   xmm7,[rsp+0D0]
+       vmovaps   xmm8,[rsp+0C0]
+       vmovaps   xmm9,[rsp+0B0]
+       vmovaps   xmm10,[rsp+0A0]
+       vmovaps   xmm11,[rsp+90]
+       vmovaps   xmm12,[rsp+80]
+       vmovaps   xmm13,[rsp+70]
+       vmovaps   xmm14,[rsp+60]
+       vmovaps   xmm15,[rsp+50]
+       add       rsp,0F0
        pop       rbx
        pop       rbp
        pop       rsi
        pop       rdi
        pop       r14
        ret
-M00_L38:
-       vmulsd    xmm1,xmm0,xmm0
-       vmulsd    xmm2,xmm1,xmm0
-       vmulsd    xmm3,xmm1,xmm1
-       vmulsd    xmm4,xmm1,qword ptr [7FFDDA921A40]
-       vaddsd    xmm4,xmm4,qword ptr [7FFDDA921A48]
-       vmulsd    xmm3,xmm3,xmm4
-       vmulsd    xmm1,xmm1,qword ptr [7FFDDA921A50]
-       vaddsd    xmm1,xmm1,qword ptr [7FFDDA9219B0]
-       vaddsd    xmm1,xmm3,xmm1
-       vmulsd    xmm1,xmm2,xmm1
-       vaddsd    xmm0,xmm0,xmm1
-       jmp       near ptr M00_L31
-M00_L39:
-       vmovss    xmm0,dword ptr [7FFDDA921AA0]
-       jmp       near ptr M00_L33
-M00_L40:
-       vxorps    xmm1,xmm1,xmm1
-       vxorps    xmm15,xmm15,xmm15
-       test      ebp,ebp
-       jne       short M00_L43
-       vmovss    xmm14,dword ptr [7FFDDA921A70]
-M00_L41:
-       vmovss    dword ptr [rsp+3C],xmm15
-       jmp       near ptr M00_L34
-M00_L42:
-       mov       ebp,1
-       vxorps    xmm0,xmm0,[7FFDDA9219C0]
-       jmp       near ptr M00_L36
-M00_L43:
-       vmovss    xmm14,dword ptr [7FFDDA921AF0]
-       jmp       short M00_L41
-M00_L44:
-       vmovaps   xmm0,xmm14
-       call      qword ptr [7FFDDA84F048]; Silk.NET.Maths.Scalar.Sin_Ported(Single)
-       vmulss    xmm0,xmm15,xmm0
-       vxorps    xmm14,xmm0,[7FFDDA9219C0]
-       jmp       near ptr M00_L34
-; Total bytes of code 2436
+M00_L57:
+       call      qword ptr [7FF81644F0C0]; Precode of Silk.NET.Maths.Scalar.<Sin_Ported>g__SinTaylorSeriesFourIterations|84_4(Double)
+       vmovaps   xmm14,xmm0
+       jmp       near ptr M00_L49
+M00_L58:
+       vmovss    xmm0,dword ptr [7FF816522790]
+       jmp       near ptr M00_L51
+M00_L59:
+       mov       edi,1
+       vxorps    xmm0,xmm0,[7FF8165226B0]
+       jmp       near ptr M00_L55
+M00_L60:
+       vmovss    xmm2,dword ptr [7FF816522764]
+       vmovaps   xmm15,xmm2
+       test      edi,edi
+       jne       short M00_L61
+       vmovss    xmm14,dword ptr [7FF816522764]
+       jmp       short M00_L62
+M00_L61:
+       vmovss    xmm14,dword ptr [7FF8165227C4]
+M00_L62:
+       jmp       near ptr M00_L53
+M00_L63:
+       vmovss    xmm0,dword ptr [7FF816522764]
+       vmovaps   xmm1,xmm14
+       call      qword ptr [7FF81644E838]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
+       call      qword ptr [7FF81644E988]; Silk.NET.Maths.Scalar.Sin[[System.Single, System.Private.CoreLib]](Single)
+       vmovaps   xmm1,xmm15
+       call      qword ptr [7FF81644E838]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
+       vmovss    xmm1,dword ptr [7FF8165227C8]
+       call      qword ptr [7FF81644E838]; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
+       vmovaps   xmm14,xmm0
+       jmp       near ptr M00_L52
+; Total bytes of code 3164
 
-; Silk.NET.Maths.Scalar.Sin_Ported(Single)
+; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
+       vmulss    xmm0,xmm0,xmm1
+       ret
+; Total bytes of code 5
+
+; Silk.NET.Maths.Scalar.Add[[System.Single, System.Private.CoreLib]](Single, Single)
+       vaddss    xmm0,xmm0,xmm1
+       ret
+; Total bytes of code 5
+
+; Silk.NET.Maths.Scalar.Sin[[System.Single, System.Private.CoreLib]](Single)
        push      rbx
        sub       rsp,40
        vmovaps   [rsp+30],xmm6
        xor       eax,eax
        mov       [rsp+28],rax
-       vmovd     edx,xmm0
+       vmovaps   xmm1,xmm0
+       vmovd     edx,xmm1
        and       edx,7FFFFFFF
        cmp       edx,7F800000
-       jge       near ptr M01_L16
-       vandps    xmm1,xmm0,[7FFDDA1665B0]
-       vcvtss2sd xmm1,xmm1,xmm1
-       vmovsd    xmm2,qword ptr [7FFDDA1665C0]
-       vucomisd  xmm2,xmm1
-       jb        near ptr M01_L02
-       vucomisd  xmm1,qword ptr [7FFDDA1665C8]
-       jb        short M01_L00
-       vcvtss2sd xmm1,xmm1,xmm0
-       vmulsd    xmm0,xmm1,xmm1
-       vmulsd    xmm2,xmm0,xmm1
+       jge       near ptr M03_L17
+       vandps    xmm2,xmm1,[7FF815D94010]
+       vcvtss2sd xmm2,xmm2,xmm2
+       vmovsd    xmm3,qword ptr [7FF815D94020]
+       vucomisd  xmm3,xmm2
+       jb        near ptr M03_L02
+       vucomisd  xmm2,qword ptr [7FF815D94028]
+       jb        short M03_L00
+       vcvtss2sd xmm2,xmm2,xmm0
+       vmulsd    xmm0,xmm2,xmm2
+       vmulsd    xmm1,xmm0,xmm2
        vmulsd    xmm3,xmm0,xmm0
-       vmulsd    xmm4,xmm0,qword ptr [7FFDDA1665D0]
-       vaddsd    xmm4,xmm4,qword ptr [7FFDDA1665D8]
+       vmulsd    xmm4,xmm0,qword ptr [7FF815D94030]
+       vaddsd    xmm4,xmm4,qword ptr [7FF815D94038]
        vmulsd    xmm3,xmm3,xmm4
-       vmulsd    xmm0,xmm0,qword ptr [7FFDDA1665E0]
-       vaddsd    xmm0,xmm0,qword ptr [7FFDDA1665E8]
+       vmulsd    xmm0,xmm0,qword ptr [7FF815D94040]
+       vaddsd    xmm0,xmm0,qword ptr [7FF815D94048]
        vaddsd    xmm0,xmm3,xmm0
-       vmulsd    xmm0,xmm2,xmm0
-       vaddsd    xmm6,xmm1,xmm0
-       jmp       near ptr M01_L14
-M01_L00:
-       vucomisd  xmm1,qword ptr [7FFDDA1665F0]
-       jb        short M01_L01
+       vmulsd    xmm0,xmm1,xmm0
+       vaddsd    xmm6,xmm2,xmm0
+       jmp       near ptr M03_L14
+M03_L00:
+       vucomisd  xmm2,qword ptr [7FF815D94050]
+       jb        short M03_L01
        vcvtss2sd xmm0,xmm0,xmm0
-       vmulsd    xmm1,xmm0,xmm0
-       vmulsd    xmm1,xmm1,xmm0
-       vmulsd    xmm1,xmm1,qword ptr [7FFDDA1665E8]
+       vmulsd    xmm2,xmm0,xmm0
+       vmulsd    xmm1,xmm2,xmm0
+       vmulsd    xmm1,xmm1,qword ptr [7FF815D94048]
        vaddsd    xmm6,xmm1,xmm0
-       jmp       near ptr M01_L14
-M01_L01:
+       jmp       near ptr M03_L14
+M03_L01:
        vcvtss2sd xmm6,xmm6,xmm0
-       jmp       near ptr M01_L14
-M01_L02:
+       jmp       near ptr M03_L14
+M03_L02:
        xor       ebx,ebx
-       vmovd     edx,xmm0
+       vmovd     edx,xmm1
        test      edx,edx
-       jge       short M01_L03
-       vxorps    xmm0,xmm0,[7FFDDA166600]
+       jge       short M03_L03
+       vxorps    xmm1,xmm0,[7FF815D94060]
        mov       ebx,1
-M01_L03:
-       vcvtss2sd xmm0,xmm0,xmm0
-       vmovsd    xmm2,qword ptr [7FFDDA166610]
-       vucomisd  xmm2,xmm0
-       jbe       near ptr M01_L12
-       vmulsd    xmm2,xmm0,qword ptr [7FFDDA166618]
-       vaddsd    xmm2,xmm2,qword ptr [7FFDDA166620]
-       vcmpordsd xmm3,xmm2,xmm2
-       vandpd    xmm3,xmm3,xmm2
+M03_L03:
+       vcvtss2sd xmm0,xmm0,xmm1
+       vmovsd    xmm1,qword ptr [7FF815D94070]
+       vucomisd  xmm1,xmm0
+       jbe       near ptr M03_L12
+       vmulsd    xmm1,xmm0,qword ptr [7FF815D94078]
+       vaddsd    xmm1,xmm1,qword ptr [7FF815D94080]
+       vcmpordsd xmm3,xmm1,xmm1
+       vandpd    xmm3,xmm3,xmm1
        mov       edx,7FFFFFFF
        vcvttsd2si eax,xmm3
-       vucomisd  xmm2,qword ptr [7FFDDA166628]
+       vucomisd  xmm1,qword ptr [7FF815D94088]
        cmovb     edx,eax
        mov       [rsp+28],edx
-       vxorps    xmm2,xmm2,xmm2
-       vcvtsi2sd xmm2,xmm2,dword ptr [rsp+28]
-       vmulsd    xmm3,xmm2,qword ptr [7FFDDA166630]
+       vxorps    xmm1,xmm1,xmm1
+       vcvtsi2sd xmm1,xmm1,dword ptr [rsp+28]
+       vmulsd    xmm3,xmm1,qword ptr [7FF815D94090]
        vsubsd    xmm6,xmm0,xmm3
-       vmulsd    xmm0,xmm2,qword ptr [7FFDDA166638]
+       vmulsd    xmm0,xmm1,qword ptr [7FF815D94098]
        vsubsd    xmm0,xmm6,xmm0
        vmovq     rdx,xmm0
        add       rdx,rdx
        sar       rdx,35
-       vmovq     rax,xmm1
+       vmovq     rax,xmm2
        sar       rax,34
        sub       rax,rdx
        cmp       rax,0F
-       jle       short M01_L04
+       jle       short M03_L04
        vmovaps   xmm0,xmm6
-       vmulsd    xmm1,xmm2,qword ptr [7FFDDA166640]
-       vsubsd    xmm6,xmm0,xmm1
+       vmulsd    xmm2,xmm1,qword ptr [7FF815D940A0]
+       vsubsd    xmm6,xmm0,xmm2
        vsubsd    xmm0,xmm0,xmm6
-       vsubsd    xmm0,xmm0,xmm1
-       vmulsd    xmm1,xmm2,qword ptr [7FFDDA166648]
+       vsubsd    xmm0,xmm0,xmm2
+       vmulsd    xmm1,xmm1,qword ptr [7FF815D940A8]
        vsubsd    xmm0,xmm1,xmm0
        vsubsd    xmm0,xmm6,xmm0
-M01_L04:
+M03_L04:
        cmp       rdx,3F2
-       jl        near ptr M01_L07
+       jl        near ptr M03_L07
        test      byte ptr [rsp+28],1
-       je        short M01_L06
+       je        short M03_L06
        vmulsd    xmm0,xmm0,xmm0
        vmulsd    xmm1,xmm0,xmm0
-       vmulsd    xmm2,xmm0,qword ptr [7FFDDA166650]
-       vaddsd    xmm2,xmm2,qword ptr [7FFDDA166658]
+       vmulsd    xmm2,xmm0,qword ptr [7FF815D940B0]
+       vaddsd    xmm2,xmm2,qword ptr [7FF815D940B8]
        vmulsd    xmm2,xmm1,xmm2
-       vmulsd    xmm3,xmm0,qword ptr [7FFDDA166660]
-       vaddsd    xmm3,xmm3,qword ptr [7FFDDA166668]
+       vmulsd    xmm3,xmm0,qword ptr [7FF815D940C0]
+       vaddsd    xmm3,xmm3,qword ptr [7FF815D940C8]
        vaddsd    xmm2,xmm2,xmm3
        vmulsd    xmm1,xmm1,xmm2
-       vmulsd    xmm0,xmm0,qword ptr [7FFDDA166670]
-       vaddsd    xmm0,xmm0,qword ptr [7FFDDA166678]
+       vmulsd    xmm0,xmm0,qword ptr [7FF815D940D0]
+       vaddsd    xmm0,xmm0,qword ptr [7FF815D940D8]
        vaddsd    xmm6,xmm1,xmm0
-M01_L05:
-       jmp       near ptr M01_L13
-M01_L06:
+M03_L05:
+       jmp       near ptr M03_L13
+M03_L06:
        vmulsd    xmm1,xmm0,xmm0
        vmulsd    xmm2,xmm1,xmm0
        vmulsd    xmm3,xmm1,xmm1
-       vmulsd    xmm4,xmm1,qword ptr [7FFDDA1665D0]
-       vaddsd    xmm4,xmm4,qword ptr [7FFDDA1665D8]
+       vmulsd    xmm4,xmm1,qword ptr [7FF815D94030]
+       vaddsd    xmm4,xmm4,qword ptr [7FF815D94038]
        vmulsd    xmm3,xmm3,xmm4
-       vmulsd    xmm1,xmm1,qword ptr [7FFDDA1665E0]
-       vaddsd    xmm1,xmm1,qword ptr [7FFDDA1665E8]
+       vmulsd    xmm1,xmm1,qword ptr [7FF815D94040]
+       vaddsd    xmm1,xmm1,qword ptr [7FF815D94048]
        vaddsd    xmm1,xmm3,xmm1
        vmulsd    xmm1,xmm2,xmm1
        vaddsd    xmm6,xmm0,xmm1
-       jmp       short M01_L05
-M01_L07:
+       jmp       short M03_L05
+M03_L07:
        cmp       rdx,3DE
-       jle       short M01_L10
+       jle       short M03_L10
        test      byte ptr [rsp+28],1
-       je        short M01_L09
+       je        short M03_L09
        vmulsd    xmm0,xmm0,xmm0
-       vmulsd    xmm0,xmm0,qword ptr [7FFDDA166668]
-       vaddsd    xmm6,xmm0,qword ptr [7FFDDA166678]
-M01_L08:
-       jmp       near ptr M01_L13
-M01_L09:
+       vmulsd    xmm0,xmm0,qword ptr [7FF815D940C8]
+       vaddsd    xmm6,xmm0,qword ptr [7FF815D940D8]
+M03_L08:
+       jmp       near ptr M03_L13
+M03_L09:
        vmulsd    xmm1,xmm0,xmm0
        vmulsd    xmm1,xmm1,xmm0
-       vmulsd    xmm1,xmm1,qword ptr [7FFDDA1665E8]
+       vmulsd    xmm1,xmm1,qword ptr [7FF815D94048]
        vaddsd    xmm6,xmm1,xmm0
-       jmp       short M01_L08
-M01_L10:
+       jmp       short M03_L08
+M03_L10:
        test      byte ptr [rsp+28],1
-       jne       short M01_L11
+       jne       short M03_L11
        vmovaps   xmm6,xmm0
-       jmp       short M01_L13
-M01_L11:
-       vmovsd    xmm6,qword ptr [7FFDDA166678]
-       jmp       short M01_L13
-M01_L12:
+       jmp       short M03_L13
+M03_L11:
+       vmovsd    xmm6,qword ptr [7FF815D940D8]
+       jmp       short M03_L13
+M03_L12:
        lea       rdx,[rsp+28]
-       call      qword ptr [7FFDDA84EEC8]; Precode of Silk.NET.Maths.Scalar.<Sin_Ported>g__ReduceForLargeInput|84_2(Double, Int32 ByRef)
+       call      qword ptr [7FF81644EF58]; Precode of Silk.NET.Maths.Scalar.<Sin_Ported>g__ReduceForLargeInput|84_2(Double, Int32 ByRef)
        test      byte ptr [rsp+28],1
-       je        near ptr M01_L15
+       je        near ptr M03_L16
        vmulsd    xmm0,xmm0,xmm0
        vmulsd    xmm1,xmm0,xmm0
-       vmulsd    xmm2,xmm0,qword ptr [7FFDDA166650]
-       vaddsd    xmm2,xmm2,qword ptr [7FFDDA166658]
+       vmulsd    xmm2,xmm0,qword ptr [7FF815D940B0]
+       vaddsd    xmm2,xmm2,qword ptr [7FF815D940B8]
        vmulsd    xmm2,xmm1,xmm2
-       vmulsd    xmm3,xmm0,qword ptr [7FFDDA166660]
-       vaddsd    xmm3,xmm3,qword ptr [7FFDDA166668]
+       vmulsd    xmm3,xmm0,qword ptr [7FF815D940C0]
+       vaddsd    xmm3,xmm3,qword ptr [7FF815D940C8]
        vaddsd    xmm2,xmm2,xmm3
        vmulsd    xmm1,xmm1,xmm2
-       vmulsd    xmm0,xmm0,qword ptr [7FFDDA166670]
-       vaddsd    xmm0,xmm0,qword ptr [7FFDDA166678]
+       vmulsd    xmm0,xmm0,qword ptr [7FF815D940D0]
+       vaddsd    xmm0,xmm0,qword ptr [7FF815D940D8]
        vaddsd    xmm6,xmm1,xmm0
-M01_L13:
+M03_L13:
        mov       eax,[rsp+28]
        sar       eax,1
        mov       [rsp+28],eax
@@ -1043,42 +1222,30 @@ M01_L13:
        andn      ecx,ebx,[rsp+28]
        or        eax,ecx
        test      al,1
-       jne       short M01_L14
-       vxorps    xmm6,xmm6,[7FFDDA166680]
-M01_L14:
+       jne       short M03_L14
+       vxorps    xmm6,xmm6,[7FF815D940E0]
+M03_L14:
        vcvtsd2ss xmm0,xmm0,xmm6
+M03_L15:
        vmovaps   xmm6,[rsp+30]
        add       rsp,40
        pop       rbx
        ret
-M01_L15:
+M03_L16:
        vmulsd    xmm1,xmm0,xmm0
        vmulsd    xmm2,xmm1,xmm0
        vmulsd    xmm3,xmm1,xmm1
-       vmulsd    xmm4,xmm1,qword ptr [7FFDDA1665D0]
-       vaddsd    xmm4,xmm4,qword ptr [7FFDDA1665D8]
+       vmulsd    xmm4,xmm1,qword ptr [7FF815D94030]
+       vaddsd    xmm4,xmm4,qword ptr [7FF815D94038]
        vmulsd    xmm3,xmm3,xmm4
-       vmulsd    xmm1,xmm1,qword ptr [7FFDDA1665E0]
-       vaddsd    xmm1,xmm1,qword ptr [7FFDDA1665E8]
+       vmulsd    xmm1,xmm1,qword ptr [7FF815D94040]
+       vaddsd    xmm1,xmm1,qword ptr [7FF815D94048]
        vaddsd    xmm1,xmm3,xmm1
        vmulsd    xmm1,xmm2,xmm1
        vaddsd    xmm6,xmm0,xmm1
-       jmp       short M01_L13
-M01_L16:
-       vmovss    xmm0,dword ptr [7FFDDA166690]
-       vmovaps   xmm6,[rsp+30]
-       add       rsp,40
-       pop       rbx
-       ret
-; Total bytes of code 879
-
-; Silk.NET.Maths.Scalar.Multiply[[System.Single, System.Private.CoreLib]](Single, Single)
-       vmulss    xmm0,xmm0,xmm1
-       ret
-; Total bytes of code 5
-
-; Silk.NET.Maths.Scalar.Add[[System.Single, System.Private.CoreLib]](Single, Single)
-       vaddss    xmm0,xmm0,xmm1
-       ret
-; Total bytes of code 5
+       jmp       short M03_L13
+M03_L17:
+       vmovss    xmm0,dword ptr [7FF815D940F0]
+       jmp       short M03_L15
+; Total bytes of code 873
 ```

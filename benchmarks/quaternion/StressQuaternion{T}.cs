@@ -58,13 +58,13 @@ public class StressQuaternion<T> : BaseBench<T>
     public void Lerp()
     {
         for (int i = 0; i < Count - 1; i++)
-            @out[i] = Quaternion<T>.Lerp(quats[i], quats[i + 1], T.One);
+            @out[i] = Quaternion<T>.Lerp(quats[i], quats[i + 1], T.CreateChecked(0.5));
     }
 
     [Benchmark]
     public void Slerp()
     {
         for (int i = 0; i < Count - 1; i++)
-            @out[i] = Quaternion<T>.Slerp(quats[i], quats[i + 1], T.One);
+            @out[i] = Quaternion<T>.Slerp(quats[i], quats[i + 1], T.CreateChecked(0.5));
     }
 }

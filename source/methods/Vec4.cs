@@ -248,13 +248,11 @@ public static partial class Vec4
         [MethodImpl(AggressiveInlining)]
         public T Dot(Vec4<T> b)
         {
-            // Dot call produce more asm currently
-
             if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
-                return Vector128.Sum((a * b).As128());
+                return Vector128.Dot(a.As128(), b.As128());
 
             if (SizeOf<T>() == 8 && Vector256<T>.IsSupported && Vector256.IsHardwareAccelerated)
-                return Vector256.Sum((a * b).As256());
+                return Vector256.Dot(a.As256(), b.As256());
 
             return Sum(a * b);
         }
@@ -308,11 +306,11 @@ public static partial class Vec4
         public T DistanceSquared(Vec4<T> b) => LengthSquared(a - b);
     }
 
-    extension<T>(Vec4<T>)
+    extension<T>(Vec4<T> a)
         where T : unmanaged, IFloatingPoint<T>
     {
         [MethodImpl(AggressiveInlining)]
-        public static bool Equal(Vec4<T> a, Vec4<T> b, T eps)
+        public bool Equal(Vec4<T> b, T eps)
         {
             if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
                 return Vector128.LessThanOrEqualAll(Vector128.Abs(a.As128() - b.As128()), Vector128.Create(eps));
@@ -366,10 +364,10 @@ public static partial class Vec4
         public T Length() => T.Sqrt(LengthSquared(v));
 
         [MethodImpl(AggressiveInlining)]
-        public Vec4<T> Normalize() => v / Length(v);
+        public Vec4<T> Normal() => v / Length(v);
 
         [MethodImpl(AggressiveInlining)]
-        public Vec4<T> SquareRoot()
+        public Vec4<T> Sqrt()
         {
             if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
                 return Vector128.Sqrt(v.As128()).Vec4();

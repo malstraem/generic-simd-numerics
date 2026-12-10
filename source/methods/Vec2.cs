@@ -128,15 +128,6 @@ public static class Vec2
         }
 
         [MethodImpl(AggressiveInlining)]
-        public bool Equal(Vec2<T> b, T eps)
-        {
-            if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
-                return Vector128.LessThanOrEqualAll(Vector128.Abs(a.As128() - b.As128()), Vector128.Create(eps));
-
-            return T.Abs(a.X - b.X) <= eps && T.Abs(a.Y - b.Y) <= eps;
-        }
-
-        [MethodImpl(AggressiveInlining)]
         public bool NotEqual(Vec2<T> b)
         {
             if ((SizeOf<T>() == 4 || SizeOf<T>() == 8) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
@@ -228,6 +219,19 @@ public static class Vec2
         public T DistanceSquared(Vec2<T> b) => LengthSquared(a - b);
     }
 
+    extension<T>(Vec2<T> a)
+        where T : unmanaged, IFloatingPoint<T>
+    {
+        [MethodImpl(AggressiveInlining)]
+        public bool Equal(Vec2<T> b, T eps)
+        {
+            if (SizeOf<T>() == 8 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+                return Vector128.LessThanOrEqualAll(Vector128.Abs(a.As128() - b.As128()), Vector128.Create(eps));
+
+            return T.Abs(a.X - b.X) <= eps && T.Abs(a.Y - b.Y) <= eps;
+        }
+    }
+
     #region Sign
     extension<T>(Vec2<T>)
        where T : unmanaged, INumber<T>, ISignedNumber<T>
@@ -264,10 +268,10 @@ public static class Vec2
         public T Length() => T.Sqrt(LengthSquared(v));
 
         [MethodImpl(AggressiveInlining)]
-        public Vec2<T> Normalize() => v / Length(v);
+        public Vec2<T> Normal() => v / Length(v);
 
         [MethodImpl(AggressiveInlining)]
-        public Vec2<T> SquareRoot()
+        public Vec2<T> Sqrt()
         {
             if ((SizeOf<T>() == 4 || SizeOf<T>() == 8) && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
                 return Vector128.Sqrt(v.As128()).Vec2();

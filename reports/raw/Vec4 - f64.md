@@ -1,7 +1,7 @@
 ## .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4 (Job: Job-IHFIKV(Runtime=.NET 11.0))
 
 ```
-BenchmarkDotNet v0.16.0-nightly.20261127.698, Windows 11 (10.0.26300.10075)
+BenchmarkDotNet v0.16.0-nightly.20261210.704, Windows 11 (10.0.26300.10248)
 AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 ```
 
@@ -15,13 +15,13 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 | Dot             |  46.99 μs | 0.036 μs | 0.032 μs |      99 B |
 | LengthSquared   |  35.34 μs | 0.046 μs | 0.043 μs |      83 B |
 | DistanceSquared |  49.97 μs | 0.276 μs | 0.258 μs |     103 B |
+| Cross           |  81.45 μs | 0.169 μs | 0.158 μs |     136 B |
 | Transform       |  65.31 μs | 0.238 μs | 0.223 μs |     119 B |
-| Cross           |  85.59 μs | 0.227 μs | 0.212 μs |     139 B |
 | Abs             |  50.33 μs | 0.411 μs | 0.343 μs |      71 B |
-| Root            |  155.5 μs | 0.061 μs | 0.057 μs |      60 B |
+| Sqrt            |  155.5 μs | 0.061 μs | 0.057 μs |      60 B |
 | Length          | 160.85 μs | 0.133 μs | 0.125 μs |      87 B |
 | Distance        | 160.88 μs | 0.125 μs | 0.098 μs |     107 B |
-| Normalize       | 243.98 μs | 0.489 μs | 0.457 μs |      97 B |
+| Normal          | 243.98 μs | 0.489 μs | 0.457 μs |      97 B |
 | Sin             | 717.35 μs | 2.163 μs | 2.023 μs |     858 B |
 | Cos             | 693.64 μs | 1.922 μs | 1.605 μs |     872 B |
 
@@ -227,9 +227,9 @@ M00_L00:
 
 ```assembly
 ; System.Numerics.Bench.StressVec4UI`1[[System.Double, System.Private.CoreLib]].Cross()
-       mov       rax,241DE800BF8
+       mov       rax,1CD2EC00BF8
        mov       rax,[rax]
-       mov       rcx,241DE800C00
+       mov       rcx,1CD2EC00C00
        mov       rcx,[rcx]
        xor       edx,edx
 M00_L00:
@@ -245,8 +245,7 @@ M00_L00:
        vmulpd    ymm2,ymm3,ymm2
        vpermq    ymm0,ymm0,0D2
        vpermq    ymm1,ymm1,0C9
-       vmulpd    ymm0,ymm1,ymm0
-       vsubpd    ymm0,ymm2,ymm0
+       vfnmadd213pd ymm0,ymm1,ymm2
        vextractf128 xmm1,ymm2,1
        vextractf128 xmm2,ymm0,1
        vunpckhpd xmm1,xmm1,xmm1
@@ -257,8 +256,9 @@ M00_L00:
        jl        short M00_L00
        vzeroupper
        ret
-; Total bytes of code 139
+; Total bytes of code 136
 ```
+
 
 ```assembly
 ; System.Numerics.Bench.StressVec4UI`1[[System.Double, System.Private.CoreLib]].Transform()
@@ -309,7 +309,7 @@ M00_L00:
 ```
 
 ```assembly
-; System.Numerics.Bench.StressVec4`1[[System.Double, System.Private.CoreLib]].Root()
+; System.Numerics.Bench.StressVec4`1[[System.Double, System.Private.CoreLib]].Sqrt()
        mov       rax,259FE800BF8
        mov       rax,[rax]
        mov       rcx,259FE800C00
@@ -383,7 +383,7 @@ M00_L00:
 ```
 
 ```assembly
-; System.Numerics.Bench.StressVec4`1[[System.Double, System.Private.CoreLib]].Normalize()
+; System.Numerics.Bench.StressVec4`1[[System.Double, System.Private.CoreLib]].Normal()
        mov       rax,26A92000BF8
        mov       rax,[rax]
        mov       rcx,26A92000C00

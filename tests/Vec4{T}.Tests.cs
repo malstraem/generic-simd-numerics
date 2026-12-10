@@ -98,9 +98,9 @@ public abstract class Vec4Root<T> : Vec4Base<T>
     }
 
     [Test, DisplayName("norm")]
-    public async Task Normalize()
+    public async Task Normal()
     {
-        var normal = a.Normalize();
+        var normal = a.Normal();
 
         var expected = Vector4D.Normalize(a.Silk()).Vec4();
 
@@ -110,7 +110,7 @@ public abstract class Vec4Root<T> : Vec4Base<T>
     [Test, DisplayName("sqrt")]
     public async Task SquareRoot()
     {
-        var root = a.SquareRoot();
+        var root = a.Sqrt();
 
         var expected = Vector4D.SquareRoot(a.Silk()).Vec4();
 

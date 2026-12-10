@@ -48,7 +48,7 @@ public class StressVector2D<T> : StressVector2DI<T>
     where T : unmanaged, INumber<T>, ISignedNumber<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
 {
     [Benchmark]
-    public void Root()
+    public void Sqrt()
     {
         for (int i = 0; i < Count; i++)
             @out[i] = Vector2D.SquareRoot(vecs[i]);
@@ -69,7 +69,7 @@ public class StressVector2D<T> : StressVector2DI<T>
     }
 
     [Benchmark]
-    public void Normalize()
+    public void Normal()
     {
         for (int i = 0; i < Count; i++)
             @out[i] = Vector2D.Normalize(vecs[i]);

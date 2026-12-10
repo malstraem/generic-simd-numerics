@@ -30,7 +30,7 @@ public static class Quat
         public T LengthSquared() => Vec4.LengthSquared(q.Vec4());
 
         [MethodImpl(AggressiveInlining)]
-        public Quat<T> Normalize() => Vec4.Normalize(q.Vec4()).Quat();
+        public Quat<T> Normalize() => Vec4.Normal(q.Vec4()).Quat();
 
         [MethodImpl(AggressiveInlining)]
         public Quat<T> Conjugate()
@@ -121,7 +121,7 @@ public static class Quat
                 ? Vec4.Lerp(av, bv, am)
                 : Vec4.Lerp(av, -bv, am);
 
-            return Vec4.Normalize(v).Quat();
+            return Vec4.Normal(v).Quat();
         }
 
         [MethodImpl(AggressiveInlining)]
@@ -202,7 +202,7 @@ public static class Quat
                        (m.X.Y - m.Y.Z) * c);
         }
 
-        [Obsolete("any way to vectorize?")]
+        [Obsolete("vectorize")]
         [MethodImpl(AggressiveInlining)]
         public static Quat<T> YawPitchRoll(T yaw, T pitch, T roll)
         {
@@ -230,8 +230,12 @@ public static class Quat
 
         [MethodImpl(AggressiveInlining)]
         public Quat<T> Inverse() => Inverse(q, T.BitIncrement(T.One) - T.One);
+    }
 
+    extension<T>(Quat<T> a)
+        where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>
+    {
         [MethodImpl(AggressiveInlining)]
-        public Quat<T> Slerp(Quat<T> other, T am) => Slerp(q, other, am, T.BitDecrement(T.One));
+        public Quat<T> Slerp(Quat<T> b, T am) => Slerp(a, b, am, T.BitDecrement(T.One));
     }
 }

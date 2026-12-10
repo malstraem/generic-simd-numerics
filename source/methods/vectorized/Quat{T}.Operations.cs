@@ -1,10 +1,8 @@
 namespace System.Numerics;
 
-// calls in right cases
-// 128 and 256 ways are combined into one
 public partial struct Quat<T>
 {
-    private static readonly Vec4<T>
+    private static Vec4<T> // `readonly` modifier is implied, but it curiously does affect the JIT compiler’s ability to move out of loops
         inv1 = new(+T.One, -T.One, +T.One, -T.One),
         inv2 = new(+T.One, +T.One, -T.One, -T.One),
         inv3 = new(-T.One, +T.One, +T.One, -T.One),
@@ -71,6 +69,6 @@ public partial struct Quat<T>
             ).Vec4();
         }
 #pragma warning restore IDE0045
-        return a.Estimate(Vec4<T>.One - am, cond * am).Normalize().Quat();
+        return a.Estimate(Vec4<T>.One - am, cond * am).Normal().Quat();
     }
 }

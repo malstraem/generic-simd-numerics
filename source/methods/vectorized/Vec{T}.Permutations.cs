@@ -23,18 +23,17 @@ public partial struct Vec2<T>
     }
 }
 
-public partial struct Vec3<T>
+// not optimal asm
+/*public partial struct Vec3<T>
 {
     public Vec3<T> XZY
     {
         [MethodImpl(AggressiveInlining)]
         get
         {
-            if (Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
-            {
-                if (SizeOf<T>() == 4)
-                    return this.As128().Permute32(0, 2, 1, 3).Vec3();
-            }
+            if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+                return this.As128().Permute32(0, 2, 1, 3).Vec3();
+
             return new(X, Z, Y);
         }
     }
@@ -44,11 +43,9 @@ public partial struct Vec3<T>
         [MethodImpl(AggressiveInlining)]
         get
         {
-            if (Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
-            {
-                if (SizeOf<T>() == 4)
-                    return this.As128().Permute32(1, 0, 3, 2).Vec3();
-            }
+            if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+                return this.As128().Permute32(1, 0, 3, 2).Vec3();
+
             return new(Y, X, Z);
         }
     }
@@ -58,11 +55,9 @@ public partial struct Vec3<T>
         [MethodImpl(AggressiveInlining)]
         get
         {
-            if (Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
-            {
-                if (SizeOf<T>() == 4)
-                    return this.As128().Permute32(1, 2, 0, 3).Vec3();
-            }
+            if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+                return this.As128().Permute32(1, 2, 0, 3).Vec3();
+
             return new(Y, Z, X);
         }
     }
@@ -72,11 +67,9 @@ public partial struct Vec3<T>
         [MethodImpl(AggressiveInlining)]
         get
         {
-            if (Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
-            {
-                if (SizeOf<T>() == 4)
-                    return this.As128().Permute32(2, 0, 1, 3).Vec3();
-            }
+            if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+                return this.As128().Permute32(2, 0, 1, 3).Vec3();
+
             return new(Z, X, Y);
         }
     }
@@ -86,15 +79,13 @@ public partial struct Vec3<T>
         [MethodImpl(AggressiveInlining)]
         get
         {
-            if (Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
-            {
-                if (SizeOf<T>() == 4)
-                    return this.As128().Permute32(2, 1, 0, 3).Vec3();
-            }
+            if (SizeOf<T>() == 4 && Vector128<T>.IsSupported && Vector128.IsHardwareAccelerated)
+                return this.As128().Permute32(2, 1, 0, 3).Vec3();
+
             return new(Z, Y, X);
         }
     }
-}
+}*/
 
 public partial struct Vec4<T>
 {
@@ -228,7 +219,7 @@ public partial struct Vec4<T>
     }
 
     /**<summary>
-    Constructs vector <c>XYXY</c> taking <para>X, Y</para> scalars from both vectors.
+    Constructs <c>XYXY</c> vector taking <para>X, Y</para> scalars from both vectors.
     </summary>*/
     [MethodImpl(AggressiveInlining)]
     internal Vec4<T> XY(Vec4<T> v)
@@ -423,7 +414,7 @@ public partial struct Vec4<T>
     }
 
     /**<summary>
-    Constructs vector <c>ZWZW</c> taking <para>Z, W</para> scalars from both vectors.
+    Constructs <c>ZWZW</c> vector taking <para>Z, W</para> scalars from both vectors.
     </summary>*/
     [MethodImpl(AggressiveInlining)]
     internal Vec4<T> ZW(Vec4<T> v)

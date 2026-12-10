@@ -85,7 +85,7 @@ public class StressVector3 : BaseBench<float>
     }
 
     [Benchmark]
-    public void Root()
+    public void Sqrt()
     {
         for (int i = 0; i < Count; i++)
             @out[i] = Vector3.SquareRoot(vecs[i]);
@@ -106,7 +106,7 @@ public class StressVector3 : BaseBench<float>
     }
 
     [Benchmark]
-    public void Normalize()
+    public void Normal()
     {
         for (int i = 0; i < Count; i++)
             @out[i] = Vector3.Normalize(vecs[i]);

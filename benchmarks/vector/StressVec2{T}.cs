@@ -46,10 +46,10 @@ public class StressVec2<T> : StressVec2I<T>
     where T : unmanaged, INumber<T>, ISignedNumber<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
 {
     [Benchmark]
-    public void Root()
+    public void Sqrt()
     {
         for (int i = 0; i < Count; i++)
-            @out[i] = vecs[i].SquareRoot();
+            @out[i] = vecs[i].Sqrt();
     }
 
     [Benchmark]
@@ -67,10 +67,10 @@ public class StressVec2<T> : StressVec2I<T>
     }
 
     [Benchmark]
-    public void Normalize()
+    public void Normal()
     {
         for (int i = 0; i < Count; i++)
-            @out[i] = vecs[i].Normalize();
+            @out[i] = vecs[i].Normal();
     }
 
     [Benchmark]
@@ -88,7 +88,7 @@ public class StressVec2<T> : StressVec2I<T>
     }
 }
 
-[GenericTypeArguments(typeof(short))]
+//[GenericTypeArguments(typeof(short))]
 [GenericTypeArguments(typeof(int))]
 [GenericTypeArguments(typeof(long))]
 public class StressVec2I<T> : StressVec2UI<T>

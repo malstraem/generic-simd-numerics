@@ -98,9 +98,9 @@ public abstract class Vec2Root<T> : Vec2Base<T>
     }
 
     [Test, DisplayName("norm")]
-    public async Task Normalize()
+    public async Task Normal()
     {
-        var normal = a.Normalize();
+        var normal = a.Normal();
 
         var expected = Vector2D.Normalize(a.Silk()).Vec2();
 
@@ -110,7 +110,7 @@ public abstract class Vec2Root<T> : Vec2Base<T>
     [Test, DisplayName("sqrt")]
     public async Task SquareRoot()
     {
-        var root = a.SquareRoot();
+        var root = a.Sqrt();
 
         var expected = Vector2D.SquareRoot(a.Silk()).Vec2();
 

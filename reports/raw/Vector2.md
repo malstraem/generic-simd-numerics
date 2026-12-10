@@ -17,10 +17,10 @@ AMD Ryzen 9 7900X 4.69GHz, 1 CPU, 24 logical and 12 physical cores
 | DistanceSquared |  34.30 μs | 0.061 μs | 0.057 μs |      87 B |
 | Cross           |  34.31 μs | 0.046 μs | 0.043 μs |      89 B |
 | Abs             |  18.82 μs | 0.013 μs | 0.012 μs |      72 B |
-| Root            |  89.66 μs | 0.050 μs | 0.047 μs |      61 B |
+| Sqrt            |  89.66 μs | 0.050 μs | 0.047 μs |      61 B |
 | Length          |  89.28 μs | 0.115 μs | 0.096 μs |      74 B |
 | Distance        |  91.28 μs | 0.053 μs | 0.050 μs |      91 B |
-| Normalize       | 147.70 μs | 0.142 μs | 0.133 μs |      79 B |
+| Normal          | 147.70 μs | 0.142 μs | 0.133 μs |      79 B |
 | Sin             | 531.21 μs | 0.253 μs | 0.225 μs |     734 B |
 | Cos             | 531.51 μs | 0.486 μs | 0.455 μs |     734 B |
 
@@ -251,7 +251,7 @@ M00_L00:
 ```
 
 ```assembly
-; System.Numerics.Bench.StressVector2.Root()
+; System.Numerics.Bench.StressVector2.Sqrt()
        mov       rax,1C0A7000BE0
        mov       rax,[rax]
        mov       rcx,1C0A7000BE8
@@ -318,7 +318,7 @@ M00_L00:
 ```
 
 ```assembly
-; System.Numerics.Bench.StressVector2.Normalize()
+; System.Numerics.Bench.StressVector2.Normal()
        mov       rax,19FEF400BE0
        mov       rax,[rax]
        mov       rcx,19FEF400BE8
