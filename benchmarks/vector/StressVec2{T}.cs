@@ -1,14 +1,57 @@
-using System.Runtime.Intrinsics;
-
 using BenchmarkDotNet.Attributes;
 
 namespace System.Numerics.Bench;
 
+[GenericTypeArguments(typeof(int), typeof(float))]
+[GenericTypeArguments(typeof(int), typeof(double))]
+[GenericTypeArguments(typeof(float), typeof(double))]
+public class StressConversionVec2<T1, T2> : BaseBench<T1>
+    where T1 : unmanaged, INumber<T1>
+    where T2 : unmanaged, INumber<T2>
+{
+    private static readonly Vec2<T1>[] vecs = new Vec2<T1>[Count];
+
+    private static readonly Vec2<T2>[] converted = new Vec2<T2>[Count];
+
+    public StressConversionVec2()
+    {
+        var t1 = Vec2<T1>.Gen(T1.One);
+        var t2 = t1.As<T2>();
+
+        for (int i = 0; i < Count; i++)
+        {
+            vecs[i] = t1;
+            converted[i] = t2;
+        }
+    }
+
+    [Benchmark]
+    public void Convert()
+    {
+        for (int i = 0; i < Count; i++)
+            converted[i] = vecs[i].As<T2>();
+    }
+
+    [Benchmark]
+    public void Back()
+    {
+        for (int i = 0; i < Count; i++)
+            vecs[i] = converted[i].As<T1>();
+    }
+}
+
 [GenericTypeArguments(typeof(float))]
 [GenericTypeArguments(typeof(double))]
-public class StressVec2<T> : StressSignedVec2<T>
+public class StressVec2<T> : StressVec2I<T>
     where T : unmanaged, INumber<T>, ISignedNumber<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
 {
+    [Benchmark]
+    public void Sqrt()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = vecs[i].Sqrt();
+    }
+
     [Benchmark]
     public void Length()
     {
@@ -24,10 +67,10 @@ public class StressVec2<T> : StressSignedVec2<T>
     }
 
     [Benchmark]
-    public void Normalize()
+    public void Normal()
     {
         for (int i = 0; i < Count; i++)
-            @out[i] = vecs[i].Normalize();
+            @out[i] = vecs[i].Normal();
     }
 
     [Benchmark]
@@ -45,14 +88,10 @@ public class StressVec2<T> : StressSignedVec2<T>
     }
 }
 
-[GenericTypeArguments(typeof(byte))]
-[GenericTypeArguments(typeof(short))]
+//[GenericTypeArguments(typeof(short))]
 [GenericTypeArguments(typeof(int))]
 [GenericTypeArguments(typeof(long))]
-public class StressVec2I<T> : BaseStressVec2<T>
-    where T : unmanaged, INumber<T>;
-
-public abstract class StressSignedVec2<T> : BaseStressVec2<T>
+public class StressVec2I<T> : StressVec2UI<T>
     where T : unmanaged, INumber<T>, ISignedNumber<T>
 {
     [Benchmark]
@@ -63,16 +102,16 @@ public abstract class StressSignedVec2<T> : BaseStressVec2<T>
     }
 }
 
-public abstract class BaseStressVec2<T> : BaseBench<T>
+//[GenericTypeArguments(typeof(byte))]
+//[GenericTypeArguments(typeof(ushort))]
+//[GenericTypeArguments(typeof(uint))]
+//[GenericTypeArguments(typeof(ulong))]
+public class StressVec2UI<T> : BaseBench<T>
     where T : unmanaged, INumber<T>
 {
-    protected static readonly Vec2<T>[] vecs = new Vec2<T>[Count],
-                                        @out = new Vec2<T>[Count];
+    protected static readonly Vec2<T>[] vecs = new Vec2<T>[Count], @out = new Vec2<T>[Count];
 
-    protected static readonly Vector128<T>[] vecs128 = new Vector128<T>[Count],
-                                             @out128 = new Vector128<T>[Count];
-
-    public BaseStressVec2()
+    public StressVec2UI()
     {
         var v = Vec2<T>.Gen(T.One);
 
@@ -134,5 +173,12 @@ public abstract class BaseStressVec2<T> : BaseBench<T>
     {
         for (int i = 0; i < Count - 1; i++)
             nums[i] = vecs[i].DistanceSquared(vecs[i + 1]);
+    }
+
+    [Benchmark]
+    public void Cross()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            nums[i] = vecs[i].Cross(vecs[i + 1]);
     }
 }

@@ -11,9 +11,9 @@ public class StressConversionMatrix4X4<T1, T2> : BaseBench<T1>
     where T1 : unmanaged, INumber<T1>
     where T2 : unmanaged, INumber<T2>
 {
-    private readonly Matrix4X4<T1>[] mats = new Matrix4X4<T1>[Count];
+    private static readonly Matrix4X4<T1>[] mats = new Matrix4X4<T1>[Count];
 
-    private readonly Matrix4X4<T2>[] converted = new Matrix4X4<T2>[Count];
+    private static readonly Matrix4X4<T2>[] converted = new Matrix4X4<T2>[Count];
 
     public StressConversionMatrix4X4()
     {
@@ -44,15 +44,14 @@ public class StressConversionMatrix4X4<T1, T2> : BaseBench<T1>
 
 [GenericTypeArguments(typeof(float))]
 [GenericTypeArguments(typeof(double))]
-public class StressMatrix4X4WithQuaternion<T> : BaseStressMatrix4X4<T>
+public class StressMatrix4X4WithQuaternion<T> : StressMatrix4X4I<T>
     where T : unmanaged, IFloatingPoint<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
 {
-    private readonly Vector3D<T>[] scales = new Vector3D<T>[Count],
-                                   positions = new Vector3D<T>[Count];
+    private static readonly Quaternion<T>[] quats = new Quaternion<T>[Count];
 
-    private readonly Quaternion<T>[] quats = new Quaternion<T>[Count];
+    private static readonly Matrix4X4<T>[] inverts = new Matrix4X4<T>[Count];
 
-    private readonly Matrix4X4<T>[] inverts = new Matrix4X4<T>[Count];
+    private static readonly Vector3D<T>[] scales = new Vector3D<T>[Count], posits = new Vector3D<T>[Count];
 
     public StressMatrix4X4WithQuaternion()
     {
@@ -70,7 +69,7 @@ public class StressMatrix4X4WithQuaternion<T> : BaseStressMatrix4X4<T>
         {
             quats[i] = q;
             scales[i] = v;
-            positions[i] = v;
+            posits[i] = v;
             inverts[i] = invert;
         }
     }
@@ -79,7 +78,7 @@ public class StressMatrix4X4WithQuaternion<T> : BaseStressMatrix4X4<T>
     public void Invert()
     {
         for (int i = 0; i < Count; i++)
-            _ = Matrix4X4.Invert(mats[i], out @out[i]);
+            _ = Matrix4X4.Invert(inverts[i], out @out[i]);
     }
 
     [Benchmark]
@@ -100,7 +99,7 @@ public class StressMatrix4X4WithQuaternion<T> : BaseStressMatrix4X4<T>
     public void Affine()
     {
         for (int i = 0; i < Count; i++)
-            @out[i] = Matrix4X4.Transform(Matrix4X4.CreateScale(scales[i]), quats[i]) * Matrix4X4.CreateTranslation(positions[i]);
+            @out[i] = Matrix4X4.Transform(Matrix4X4.CreateScale(scales[i]), quats[i]) * Matrix4X4.CreateTranslation(posits[i]);
 
         // Matrix4X4.CreateFromQuaternion * Matrix4X4.CreateScale * Matrix4X4.CreateTranslation more slower, so this is a tiny trick
     }
@@ -110,16 +109,12 @@ public class StressMatrix4X4WithQuaternion<T> : BaseStressMatrix4X4<T>
 [GenericTypeArguments(typeof(short))]
 [GenericTypeArguments(typeof(int))]
 [GenericTypeArguments(typeof(long))]
-public class StressMatrix4X4<T> : BaseStressMatrix4X4<T>
-    where T : unmanaged, INumber<T>;
-
-public abstract class BaseStressMatrix4X4<T> : BaseBench<T>
+public class StressMatrix4X4I<T> : BaseBench<T>
     where T : unmanaged, INumber<T>
 {
-    protected readonly Matrix4X4<T>[] mats = new Matrix4X4<T>[Count],
-                                      @out = new Matrix4X4<T>[Count];
+    protected static readonly Matrix4X4<T>[] mats = new Matrix4X4<T>[Count], @out = new Matrix4X4<T>[Count];
 
-    public BaseStressMatrix4X4()
+    public StressMatrix4X4I()
     {
         var m = Mat44<T>.Gen(T.One).Silk();
 
@@ -153,5 +148,12 @@ public abstract class BaseStressMatrix4X4<T> : BaseBench<T>
     {
         for (int i = 0; i < Count; i++)
             @out[i] = Matrix4X4.Transpose(mats[i]);
+    }
+
+    [Benchmark]
+    public void Determinant()
+    {
+        for (int i = 0; i < Count; i++)
+            nums[i] = mats[i].GetDeterminant();
     }
 }

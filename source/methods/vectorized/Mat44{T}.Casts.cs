@@ -7,7 +7,7 @@ namespace System.Numerics;
 public partial struct Mat44<T>
 {
     [MethodImpl(AggressiveInlining)]
-    internal static Mat44<T2> ByRows<T2>(Mat44<T> m)
+    internal static Mat44<T2> ConvertByRows<T2>(Mat44<T> m)
         where T2 : unmanaged, INumber<T2>
     {
         Mat44<T2> c;
@@ -65,7 +65,7 @@ public partial struct Mat44<T>
             }
             // another type cases
         }
-        return ByRows<T2>(m);
+        return ConvertByRows<T2>(m);
     }
 
     [MethodImpl(AggressiveInlining)]
@@ -100,6 +100,6 @@ public partial struct Mat44<T>
             }
             // another type cases
         }
-        return ByRows<T2>(m);
+        return ConvertByRows<T2>(m);
     }
 }

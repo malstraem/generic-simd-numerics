@@ -6,6 +6,32 @@ namespace System.Numerics.Vec3Tests;
     1) random generation with saving/formatting
     2) provide more edge cases with better way */
 
+[GenerateGenericTest(typeof(int), typeof(float))]
+[GenerateGenericTest(typeof(int), typeof(double))]
+[GenerateGenericTest(typeof(float), typeof(double))]
+public class Vec3Conversion<T1, T2>
+    where T1 : unmanaged, INumber<T1>
+    where T2 : unmanaged, INumber<T2>
+{
+    protected readonly Vec3<T1> v = Vec3<T1>.Gen(T1.One + T1.One);
+
+    [Test]
+    public async Task Convert()
+    {
+        var converted = v.As<T2>();
+
+        var expected = v.Silk().As<T2>().Vec3();
+
+        await Assert.That(converted).IsEqualTo(expected);
+
+        var reverse = converted.As<T1>();
+
+        var reverseExpected = converted.Silk().As<T1>().Vec3();
+
+        await Assert.That(reverse).IsEqualTo(reverseExpected);
+    }
+}
+
 [InheritsTests]
 public class Vec3f32 : Vec3Root<float>;
 
@@ -37,6 +63,51 @@ public class Vec3i64 : Vec3Signed<long>;
 public class Vec3ui64 : Vec3Base<ulong>;
 
 [InheritsTests]
+public abstract class Vec3Root<T> : Vec3Base<T>
+    where T : unmanaged, INumber<T>, IRootFunctions<T>
+{
+    [Test, DisplayName("len")]
+    public async Task Length()
+    {
+        var length = a.Length();
+
+        var expected = a.Silk().Length;
+
+        await Assert.That(length).IsEqualTo(expected);
+    }
+
+    [Test, DisplayName("dist")]
+    public async Task Distance()
+    {
+        var distance = a.Distance(b);
+
+        var expected = Vector3D.Distance(a.Silk(), b.Silk());
+
+        await Assert.That(distance).IsEqualTo(expected);
+    }
+
+    [Test, DisplayName("norm")]
+    public async Task Normal()
+    {
+        var normal = a.Normal();
+
+        var expected = Vector3D.Normalize(a.Silk()).Vec3();
+
+        await Assert.That(normal).IsEqualTo(expected);
+    }
+
+    [Test, DisplayName("sqrt")]
+    public async Task SquareRoot()
+    {
+        var root = a.Sqrt();
+
+        var expected = Vector3D.SquareRoot(a.Silk()).Vec3();
+
+        await Assert.That(root).IsEqualTo(expected);
+    }
+}
+
+[InheritsTests]
 public abstract class Vec3Signed<T> : Vec3Base<T>
     where T : unmanaged, INumber<T>, ISignedNumber<T>
 {
@@ -53,63 +124,14 @@ public abstract class Vec3Signed<T> : Vec3Base<T>
     }
 }
 
-[InheritsTests]
-public abstract class Vec3Root<T> : Vec3Base<T>
-    where T : unmanaged, INumber<T>, IRootFunctions<T>
-{
-    [Test, DisplayName("len")]
-    public async Task Length()
-    {
-        var length = a.Length();
-
-        var expected = a.Silk().Length;
-
-        await Assert.That(length).IsEqualTo(Vec3.Length(a));
-        await Assert.That(length).IsEqualTo(expected);
-    }
-
-    [Test, DisplayName("dist")]
-    public async Task Distance()
-    {
-        var distance = a.Distance(b);
-
-        var expected = Vector3D.Distance(a.Silk(), b.Silk());
-
-        await Assert.That(distance).IsEqualTo(expected);
-        await Assert.That(distance).IsEqualTo(Vec3.Distance(a, b));
-    }
-
-    [Test, DisplayName("norm")]
-    public async Task Normalize()
-    {
-        var normal = a.Normalize();
-
-        var expected = Vector3D.Normalize(a.Silk()).Vec3();
-
-        await Assert.That(normal).IsEqualTo(expected);
-        await Assert.That(normal).IsEqualTo(Vec3.Normalize(a));
-    }
-
-    [Test, DisplayName("sqrt")]
-    public async Task SquareRoot()
-    {
-        var root = a.SquareRoot();
-
-        var expected = Vector3D.SquareRoot(a.Silk()).Vec3();
-
-        await Assert.That(root).IsEqualTo(expected);
-        await Assert.That(root).IsEqualTo(Vec3.SquareRoot(a));
-    }
-}
-
 public abstract class Vec3Base<T>
     where T : unmanaged, INumber<T>
 {
-    protected static readonly Vec3<T>
-       a = Vec3<T>.Gen(T.One + T.One),
-       b = Vec3<T>.Gen(T.One),
+    protected readonly Vec3<T>
+       a = Vec3<T>.Gen(T.One),
+       b = Vec3<T>.Gen(T.One + T.One),
        min = Vec3<T>.Gen(-T.One),
-       max = a;
+       max = Vec3<T>.Gen(T.One);
 
     [Test, DisplayName("a + b")]
     public async Task Add()
@@ -119,7 +141,6 @@ public abstract class Vec3Base<T>
         var expected = (a.Silk() + b.Silk()).Vec3();
 
         await Assert.That(add).IsEqualTo(expected);
-        await Assert.That(add).IsEqualTo(Vec3.Add(a, b));
     }
 
     [Test, DisplayName("a - b")]
@@ -130,7 +151,6 @@ public abstract class Vec3Base<T>
         var expected = (a.Silk() - b.Silk()).Vec3();
 
         await Assert.That(sub).IsEqualTo(expected);
-        await Assert.That(sub).IsEqualTo(Vec3.Subtract(a, b));
     }
 
     [Test, DisplayName("a × b")]
@@ -141,29 +161,26 @@ public abstract class Vec3Base<T>
         var expected = Vector3D.Dot(a.Silk(), b.Silk());
 
         await Assert.That(dot).IsEqualTo(expected);
-        await Assert.That(dot).IsEqualTo(Vec3.Dot(a, b));
     }
 
     [Test, DisplayName("a × b (element wise)")]
-    public async Task MultiplyWise()
+    public async Task Multiply()
     {
         var mul = a * b;
 
         var expected = (a.Silk() * b.Silk()).Vec3();
 
         await Assert.That(mul).IsEqualTo(expected);
-        await Assert.That(mul).IsEqualTo(Vec3.Multiply(a, b));
     }
 
     [Test, DisplayName("a / b (element wise)")]
-    public async Task DivideWise()
+    public async Task Divide()
     {
         var div = a / b;
 
         var expected = (a.Silk() / b.Silk()).Vec3();
 
         await Assert.That(div).IsEqualTo(expected);
-        await Assert.That(div).IsEqualTo(Vec3.Divide(a, b));
     }
 
     [Test, DisplayName("sum")]
@@ -174,7 +191,6 @@ public abstract class Vec3Base<T>
         var expected = a.X + a.Y + a.Z;
 
         await Assert.That(sum).IsEqualTo(expected);
-        await Assert.That(sum).IsEqualTo(Vec3.Sum(a));
     }
 
     [Test, DisplayName("min")]
@@ -185,14 +201,12 @@ public abstract class Vec3Base<T>
         var expected = Vector3D.Min(min.Silk(), max.Silk()).Vec3();
 
         await Assert.That(m).IsEqualTo(expected);
-        await Assert.That(m).IsEqualTo(Vec3.Min(min, max));
 
         m = max.Min(min);
 
         expected = Vector3D.Min(max.Silk(), min.Silk()).Vec3();
 
         await Assert.That(m).IsEqualTo(expected);
-        await Assert.That(m).IsEqualTo(Vec3.Min(max, min));
     }
 
     [Test, DisplayName("max")]
@@ -203,14 +217,12 @@ public abstract class Vec3Base<T>
         var expected = Vector3D.Max(min.Silk(), max.Silk()).Vec3();
 
         await Assert.That(m).IsEqualTo(expected);
-        await Assert.That(m).IsEqualTo(Vec3.Max(min, max));
 
         m = max.Max(min);
 
         expected = Vector3D.Max(max.Silk(), min.Silk()).Vec3();
 
         await Assert.That(m).IsEqualTo(expected);
-        await Assert.That(m).IsEqualTo(Vec3.Max(max, min));
     }
 
     [Test, DisplayName("clamp")]
@@ -221,7 +233,6 @@ public abstract class Vec3Base<T>
         var expected = Vector3D.Clamp(a.Silk(), min.Silk(), max.Silk()).Vec3();
 
         await Assert.That(clamp).IsEqualTo(expected);
-        await Assert.That(clamp).IsEqualTo(Vec3.Clamp(a, min, max));
     }
 
     [Test, DisplayName("lerp")]
@@ -234,7 +245,6 @@ public abstract class Vec3Base<T>
         var expected = Vector3D.Lerp(a.Silk(), b.Silk(), amount).Vec3();
 
         await Assert.That(lerp).IsEqualTo(expected);
-        await Assert.That(lerp).IsEqualTo(Vec3.Lerp(a, b, amount));
     }
 
     [Test, DisplayName("cross")]
@@ -245,7 +255,6 @@ public abstract class Vec3Base<T>
         var expected = Vector3D.Cross(a.Silk(), b.Silk()).Vec3();
 
         await Assert.That(cross).IsEqualTo(expected);
-        await Assert.That(cross).IsEqualTo(Vec3.Cross(a, b));
     }
 
     [Test, DisplayName("len²")]
@@ -256,7 +265,6 @@ public abstract class Vec3Base<T>
         var expected = a.Silk().LengthSquared;
 
         await Assert.That(length).IsEqualTo(expected);
-        await Assert.That(length).IsEqualTo(Vec3.LengthSquared(a));
     }
 
     [Test, DisplayName("dist²")]
@@ -267,6 +275,5 @@ public abstract class Vec3Base<T>
         var expected = Vector3D.DistanceSquared(a.Silk(), b.Silk());
 
         await Assert.That(distance).IsEqualTo(expected);
-        await Assert.That(distance).IsEqualTo(Vec3.DistanceSquared(a, b));
     }
 }

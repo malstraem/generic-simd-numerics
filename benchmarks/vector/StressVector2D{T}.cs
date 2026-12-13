@@ -4,11 +4,56 @@ using Silk.NET.Maths;
 
 namespace System.Numerics.Bench;
 
+[GenericTypeArguments(typeof(int), typeof(float))]
+[GenericTypeArguments(typeof(int), typeof(double))]
+[GenericTypeArguments(typeof(float), typeof(double))]
+public class StressConversionVector2D<T1, T2> : BaseBench<T1>
+    where T1 : unmanaged, INumber<T1>
+    where T2 : unmanaged, INumber<T2>
+{
+    private static readonly Vector2D<T1>[] vecs = new Vector2D<T1>[Count];
+
+    private static readonly Vector2D<T2>[] converted = new Vector2D<T2>[Count];
+
+    public StressConversionVector2D()
+    {
+        var t1 = Vec2<T1>.Gen(T1.One).Silk();
+        var t2 = t1.As<T2>();
+
+        for (int i = 0; i < Count; i++)
+        {
+            vecs[i] = t1;
+            converted[i] = t2;
+        }
+    }
+
+    [Benchmark]
+    public void Convert()
+    {
+        for (int i = 0; i < Count; i++)
+            converted[i] = vecs[i].As<T2>();
+    }
+
+    [Benchmark]
+    public void Back()
+    {
+        for (int i = 0; i < Count; i++)
+            vecs[i] = converted[i].As<T1>();
+    }
+}
+
 [GenericTypeArguments(typeof(float))]
 [GenericTypeArguments(typeof(double))]
-public class StressVector2D<T> : BaseStressVector2D<T>
-    where T : unmanaged, INumber<T>
+public class StressVector2D<T> : StressVector2DI<T>
+    where T : unmanaged, INumber<T>, ISignedNumber<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
 {
+    [Benchmark]
+    public void Sqrt()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = Vector2D.SquareRoot(vecs[i]);
+    }
+
     [Benchmark]
     public void Length()
     {
@@ -24,27 +69,37 @@ public class StressVector2D<T> : BaseStressVector2D<T>
     }
 
     [Benchmark]
-    public void Normalize()
+    public void Normal()
     {
         for (int i = 0; i < Count; i++)
             @out[i] = Vector2D.Normalize(vecs[i]);
     }
 }
 
-[GenericTypeArguments(typeof(byte))]
-[GenericTypeArguments(typeof(short))]
+//[GenericTypeArguments(typeof(short))]
 [GenericTypeArguments(typeof(int))]
 [GenericTypeArguments(typeof(long))]
-public class StressVector2DI<T> : BaseStressVector2D<T>
-    where T : unmanaged, INumber<T>;
+public class StressVector2DI<T> : StressVector2DUI<T>
+    where T : unmanaged, INumber<T>, ISignedNumber<T>
+{
+    [Benchmark]
+    public void Abs()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = Vector2D.Abs(vecs[i]);
+    }
+}
 
-public abstract class BaseStressVector2D<T> : BaseBench<T>
+//[GenericTypeArguments(typeof(byte))]
+//[GenericTypeArguments(typeof(ushort))]
+//[GenericTypeArguments(typeof(uint))]
+//[GenericTypeArguments(typeof(ulong))]
+public class StressVector2DUI<T> : BaseBench<T>
     where T : unmanaged, INumber<T>
 {
-    protected static readonly Vector2D<T>[] vecs = new Vector2D<T>[Count],
-                                            @out = new Vector2D<T>[Count];
+    protected static readonly Vector2D<T>[] vecs = new Vector2D<T>[Count], @out = new Vector2D<T>[Count];
 
-    public BaseStressVector2D()
+    public StressVector2DUI()
     {
         var v = Vec2<T>.Gen(T.One).Silk();
 
@@ -78,13 +133,6 @@ public abstract class BaseStressVector2D<T> : BaseBench<T>
     {
         for (int i = 0; i < Count - 1; i++)
             @out[i] = vecs[i] / vecs[i + 1];
-    }
-
-    [Benchmark]
-    public void Abs()
-    {
-        for (int i = 0; i < Count; i++)
-            @out[i] = Vector2D.Abs(vecs[i]);
     }
 
     [Benchmark]

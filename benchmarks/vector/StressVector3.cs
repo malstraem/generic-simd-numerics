@@ -4,8 +4,7 @@ namespace System.Numerics.Bench;
 
 public class StressVector3 : BaseBench<float>
 {
-    private static readonly Vector3[] vecs = new Vector3[Count],
-                                      @out = new Vector3[Count];
+    private static readonly Vector3[] vecs = new Vector3[Count], @out = new Vector3[Count];
 
     public StressVector3()
     {
@@ -44,13 +43,6 @@ public class StressVector3 : BaseBench<float>
     }
 
     [Benchmark]
-    public void Abs()
-    {
-        for (int i = 0; i < Count; i++)
-            @out[i] = Vector3.Abs(vecs[i]);
-    }
-
-    [Benchmark]
     public void Sum()
     {
         for (int i = 0; i < Count; i++)
@@ -79,6 +71,27 @@ public class StressVector3 : BaseBench<float>
     }
 
     [Benchmark]
+    public void Cross()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            @out[i] = Vector3.Cross(vecs[i], vecs[i + 1]);
+    }
+
+    [Benchmark]
+    public void Abs()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = Vector3.Abs(vecs[i]);
+    }
+
+    [Benchmark]
+    public void Sqrt()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = Vector3.SquareRoot(vecs[i]);
+    }
+
+    [Benchmark]
     public void Length()
     {
         for (int i = 0; i < Count; i++)
@@ -93,7 +106,7 @@ public class StressVector3 : BaseBench<float>
     }
 
     [Benchmark]
-    public void Normalize()
+    public void Normal()
     {
         for (int i = 0; i < Count; i++)
             @out[i] = Vector3.Normalize(vecs[i]);

@@ -1,23 +1,13 @@
 namespace System.Numerics;
 
-// calls in right cases
-// 128 and 256 ways are combined into one
 public partial struct Quat<T>
 {
-    private static readonly Vec4<T>
-    inv1 = new(+T.One, -T.One, +T.One, -T.One),
-    inv2 = new(+T.One, +T.One, -T.One, -T.One),
-    inv3 = new(-T.One, +T.One, +T.One, -T.One),
+    private static Vec4<T> // `readonly` modifier is implied, but it curiously does affect the JIT compiler’s ability to move out of loops
+        inv1 = new(+T.One, -T.One, +T.One, -T.One),
+        inv2 = new(+T.One, +T.One, -T.One, -T.One),
+        inv3 = new(-T.One, +T.One, +T.One, -T.One),
 
-    conjugate = new(-T.One, -T.One, -T.One, +T.One),
-
-    inverseEpsilon = typeof(T) == typeof(float)
-        ? new Vec4<T>(T.CreateChecked(MathF.BitIncrement(1f) - 1f)) // bit increment should be generalized
-        : new Vec4<T>(T.CreateChecked(Math.BitIncrement(1d) - 1d));
-
-    internal static readonly T slerpEpsilon = typeof(T) == typeof(float)
-        ? T.CreateChecked(MathF.BitIncrement(1f) - 1f)
-        : T.CreateChecked(Math.BitIncrement(1d) - 1d);
+        conjugate = new(-T.One, -T.One, -T.One, +T.One);
 
     [MethodImpl(AggressiveInlining)]
     internal static Quat<T> Conjugate(Quat<T> q) => (q.Vec4() * conjugate).Quat();
@@ -29,13 +19,13 @@ public partial struct Quat<T>
 
         a.Vec4().Broadcast(out var x, out var y, out var z, out var w);
 
-        x *= q.WZYX(); y *= q.ZWXY(); z *= q.YXWZ();
+        x *= q.WZYX; y *= q.ZWXY; z *= q.YXWZ;
 
         return inv3.Estimate(z, inv2.Estimate(y, inv1.Estimate(x, q *= w))).Quat();
     }
 
     [MethodImpl(AggressiveInlining)]
-    public static Quat<T> Inverse(Vec4<T> conjugate, T lengthSquared)
+    internal static Quat<T> Inverse(Vec4<T> conjugate, T lengthSquared, T eps)
     {
         if (SizeOf<T>() == 4)
         {
@@ -43,7 +33,7 @@ public partial struct Quat<T>
 
             return Vector128.AndNot(
                 conjugate.As128() / v,
-                Vector128.LessThanOrEqual(v, inverseEpsilon.As128())).Quat();
+                Vector128.LessThanOrEqual(v, Vector128.Create(eps))).Vec4().Quat();
         }
         else
         {
@@ -51,7 +41,7 @@ public partial struct Quat<T>
 
             return Vector256.AndNot(
                 conjugate.As256() / v,
-                Vector256.LessThanOrEqual(v, inverseEpsilon.As256())).Quat();
+                Vector256.LessThanOrEqual(v, Vector256.Create(eps))).Vec4().Quat();
         }
     }
 
@@ -79,6 +69,6 @@ public partial struct Quat<T>
             ).Vec4();
         }
 #pragma warning restore IDE0045
-        return a.Estimate(Vec4<T>.One - am, cond * am).Normalize().Quat();
+        return a.Estimate(Vec4<T>.One - am, cond * am).Normal().Quat();
     }
 }

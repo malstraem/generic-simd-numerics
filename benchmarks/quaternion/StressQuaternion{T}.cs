@@ -9,8 +9,7 @@ namespace System.Numerics.Bench;
 public class StressQuaternion<T> : BaseBench<T>
     where T : unmanaged, IFloatingPoint<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
 {
-    private readonly Quaternion<T>[] quats = new Quaternion<T>[Count],
-                                     @out = new Quaternion<T>[Count];
+    private static readonly Quaternion<T>[] quats = new Quaternion<T>[Count], @out = new Quaternion<T>[Count];
 
     public StressQuaternion()
     {
@@ -59,13 +58,13 @@ public class StressQuaternion<T> : BaseBench<T>
     public void Lerp()
     {
         for (int i = 0; i < Count - 1; i++)
-            @out[i] = Quaternion<T>.Lerp(quats[i], quats[i + 1], T.One);
+            @out[i] = Quaternion<T>.Lerp(quats[i], quats[i + 1], T.CreateChecked(0.5));
     }
 
     [Benchmark]
     public void Slerp()
     {
         for (int i = 0; i < Count - 1; i++)
-            @out[i] = Quaternion<T>.Slerp(quats[i], quats[i + 1], T.One);
+            @out[i] = Quaternion<T>.Slerp(quats[i], quats[i + 1], T.CreateChecked(0.5));
     }
 }

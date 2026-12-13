@@ -6,9 +6,16 @@ namespace System.Numerics.Bench;
 
 [GenericTypeArguments(typeof(float))]
 [GenericTypeArguments(typeof(double))]
-public class StressVector3D<T> : BaseStressVector3D<T>
-    where T : unmanaged, INumber<T>
+public class StressVector3D<T> : StressVector3DI<T>
+    where T : unmanaged, INumber<T>, ISignedNumber<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
 {
+    [Benchmark]
+    public void Sqrt()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = Vector3D.SquareRoot(vecs[i]);
+    }
+
     [Benchmark]
     public void Length()
     {
@@ -24,27 +31,37 @@ public class StressVector3D<T> : BaseStressVector3D<T>
     }
 
     [Benchmark]
-    public void Normalize()
+    public void Normal()
     {
         for (int i = 0; i < Count; i++)
             @out[i] = Vector3D.Normalize(vecs[i]);
     }
 }
 
-[GenericTypeArguments(typeof(byte))]
-[GenericTypeArguments(typeof(short))]
+//[GenericTypeArguments(typeof(short))]
 [GenericTypeArguments(typeof(int))]
 [GenericTypeArguments(typeof(long))]
-public class StressVector3DI<T> : BaseStressVector3D<T>
-    where T : unmanaged, INumber<T>;
+public class StressVector3DI<T> : StressVector3DUI<T>
+    where T : unmanaged, INumber<T>, ISignedNumber<T>
+{
+    [Benchmark]
+    public void Abs()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = Vector3D.Abs(vecs[i]);
+    }
+}
 
-public abstract class BaseStressVector3D<T> : BaseBench<T>
+//[GenericTypeArguments(typeof(byte))]
+//[GenericTypeArguments(typeof(ushort))]
+//[GenericTypeArguments(typeof(uint))]
+//[GenericTypeArguments(typeof(ulong))]
+public class StressVector3DUI<T> : BaseBench<T>
     where T : unmanaged, INumber<T>
 {
-    protected static readonly Vector3D<T>[] vecs = new Vector3D<T>[Count],
-                                            @out = new Vector3D<T>[Count];
+    protected static readonly Vector3D<T>[] vecs = new Vector3D<T>[Count], @out = new Vector3D<T>[Count];
 
-    public BaseStressVector3D()
+    public StressVector3DUI()
     {
         var v = Vec3<T>.Gen(T.One).Silk();
 
@@ -81,13 +98,6 @@ public abstract class BaseStressVector3D<T> : BaseBench<T>
     }
 
     [Benchmark]
-    public void Abs()
-    {
-        for (int i = 0; i < Count; i++)
-            @out[i] = Vector3D.Abs(vecs[i]);
-    }
-
-    [Benchmark]
     public void Dot()
     {
         for (int i = 0; i < Count - 1; i++)
@@ -106,5 +116,12 @@ public abstract class BaseStressVector3D<T> : BaseBench<T>
     {
         for (int i = 0; i < Count - 1; i++)
             nums[i] = Vector3D.DistanceSquared(vecs[i], vecs[i + 1]);
+    }
+
+    [Benchmark]
+    public void Cross()
+    {
+        for (int i = 0; i < Count - 1; i++)
+            @out[i] = Vector3D.Cross(vecs[i], vecs[i + 1]);
     }
 }

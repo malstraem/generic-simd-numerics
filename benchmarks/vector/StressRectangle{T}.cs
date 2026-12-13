@@ -23,14 +23,16 @@ public class StressRectangle<T> : BaseBench<T>
     }
 
     [Benchmark]
-    public void Intersects()
+    public void Overlaps()
     {
         for (int i = 0; i < Count - 1; i++)
         {
             var a = rects[i];
             var b = rects[i + 1];
 
-            bools[i] = a.Contains(b.Origin) || b.Contains(a.Origin);
+            var (amax, bmax) = (a.Max, b.Max);
+
+            bools[i] = a.Origin.X <= bmax.X && a.Origin.Y <= bmax.Y && amax.X >= b.Origin.X && amax.Y >= b.Origin.Y;
         }
     }
 

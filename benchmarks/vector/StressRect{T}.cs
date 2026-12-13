@@ -21,10 +21,10 @@ public class StressRect<T> : BaseBench<T>
     }
 
     [Benchmark]
-    public void Intersects()
+    public void Overlaps()
     {
         for (int i = 0; i < Count - 1; i++)
-            bools[i] = rects[i].Intersects(rects[i + 1]);
+            bools[i] = rects[i].Overlaps(rects[i + 1]);
     }
 
     [Benchmark]

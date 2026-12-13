@@ -11,9 +11,9 @@ public class StressConversionVector4D<T1, T2> : BaseBench<T1>
     where T1 : unmanaged, INumber<T1>
     where T2 : unmanaged, INumber<T2>
 {
-    private readonly Vector4D<T1>[] vecs = new Vector4D<T1>[Count];
+    private static readonly Vector4D<T1>[] vecs = new Vector4D<T1>[Count];
 
-    private readonly Vector4D<T2>[] converted = new Vector4D<T2>[Count];
+    private static readonly Vector4D<T2>[] converted = new Vector4D<T2>[Count];
 
     public StressConversionVector4D()
     {
@@ -44,9 +44,16 @@ public class StressConversionVector4D<T1, T2> : BaseBench<T1>
 
 [GenericTypeArguments(typeof(float))]
 [GenericTypeArguments(typeof(double))]
-public class StressVector4D<T> : BaseStressVector4D<T>
-    where T : unmanaged, INumber<T>
+public class StressVector4D<T> : StressVector4DI<T>
+    where T : unmanaged, INumber<T>, ISignedNumber<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
 {
+    [Benchmark]
+    public void Sqrt()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = Vector4D.SquareRoot(vecs[i]);
+    }
+
     [Benchmark]
     public void Length()
     {
@@ -62,29 +69,39 @@ public class StressVector4D<T> : BaseStressVector4D<T>
     }
 
     [Benchmark]
-    public void Normalize()
+    public void Normal()
     {
         for (int i = 0; i < Count; i++)
             @out[i] = Vector4D.Normalize(vecs[i]);
     }
 }
 
-[GenericTypeArguments(typeof(byte))]
-[GenericTypeArguments(typeof(short))]
+//[GenericTypeArguments(typeof(short))]
 [GenericTypeArguments(typeof(int))]
 [GenericTypeArguments(typeof(long))]
-public class StressVector4DI<T> : BaseStressVector4D<T>
-    where T : unmanaged, INumber<T>;
+public class StressVector4DI<T> : StressVector4DUI<T>
+    where T : unmanaged, INumber<T>, ISignedNumber<T>
+{
+    [Benchmark]
+    public void Abs()
+    {
+        for (int i = 0; i < Count; i++)
+            @out[i] = Vector4D.Abs(vecs[i]);
+    }
+}
 
-public abstract class BaseStressVector4D<T> : BaseBench<T>
+//[GenericTypeArguments(typeof(byte))]
+//[GenericTypeArguments(typeof(ushort))]
+//[GenericTypeArguments(typeof(uint))]
+//[GenericTypeArguments(typeof(ulong))]
+public class StressVector4DUI<T> : BaseBench<T>
     where T : unmanaged, INumber<T>
 {
-    protected static readonly Vector4D<T>[] vecs = new Vector4D<T>[Count],
-                                            @out = new Vector4D<T>[Count];
-
     private static readonly Matrix4X4<T> m = Mat44<T>.Gen(T.One).Silk();
 
-    public BaseStressVector4D()
+    protected static readonly Vector4D<T>[] vecs = new Vector4D<T>[Count], @out = new Vector4D<T>[Count];
+
+    public StressVector4DUI()
     {
         var v = Vec4<T>.Gen(T.One).Silk();
 
@@ -118,13 +135,6 @@ public abstract class BaseStressVector4D<T> : BaseBench<T>
     {
         for (int i = 0; i < Count - 1; i++)
             @out[i] = vecs[i] / vecs[i + 1];
-    }
-
-    [Benchmark]
-    public void Abs()
-    {
-        for (int i = 0; i < Count; i++)
-            @out[i] = Vector4D.Abs(vecs[i]);
     }
 
     [Benchmark]

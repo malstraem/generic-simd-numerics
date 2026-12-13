@@ -6,8 +6,45 @@ namespace System.Numerics.Vec4Tests;
     1) random generation with saving/formatting
     2) provide more edge cases with better way */
 
+[GenerateGenericTest(typeof(int), typeof(float))]
+[GenerateGenericTest(typeof(int), typeof(double))]
+[GenerateGenericTest(typeof(float), typeof(double))]
+public class Vec4Conversion<T1, T2>
+    where T1 : unmanaged, INumber<T1>
+    where T2 : unmanaged, INumber<T2>
+{
+    protected readonly Vec4<T1> v = Vec4<T1>.Gen(T1.One + T1.One);
+
+    [Test]
+    public async Task Convert()
+    {
+        var converted = v.As<T2>();
+
+        var expected = v.Silk().As<T2>().Vec4();
+
+        await Assert.That(converted).IsEqualTo(expected);
+
+        var reverse = converted.As<T1>();
+
+        var reverseExpected = converted.Silk().As<T1>().Vec4();
+
+        await Assert.That(reverse).IsEqualTo(reverseExpected);
+    }
+}
+
 [InheritsTests]
-public class Vec4f32 : Vec4Root<float>;
+public class Vec4f32 : Vec4Root<float>
+{
+    [Test, DisplayName("cross")]
+    public async Task Cross()
+    {
+        var cross = a.Cross(b);
+
+        var expected = Vector4.Cross(a.System(), b.System()).Vec4<float>();
+
+        await Assert.That(cross).IsEqualTo(expected);
+    }
+}
 
 [InheritsTests]
 public class Vec4f64 : Vec4Root<double>;
@@ -48,7 +85,6 @@ public abstract class Vec4Root<T> : Vec4Base<T>
         var expected = a.Silk().Length;
 
         await Assert.That(length).IsEqualTo(expected);
-        await Assert.That(length).IsEqualTo(Vec4.Length(a));
     }
 
     [Test, DisplayName("dist")]
@@ -59,56 +95,26 @@ public abstract class Vec4Root<T> : Vec4Base<T>
         var expected = Vector4D.Distance(a.Silk(), b.Silk());
 
         await Assert.That(distance).IsEqualTo(expected);
-        await Assert.That(distance).IsEqualTo(Vec4.Distance(a, b));
     }
 
     [Test, DisplayName("norm")]
-    public async Task Normalize()
+    public async Task Normal()
     {
-        var normal = a.Normalize();
+        var normal = a.Normal();
 
         var expected = Vector4D.Normalize(a.Silk()).Vec4();
 
         await Assert.That(normal).IsEqualTo(expected);
-        await Assert.That(normal).IsEqualTo(Vec4.Normalize(a));
     }
 
     [Test, DisplayName("sqrt")]
     public async Task SquareRoot()
     {
-        var root = a.SquareRoot();
+        var root = a.Sqrt();
 
         var expected = Vector4D.SquareRoot(a.Silk()).Vec4();
 
         await Assert.That(root).IsEqualTo(expected);
-        await Assert.That(root).IsEqualTo(Vec4.SquareRoot(a));
-    }
-}
-
-[GenerateGenericTest(typeof(int), typeof(float))]
-[GenerateGenericTest(typeof(int), typeof(double))]
-[GenerateGenericTest(typeof(float), typeof(double))]
-public class Vec4Conversion<T1, T2>
-    where T1 : unmanaged, INumber<T1>
-    where T2 : unmanaged, INumber<T2>
-{
-    protected static readonly Vec4<T1> v = Vec4<T1>.Gen(T1.One + T1.One);
-
-    [Test]
-    public async Task Convert()
-    {
-        var converted = v.As<T2>();
-
-        var expected = v.Silk().As<T2>().Vec4();
-
-        await Assert.That(converted).IsEqualTo(expected);
-        await Assert.That(converted).IsEqualTo(Vec4.As<T1, T2>(v));
-
-        var reverse = converted.As<T1>();
-
-        var reverseExpected = converted.Silk().As<T1>().Vec4();
-
-        await Assert.That(reverse).IsEqualTo(reverseExpected);
     }
 }
 
@@ -132,11 +138,11 @@ public abstract class Vec4Signed<T> : Vec4Base<T>
 public abstract class Vec4Base<T>
     where T : unmanaged, INumber<T>
 {
-    protected static readonly Vec4<T>
-       a = Vec4<T>.Gen(T.One + T.One),
-       b = Vec4<T>.Gen(T.One),
+    protected readonly Vec4<T>
+       a = Vec4<T>.Gen(T.One),
+       b = Vec4<T>.Gen(T.One + T.One),
        min = Vec4<T>.Gen(-T.One),
-       max = a;
+       max = Vec4<T>.Gen(T.One);
 
     [Test, DisplayName("a + b")]
     public async Task Add()
@@ -146,7 +152,6 @@ public abstract class Vec4Base<T>
         var expected = (a.Silk() + b.Silk()).Vec4();
 
         await Assert.That(add).IsEqualTo(expected);
-        await Assert.That(add).IsEqualTo(Vec4.Add(a, b));
     }
 
     [Test, DisplayName("a - b")]
@@ -157,7 +162,6 @@ public abstract class Vec4Base<T>
         var expected = (a.Silk() - b.Silk()).Vec4();
 
         await Assert.That(sub).IsEqualTo(expected);
-        await Assert.That(sub).IsEqualTo(Vec4.Subtract(a, b));
     }
 
     [Test, DisplayName("a × b")]
@@ -168,29 +172,26 @@ public abstract class Vec4Base<T>
         var expected = Vector4D.Dot(a.Silk(), b.Silk());
 
         await Assert.That(dot).IsEqualTo(expected);
-        await Assert.That(dot).IsEqualTo(Vec4.Dot(a, b));
     }
 
     [Test, DisplayName("a × b (element wise)")]
-    public async Task MultiplyWise()
+    public async Task Multiply()
     {
         var mul = a * b;
 
         var expected = (a.Silk() * b.Silk()).Vec4();
 
         await Assert.That(mul).IsEqualTo(expected);
-        await Assert.That(mul).IsEqualTo(Vec4.Multiply(a, b));
     }
 
     [Test, DisplayName("a / b (element wise)")]
-    public async Task DivideWise()
+    public async Task Divide()
     {
         var div = a / b;
 
         var expected = (a.Silk() / b.Silk()).Vec4();
 
         await Assert.That(div).IsEqualTo(expected);
-        await Assert.That(div).IsEqualTo(Vec4.Divide(a, b));
     }
 
     [Test, DisplayName("sum")]
@@ -201,7 +202,6 @@ public abstract class Vec4Base<T>
         var expected = a.X + a.Y + a.Z + a.W;
 
         await Assert.That(sum).IsEqualTo(expected);
-        await Assert.That(sum).IsEqualTo(Vec4.Sum(a));
     }
 
     [Test, DisplayName("min")]
@@ -212,14 +212,12 @@ public abstract class Vec4Base<T>
         var expected = Vector4D.Min(min.Silk(), max.Silk()).Vec4();
 
         await Assert.That(m).IsEqualTo(expected);
-        await Assert.That(m).IsEqualTo(Vec4.Min(min, max));
 
         m = max.Min(min);
 
         expected = Vector4D.Min(max.Silk(), min.Silk()).Vec4();
 
         await Assert.That(m).IsEqualTo(expected);
-        await Assert.That(m).IsEqualTo(Vec4.Min(max, min));
     }
 
     [Test, DisplayName("max")]
@@ -230,14 +228,12 @@ public abstract class Vec4Base<T>
         var expected = Vector4D.Max(min.Silk(), max.Silk()).Vec4();
 
         await Assert.That(m).IsEqualTo(expected);
-        await Assert.That(m).IsEqualTo(Vec4.Max(min, max));
 
         m = max.Max(min);
 
         expected = Vector4D.Max(max.Silk(), min.Silk()).Vec4();
 
         await Assert.That(m).IsEqualTo(expected);
-        await Assert.That(m).IsEqualTo(Vec4.Max(max, min));
     }
 
     [Test, DisplayName("clamp")]
@@ -248,7 +244,6 @@ public abstract class Vec4Base<T>
         var expected = Vector4D.Clamp(a.Silk(), min.Silk(), max.Silk()).Vec4();
 
         await Assert.That(clamp).IsEqualTo(expected);
-        await Assert.That(clamp).IsEqualTo(Vec4.Clamp(a, min, max));
     }
 
     [Test, DisplayName("lerp")]
@@ -261,7 +256,6 @@ public abstract class Vec4Base<T>
         var expected = Vector4D.Lerp(a.Silk(), b.Silk(), amount).Vec4();
 
         await Assert.That(lerp).IsEqualTo(expected);
-        await Assert.That(lerp).IsEqualTo(Vec4.Lerp(a, b, amount));
     }
 
     [Test, DisplayName("len²")]
@@ -272,7 +266,6 @@ public abstract class Vec4Base<T>
         var expected = a.Silk().LengthSquared;
 
         await Assert.That(length).IsEqualTo(expected);
-        await Assert.That(length).IsEqualTo(Vec4.LengthSquared(a));
     }
 
     [Test, DisplayName("dist²")]
@@ -283,6 +276,5 @@ public abstract class Vec4Base<T>
         var expected = Vector4D.DistanceSquared(a.Silk(), b.Silk());
 
         await Assert.That(distance).IsEqualTo(expected);
-        await Assert.That(distance).IsEqualTo(Vec4.DistanceSquared(a, b));
     }
 }
