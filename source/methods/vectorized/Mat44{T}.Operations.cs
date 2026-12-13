@@ -294,14 +294,13 @@ public static partial class Mat44
         return m;
     }
 
-    // as soon as we can optimally load `Vec3<double>` into `Vector256`
-    // this path will become unified with 32
-
     /// <inheritdoc cref="Affine{T}(Quat{T}, Vec3{T}, Vec3{T})"/>
     [MethodImpl(AggressiveInlining)]
     private static unsafe Mat44<T> Affine64<T>(Vec4<T> r, Vec3<T> s, Vec3<T> t)
         where T : unmanaged, INumber<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
     {
+        // as soon as we can optimally load `Vec3<double>` into `Vector256`
+        // this path will become unified with 32
         SkipInit(out Mat44<T> m);
 
         m = Rotation(m, r);
