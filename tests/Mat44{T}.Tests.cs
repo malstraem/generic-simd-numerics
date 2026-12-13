@@ -160,7 +160,7 @@ public abstract class Mat44WithQuaternion<T> : Mat44Base<T>
     }
 
     [Test, DisplayName("invert")]
-    [Skip("vectorized calculations are different from System, run to see, also check comparaison for f32")]
+    [Skip("vectorized calculations are different from System, run to see, also check comparison for f32")]
     public async Task Invert()
     {
         bool result = a.TryInvert(out var inverted);
